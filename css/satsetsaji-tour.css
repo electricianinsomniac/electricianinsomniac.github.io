@@ -1,3 +1,59 @@
+#hero.hero-product {
+  min-height: 78vh;
+  background: linear-gradient(115deg, #f7fbfe 35%, #e6f2f8);
+}
+#hero.hero-product::before { content: none; }
+.saji-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(14rem, .85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 68rem;
+  margin-inline: auto;
+}
+#hero .saji-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 1.2rem;
+  color: #135f9b;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+#hero .saji-hero-grid h1 {
+  font-size: clamp(2.2rem, 4.5vw, 4.25rem);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  color: #102e46;
+}
+#hero .saji-hero-grid .hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  max-width: 35rem;
+}
+#hero .saji-offer { font-size: .95rem; }
+.saji-counter { margin: 0; text-align: center; color: #385269; }
+.saji-table-sign {
+  display: grid;
+  justify-items: center;
+  gap: .85rem;
+  max-width: 17rem;
+  margin: auto;
+  padding: 1.6rem 1.25rem;
+  color: white;
+  background: linear-gradient(155deg, #155b80, #102e46);
+  border-radius: 1.25rem 1.25rem .3rem .3rem;
+  border-bottom: .45rem solid #72c5dc;
+  box-shadow: 0 .8rem 1.8rem #173b5424;
+}
+.saji-table-sign strong { font-size: 1.65rem; line-height: 1.15; }
+.saji-table-sign img { background: white; padding: .5rem; border-radius: .4rem; }
+.saji-counter figcaption { margin-top: .9rem; font-size: .9rem; }
+@media (max-width: 767px) {
+  .saji-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  #hero .saji-hero-grid .hero-sub { margin-inline: auto; }
+}
+
 .saji-tour {
   --ink: #102336;
   --muted: #4e6274;

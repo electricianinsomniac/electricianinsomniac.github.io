@@ -10,15 +10,15 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>SatSetSaji — Scan, pesan, langsung tersaji.</title>
-  <meta content="SatSetSaji: sistem pemesanan QR untuk restoran dan kafe UMKM di Indonesia — menu digital, pesanan real-time ke dapur (KDS), kasir dan pembayaran online, serta laporan. Saat ini dalam tahap demo." name="description">
+  <title>SatSetSaji — Pesan dari meja untuk warung dan kafe</title>
+  <meta content="Hadirkan pesan mandiri lewat QR di usahamu. Lihat pilot Restoran Malalabar dan ajukan uji coba SatSetSaji, gratis hingga 50 pesanan per dapur per bulan." name="description">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="SatSetSaji">
-  <meta property="og:title" content="SatSetSaji — Scan, pesan, langsung tersaji.">
-  <meta property="og:description" content="QR ordering for Indonesian restaurants. Menu digital, pesanan real-time ke dapur, kasir dan pembayaran online untuk restoran dan kafe UMKM. Tahap demo.">
+  <meta property="og:title" content="SatSetSaji — Pesan dari meja untuk warung dan kafe">
+  <meta property="og:description" content="Pelanggan pindai QR, bayar dari ponsel, dan dapur menerima pesanan beserta nomor meja. Dicoba di Restoran Malalabar. Kini UMKM dapat mengajukan uji coba.">
   <meta property="og:url" content="https://www.electricianinsomniac.my.id/satsetsaji.html">
   <!-- TODO: ganti dengan gambar OG khusus produk (1200x630), mis. tangkapan layar aplikasi -->
   <meta property="og:image" content="https://www.electricianinsomniac.my.id/img/hero-bg.jpg">
@@ -74,12 +74,26 @@
   <!-- ======= Hero Section ======= -->
   <section id="hero" class="hero-product d-flex flex-column justify-content-center">
     <div class="container" data-aos="zoom-in" data-aos-delay="100">
-      <h1>SatSetSaji</h1>
-      <p class="hero-tagline">Scan, pesan, langsung tersaji.</p>
-      <p class="hero-sub">Sistem pemesanan QR untuk restoran &amp; kafe UMKM di Indonesia.</p>
-      <div class="hero-actions">
-        <a href="#demo" class="btn-hero scrollto">Coba Demo</a>
-        <a href="#kontak" class="btn-hero btn-hero-outline scrollto">Hubungi Kami</a>
+      <div class="saji-hero-grid">
+        <div>
+          <p class="saji-wordmark"><i class="bx bx-dish" aria-hidden="true"></i> SatSetSaji</p>
+          <h1>Pelanggan pesan dari meja. Dapur langsung tahu.</h1>
+          <p class="hero-sub">Hadirkan pesan mandiri di warung atau kafemu. Pelanggan memindai QR dan membayar dari ponsel. Dapur menerima rincian pesanan beserta nomor meja.</p>
+          <div class="hero-actions">
+            <a href="#kontak" class="btn-hero scrollto">Ajukan uji coba untuk usaha saya</a>
+            <a href="#demo" class="btn-hero btn-hero-outline scrollto">Lihat demo Malalabar</a>
+          </div>
+          <p class="saji-offer">Gratis hingga 50 pesanan per dapur per bulan.</p>
+        </div>
+        <figure class="saji-counter">
+          <div class="saji-table-sign">
+            <span>Restoran Malalabar</span>
+            <strong>Pindai untuk<br>pesan makanan</strong>
+            <img src="img/demo-qr.png" width="148" height="148" alt="QR untuk membuka menu demo Malalabar">
+            <small>Menu demo · Simulasi pembayaran</small>
+          </div>
+          <figcaption>Contoh banner QR untuk meja pelanggan</figcaption>
+        </figure>
       </div>
     </div>
   </section><!-- End Hero -->
@@ -91,21 +105,20 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Masalah &amp; Solusi</h2>
+          <h2>Pesan dari tempat duduk</h2>
         </div>
 
         <div class="row gy-4">
           <div class="col-lg-6">
             <div class="ps-card">
-              <h3><i class="bi bi-exclamation-circle" aria-hidden="true"></i> Masalah</h3>
-              <!-- TODO: ganti dengan rumusan masalah Anda sendiri (1–2 kalimat) -->
-              <p>Di banyak restoran dan kafe kecil, pesanan masih dicatat manual lalu diteruskan ke dapur dan kasir secara terpisah, sehingga rawan salah catat dan pelanggan harus menunggu.</p>
+              <h3><i class="bi bi-shop" aria-hidden="true"></i> Di warung atau kafe</h3>
+              <p>Saat jam makan siang, pelanggan di Meja 04 bisa memilih lauk, memberi catatan “tanpa sambal”, dan membayar lewat QRIS. Staf melihat catatan itu di dapur dan tahu ke meja mana makanan harus diantar.</p>
             </div>
           </div>
           <div class="col-lg-6">
             <div class="ps-card ps-card-solution">
-              <h3><i class="bi bi-check-circle" aria-hidden="true"></i> Solusi</h3>
-              <p>Dengan SatSetSaji, pelanggan memesan sendiri dari meja lewat QR tanpa instal aplikasi. Pesanan langsung masuk ke layar dapur (KDS) dan kasir, pembayaran bisa dilakukan online, dan pemilik bisa melihat laporan penjualan di satu tempat.</p>
+              <h3><i class="bx bx-joystick" aria-hidden="true"></i> Di rental PlayStation</h3>
+              <p>Gunakan nomor unit sebagai tujuan pesanan. Misalnya, pemain memindai QR di PS 03 untuk memesan dua es teh. Ia tetap di tempat duduk dan staf bisa mengantar minuman ke unit yang tepat.</p>
             </div>
           </div>
         </div>
@@ -118,7 +131,8 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Cara Kerja</h2>
+          <h2>Satu menu untuk setiap dapur</h2>
+          <p>Setiap usaha mengelola menu, pesanan, dan laporan penjualannya sendiri. QR di meja menunjukkan lokasi pelanggan. QR umum pada banner membuka halaman menu dapur tersebut.</p>
         </div>
 
         <h3 class="how-title">Untuk pelanggan</h3>
@@ -139,7 +153,7 @@
             <span class="step-num" aria-hidden="true">3</span>
             <i class="bx bx-credit-card" aria-hidden="true"></i>
             <h4>Bayar</h4>
-            <p>Bayar online melalui Midtrans, atau di kasir.</p>
+            <p>Bayar lewat QRIS dari ponsel atau pilih pembayaran di kasir.</p>
           </li>
         </ol>
 
@@ -174,7 +188,7 @@
 
         <div class="section-title">
           <h2>Fitur Utama</h2>
-          <p>SatSetSaji membuat pelanggan bisa memesan makanan dan minuman lebih cepat dengan menggabungkan kemudahan pesan online ke dalam pengalaman makan langsung di restoran — teknologi online yang hadir di kanal offline.</p>
+          <p>Mulai dari QR di meja. Saat pesanan masuk, dapur melihat apa yang perlu dimasak, kasir melihat status bayar, dan pemilik bisa mengikuti penjualan usahanya.</p>
         </div>
 
         <div class="row gy-4">
@@ -234,7 +248,7 @@
               <span class="badge-live ai-live">Tersedia</span>
               <i class="bx bx-bulb" aria-hidden="true"></i>
               <h4>AI Insight</h4>
-              <p>Ringkasan laporan penjualan dalam Bahasa Indonesia yang dibuat oleh Claude (Anthropic).<span class="ai-soon"> Sudah diimplementasikan dan dites; aktivasi menunggu kredit API.</span></p>
+              <p>Ringkasan laporan penjualan dalam bahasa Indonesia yang dibuat oleh Claude (Anthropic).</p>
             </div>
           </div>
         </div>
@@ -328,11 +342,11 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Coba Demo</h2>
-          <p>Rasakan alur pemesanan sebagai pelanggan di restoran demo Malalabar.</p>
+          <h2>Coba demo Malalabar</h2>
+          <p>Di Restoran Malalabar, SatSetSaji sudah diuji dari pindai QR dan pembayaran sampai makanan diantar ke meja pelanggan.</p>
         </div>
 
-        <p class="demo-intro"><strong>Tentang Malalabar:</strong> Malalabar adalah contoh proyek pilot SatSetSaji yang masih kami kembangkan, <span class="ai-soon">termasuk fitur AI Insight (Claude) yang sudah diimplementasikan dan dites, dengan aktivasi menunggu kredit API.</span><span class="ai-live">termasuk fitur AI Insight (Claude).</span> Malalabar bukan restoran pelanggan yang sudah memakai SatSetSaji.</p>
+        <p class="demo-intro">Coba alur pelanggan dari ponselmu. Demo publik menggunakan menu dan pesanan contoh serta simulasi pembayaran.</p>
 
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4 col-md-6">
@@ -362,7 +376,6 @@
         <div class="demo-note">
           <p><i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Catatan demo:</strong></p>
           <ul>
-            <li>Malalabar adalah restoran demo; semua menu dan pesanan memakai data contoh.</li>
             <li>Pembayaran memakai Midtrans mode sandbox — tidak ada uang sungguhan yang ditagih.</li>
             <li>Server demo bisa butuh sekitar 1 menit untuk aktif saat pertama kali dibuka.</li>
           </ul>
@@ -376,21 +389,21 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Status Produk</h2>
+          <h2>Bungkus &amp; pre-order</h2>
+          <p>Dua cara pesan berikut sedang direncanakan untuk melengkapi layanan pesan di meja.</p>
         </div>
 
         <div class="row gy-4">
           <div class="col-md-6">
             <div class="ps-card">
-              <h3><i class="bi bi-flag" aria-hidden="true"></i> Tahap saat ini</h3>
-              <p>Tahap demo — SatSetSaji belum dipakai oleh restoran sungguhan.</p>
-              <p class="mb-0"><span class="ai-soon">AI Insight (ringkasan penjualan dari Claude Haiku) sudah diimplementasikan dan dites; aktivasi menunggu kredit API.</span><span class="ai-live">Fitur AI Insight (Claude) sudah tersedia.</span></p>
+              <h3><i class="bi bi-bag" aria-hidden="true"></i> Bungkus sekarang</h3>
+              <p class="mb-0">Pelanggan akan bisa membuka menu dari QR banner di depan warung dan memesan untuk dibawa pulang. Di dapur, pesanan akan ditandai “Bungkus” agar staf tahu makanan perlu dikemas.</p>
             </div>
           </div>
           <div class="col-md-6">
             <div class="ps-card">
-              <h3><i class="bi bi-tag" aria-hidden="true"></i> Harga</h3>
-              <p class="mb-0">Belum ada paket harga. Jika tertarik, silakan <a href="#kontak" class="scrollto">hubungi kami</a>.</p>
+              <h3><i class="bi bi-calendar-check" aria-hidden="true"></i> Pesan hari ini, ambil besok</h3>
+              <p class="mb-0">Dapur rumahan akan bisa membagikan tautan lewat WhatsApp atau Instagram, menentukan kuota porsi dan batas pesan. Pelanggan memilih jam ambil. Penjual melihat jumlah porsi yang harus siap untuk setiap jam.</p>
             </div>
           </div>
         </div>
@@ -426,10 +439,10 @@
 
         <div class="section-title">
           <h2>About (English)</h2>
-          <p>QR ordering for Indonesian restaurants.</p>
+          <p>Self-service ordering for independent food businesses in Indonesia.</p>
         </div>
 
-        <p>SatSetSaji is a QR-based ordering system for small and medium restaurants and cafés in Indonesia. Customers scan a QR code at their table, order from a digital menu with photos and customization options, and pay online via Midtrans, while staff work from connected kitchen display (KDS), cashier and reporting screens. The product is at the demo stage and is not yet used by any real restaurant; the public demo runs on sample data with sandbox payments. <span class="ai-soon">An AI Insight feature that uses Claude Haiku (Anthropic) to summarize sales reports in Indonesian has been implemented and tested; activation is pending API credits.</span><span class="ai-live">An AI Insight feature uses Claude (Anthropic) to summarize sales reports in Indonesian.</span></p>
+        <p>Guests scan a table QR code, order on their phones and pay via QRIS. Restoran Malalabar piloted the process from scanning to table service. The public demo uses sample orders and simulated payments. Independent businesses can request a trial by email for up to 50 free orders per kitchen per month. Takeaway and scheduled pickup for home kitchens are planned.</p>
 
       </div>
     </section><!-- End About (English) -->
@@ -439,13 +452,15 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Kontak</h2>
-          <p>Tertarik mencoba SatSetSaji atau ingin bertanya? Kirim email kepada kami.</p>
+          <h2>Coba di usahamu sendiri</h2>
+          <p>Ajukan uji coba melalui email. Sertakan nama usaha, jenis usaha, dan lokasi agar kami bisa membahas cara memasang QR di tempatmu.</p>
         </div>
 
         <div class="contact-box text-center">
-          <p class="contact-email"><i class="bi bi-envelope" aria-hidden="true"></i> founder@electricianinsomniac.my.id</p>
-          <a href="mailto:founder@electricianinsomniac.my.id" class="btn-hero">Kirim Email</a>
+          <h3>50 pesanan gratis per bulan per dapur</h3>
+          <p>Satu pesanan tetap dihitung satu kali, berapa pun jumlah porsinya. Untuk kebutuhan di atas kuota gratis, kami menyiapkan langganan bulanan tanpa komisi SatSetSaji per pesanan. Biaya pemrosesan pembayaran mengikuti penyedianya.</p>
+          <a href="mailto:founder@electricianinsomniac.my.id?subject=Uji%20coba%20SatSetSaji%20untuk%20usaha%20saya&amp;body=Halo%20SatSetSaji%2C%0D%0ASaya%20ingin%20mencoba%20pesan%20lewat%20QR.%0D%0ANama%20usaha%3A%20%0D%0AJenis%20usaha%3A%20%0D%0ALokasi%3A%20" class="btn-hero">Ajukan uji coba lewat email</a>
+          <p class="mt-3 mb-0">founder@electricianinsomniac.my.id</p>
         </div>
 
       </div>
