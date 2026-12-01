@@ -40,6 +40,7 @@
 
   <!-- Template Main CSS File -->
   <link href="css/style.css?v=20261014" rel="stylesheet">
+  <link href="css/satsetsaji-tour.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: MyResume - v4.10.0
@@ -61,6 +62,7 @@
         <li><a href="index.html" class="nav-link"><i class="bx bx-home"></i> <span>Portfolio Hub</span></a></li>
         <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-qr-scan"></i> <span>SatSetSaji</span></a></li>
         <li><a href="#fitur" class="nav-link scrollto"><i class="bx bx-grid-alt"></i> <span>Fitur</span></a></li>
+        <li><a href="#alur-pesanan" class="nav-link scrollto"><i class="bx bx-desktop"></i> <span>Alur pesanan</span></a></li>
         <li><a href="#demo" class="nav-link scrollto"><i class="bx bx-play-circle"></i> <span>Demo</span></a></li>
         <li><a href="founder.html" class="nav-link"><i class="bx bx-user"></i> <span>Founder</span></a></li>
         <li><a href="#kontak" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Kontak</span></a></li>
@@ -240,6 +242,87 @@
       </div>
     </section><!-- End Fitur -->
 
+    <section id="alur-pesanan" class="saji-tour" aria-labelledby="tour-title">
+      <div class="container">
+        <h2 id="tour-title">Dari meja ke laporan penjualan</h2>
+        <p class="tour-intro">Ikuti satu pesanan di Malalabar. Pilih langkah untuk melihat apa yang muncul di layar pelanggan, dapur, kasir, dan pemilik restoran.</p>
+
+        <div class="tour-layout">
+          <div class="tour-controls" hidden>
+            <ol class="tour-steps" aria-label="Langkah pesanan">
+              <li><button type="button" aria-controls="alur-qr"><i class="bx bx-qr-scan" aria-hidden="true"></i><strong>Pindai QR meja</strong><small>Buka menu untuk meja tempat pelanggan duduk.</small></button></li>
+              <li><button type="button" aria-controls="alur-menu"><i class="bx bx-food-menu" aria-hidden="true"></i><strong>Pilih menu</strong><small>Tentukan jumlah dan catatan untuk dapur.</small></button></li>
+              <li><button type="button" aria-controls="alur-dapur"><i class="bx bx-dish" aria-hidden="true"></i><strong>Siapkan pesanan</strong><small>Baca tiket yang masuk ke layar dapur.</small></button></li>
+              <li><button type="button" aria-controls="alur-kasir"><i class="bx bx-receipt" aria-hidden="true"></i><strong>Periksa pembayaran</strong><small>Cocokkan tagihan meja dengan status transaksi.</small></button></li>
+              <li><button type="button" aria-controls="alur-laporan"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i><strong>Lihat laporan</strong><small>Lihat kontribusi pesanan pada penjualan hari ini.</small></button></li>
+            </ol>
+            <button class="tour-play" type="button"><i class="bx bx-play" aria-hidden="true"></i><span>Putar alur</span></button>
+          </div>
+
+          <div class="tour-window">
+            <div class="tour-brand"><i class="bx bx-dish" aria-hidden="true"></i><b>SatSetSaji</b><span>Malalabar · Data contoh</span></div>
+            <div class="tour-scene" id="alur-qr">
+              <p class="tour-role">Manajemen meja</p>
+              <h3>QR untuk Meja 04</h3>
+              <div class="tour-pair">
+                <div class="tour-placard">
+                  <span>Malalabar</span>
+                  <img src="img/demo-qr.png" width="128" height="128" alt="Kode QR yang mengarah ke menu demo Malalabar">
+                  <b>Meja 04</b>
+                </div>
+                <div class="tour-box tour-detail">
+                  <h4>Detail meja</h4>
+                  <dl><dt>Restoran</dt><dd>Malalabar</dd><dt>Nomor meja</dt><dd>04</dd><dt>Tujuan QR</dt><dd>Menu digital</dd></dl>
+                </div>
+              </div>
+              <p class="tour-note"><i class="bx bx-mobile-alt" aria-hidden="true"></i>Setiap meja memiliki QR sendiri agar pesanan sampai dengan nomor meja yang tepat.</p>
+            </div>
+            <div class="tour-scene" id="alur-menu">
+              <p class="tour-role">Menu pelanggan</p>
+              <h3>Pesanan Meja 04</h3>
+              <div class="tour-box">
+                <div class="tour-line"><span><b>Nasi goreng kampung</b><small>1 porsi · Tanpa cabai</small></span><strong>Rp28.000</strong></div>
+                <div class="tour-line"><span><b>Es teh manis</b><small>1 gelas · Sedikit es</small></span><strong>Rp8.000</strong></div>
+                <div class="tour-line tour-total"><b>Total pesanan</b><strong>Rp36.000</strong></div>
+              </div>
+              <p class="tour-note"><i class="bx bx-check-circle" aria-hidden="true"></i>Pesanan #104 dikirim bersama catatan untuk setiap menu.</p>
+            </div>
+            <div class="tour-scene" id="alur-dapur">
+              <p class="tour-role">Layar dapur · KDS</p>
+              <h3>Antrean dapur</h3>
+              <div class="tour-box tour-ticket">
+                <div class="tour-line"><span><small>Tiket #104</small><b>Meja 04</b></span><span class="tour-state tour-new">Pesanan baru</span></div>
+                <div class="tour-line"><span><b>1 × Nasi goreng kampung</b><small>Tanpa cabai</small></span></div>
+                <div class="tour-line"><span><b>1 × Es teh manis</b><small>Sedikit es</small></span></div>
+              </div>
+              <p class="tour-note"><i class="bx bx-dish" aria-hidden="true"></i>Dapur langsung menerima rincian yang dipilih pelanggan di ponsel.</p>
+            </div>
+            <div class="tour-scene" id="alur-kasir">
+              <p class="tour-role">Panel kasir</p>
+              <h3>Pembayaran Meja 04</h3>
+              <div class="tour-box">
+                <div class="tour-line"><b>Transaksi #104</b><span class="tour-state">Lunas</span></div>
+                <div class="tour-line"><span>Metode pembayaran</span><strong>Online · Midtrans</strong></div>
+                <div class="tour-line tour-total"><b>Total dibayar</b><strong>Rp36.000</strong></div>
+              </div>
+              <p class="tour-note"><i class="bx bx-credit-card" aria-hidden="true"></i>Kasir melihat status pembayaran meja. Demo menggunakan Midtrans dalam mode sandbox.</p>
+            </div>
+            <div class="tour-scene" id="alur-laporan">
+              <p class="tour-role">Laporan pemilik</p>
+              <h3>Penjualan hari ini</h3>
+              <div class="tour-box">
+                <div class="tour-line tour-total"><span><small>Total penjualan</small><b>Rp36.000</b></span><strong>1 transaksi</strong></div>
+                <h4 class="tour-chart-title">Penjualan per menu</h4>
+                <div class="tour-line tour-chart-row"><span>Nasi goreng kampung</span><b>Rp28.000</b><meter min="0" max="36000" value="28000" aria-label="Bagian penjualan nasi goreng"></meter></div>
+                <div class="tour-line tour-chart-row"><span>Es teh manis</span><b>Rp8.000</b><meter min="0" max="36000" value="8000" aria-label="Bagian penjualan es teh"></meter></div>
+              </div>
+              <p class="tour-note"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>Pesanan #104 menyumbang Rp36.000 dari dua menu yang terjual.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= Demo ======= -->
     <section id="demo" class="demo section-bg">
       <div class="container" data-aos="fade-up">
@@ -404,6 +487,7 @@
 
   <!-- Template Main JS File -->
   <script src="js/main.js"></script>
+  <script src="js/satsetsaji-tour.js"></script>
 
 </body>
 
