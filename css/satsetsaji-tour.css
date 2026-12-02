@@ -31,8 +31,51 @@
   line-height: 1.65;
   max-width: 35rem;
 }
-#hero .saji-offer { font-size: .95rem; }
+#hero .saji-offer,
+#hero .saji-pilot { font-size: .95rem; line-height: 1.5; }
+#hero .saji-offer { font-weight: 600; }
+#hero .saji-pilot { margin-top: .35rem; }
 .saji-counter { margin: 0; text-align: center; color: #385269; }
+#cara-kerja .step h3 {
+  margin: .75rem 0 .5rem;
+  color: #45505b;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.saji-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.saji-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #dbe4ec;
+  border-radius: .85rem;
+}
+.saji-plan h3 { color: #385269; font-size: 1.1rem; font-weight: 700; }
+.saji-plan-promo { background: #eff7fc; border-color: #81add0; }
+.saji-price { color: #102e46; font-size: 1.8rem; line-height: 1.25; }
+.saji-price-unit { display: block; color: #385269; }
+.saji-plan p { margin: .5rem 0 1.3rem; }
+.saji-plan .btn-hero { margin-top: auto; padding-inline: 1rem; text-align: center; }
+.saji-upcoming { padding-top: 0; }
+.saji-roadmap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #dbe4ec;
+  border-radius: .85rem;
+  background: #f4f8fb;
+  color: #385269;
+}
+.saji-roadmap h2 { margin: 0; color: #102e46; font-size: 1.25rem; font-weight: 700; }
+.saji-roadmap i { margin-right: .25rem; color: #135f9b; }
 .saji-table-sign {
   display: grid;
   justify-items: center;
@@ -49,9 +92,17 @@
 .saji-table-sign strong { font-size: 1.65rem; line-height: 1.15; }
 .saji-table-sign img { background: white; padding: .5rem; border-radius: .4rem; }
 .saji-counter figcaption { margin-top: .9rem; font-size: .9rem; }
+@media (max-width: 991px) {
+  .saji-plans { grid-template-columns: 1fr; max-width: 36rem; margin-inline: auto; }
+}
 @media (max-width: 767px) {
+  #hero.hero-product { padding-block: 4rem 3rem; }
   .saji-hero-grid { grid-template-columns: minmax(0, 1fr); }
   #hero .saji-hero-grid .hero-sub { margin-inline: auto; }
+}
+@media (max-width: 575px) {
+  #hero .hero-actions { margin-top: 1.25rem; }
+  #hero .hero-actions .btn-hero { width: 100%; }
 }
 
 .saji-tour {
