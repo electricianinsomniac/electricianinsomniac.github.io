@@ -1,24 +1,19 @@
 <!DOCTYPE html>
-<!--
-  STATUS FITUR AI INSIGHT — ubah HANYA atribut data-ai-insight di bawah ini:
-    data-ai-insight="soon"  → tampil "Segera hadir" (belum live)
-    data-ai-insight="live"  → tampil sebagai fitur aktif
--->
-<html lang="id" data-ai-insight="soon">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>SatSetSaji — Pesan lewat QR untuk warung, kafe, dan rental PS</title>
-  <meta content="Pelanggan memindai QR di meja atau unit PS. Pesanan langsung masuk ke dapur beserta lokasinya. Coba demo Malalabar dan ajukan uji coba gratis." name="description">
+  <title>SatSetSaji — Pesan di meja, pickup, pre-order, dan bungkus</title>
+  <meta content="Pesan lewat QR meja, jadwalkan pickup, pre-order untuk besok, atau bungkus. Coba aplikasi pelanggan dan dashboard dapur SatSetSaji." name="description">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="SatSetSaji">
-  <meta property="og:title" content="SatSetSaji — Pesan lewat QR untuk warung, kafe, dan rental PS">
-  <meta property="og:description" content="Pelanggan memindai QR di meja atau unit PS. Pesanan langsung masuk ke dapur beserta lokasinya. Coba demo Malalabar dan ajukan uji coba gratis.">
+  <meta property="og:title" content="SatSetSaji — Pesan di meja, pickup, pre-order, dan bungkus">
+  <meta property="og:description" content="Pesan lewat QR meja, jadwalkan pickup, pre-order untuk besok, atau bungkus. Coba aplikasi pelanggan dan dashboard dapur SatSetSaji.">
   <meta property="og:url" content="https://www.electricianinsomniac.my.id/satsetsaji.html">
   <!-- TODO: ganti dengan gambar OG khusus produk (1200x630), mis. tangkapan layar aplikasi -->
   <meta property="og:image" content="https://www.electricianinsomniac.my.id/img/hero-bg.jpg">
@@ -61,10 +56,12 @@
       <ul>
         <li><a href="index.html" class="nav-link"><i class="bx bx-home"></i> <span>Portfolio Hub</span></a></li>
         <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-qr-scan"></i> <span>SatSetSaji</span></a></li>
+        <li><a href="#cara-pesan" class="nav-link scrollto"><i class="bx bx-food-menu"></i> <span>Cara pesan</span></a></li>
+        <li><a href="#fitur" class="nav-link scrollto"><i class="bx bx-grid-alt"></i> <span>Fitur</span></a></li>
         <li><a href="#alur-pesanan" class="nav-link scrollto"><i class="bx bx-desktop"></i> <span>Alur pesanan</span></a></li>
+        <li><a href="#template-qr" class="nav-link scrollto"><i class="bx bx-qr"></i> <span>Template QR</span></a></li>
         <li><a href="#demo" class="nav-link scrollto"><i class="bx bx-play-circle"></i> <span>Demo</span></a></li>
         <li><a href="#kontak" class="nav-link scrollto"><i class="bx bx-purchase-tag-alt"></i> <span>Paket &amp; harga</span></a></li>
-        <li><a href="#fitur" class="nav-link scrollto"><i class="bx bx-grid-alt"></i> <span>Fitur</span></a></li>
         <li><a href="founder.html" class="nav-link"><i class="bx bx-user"></i> <span>Founder</span></a></li>
       </ul>
     </nav><!-- .nav-menu -->
@@ -77,23 +74,20 @@
       <div class="saji-hero-grid">
         <div>
           <p class="saji-wordmark"><i class="bx bx-dish" aria-hidden="true"></i> SatSetSaji</p>
-          <h1>Pelanggan pesan dari meja. Pesanan langsung masuk ke dapur.</h1>
-          <p class="hero-sub">Untuk warung, kafe, dan rental PS. Pelanggan pindai QR di meja atau unit PS, pilih menu, lalu staf menerima pesanan dengan lokasi seperti <strong>Meja 04</strong> atau <strong>PS 03</strong>.</p>
+          <h1>Pesan di meja atau jadwalkan untuk dibawa pulang.</h1>
+          <p class="hero-sub">Pelanggan memesan dari browser. Dapur mengelola pesanan makan di tempat, pickup terjadwal, pre-order besok, dan bungkus dalam satu antrean.</p>
           <div class="hero-actions">
             <a href="mailto:founder@electricianinsomniac.my.id?subject=Uji%20coba%20SatSetSaji%20untuk%20usaha%20saya&amp;body=Halo%20SatSetSaji%2C%0D%0ASaya%20ingin%20mencoba%20pesan%20lewat%20QR.%0D%0ANama%20usaha%3A%20%0D%0AJenis%20usaha%3A%20%0D%0ALokasi%3A%20" class="btn-hero">Ajukan Uji Coba Gratis</a>
-            <a href="https://malalabar-customer.vercel.app/order?t=v5ZsgMHstEYMxnIzo-tZBu_zC7UkBbTOQKEewhS0vJk.AsaI2s_loCGNDET6M8rsg-9gOvDXfC3srR68cH4AVw0" class="btn-hero btn-hero-outline" target="_blank" rel="noopener">Coba Demo</a>
+            <a href="#demo" class="btn-hero btn-hero-outline">Coba Demo</a>
           </div>
-          <p class="saji-offer">Gratis hingga 50 pesanan per dapur per bulan.</p>
+          <p class="saji-offer">50 pesanan berhasil pertama gratis per dapur.</p>
           <p class="saji-pilot">Alur pesan lewat QR sudah diuji di Restoran Malalabar.</p>
         </div>
-        <figure class="saji-counter">
-          <div class="saji-table-sign">
-            <span>Restoran Malalabar</span>
-            <strong>Pindai untuk<br>pesan makanan</strong>
-            <img src="img/demo-qr.png" width="148" height="148" alt="QR untuk membuka menu demo Malalabar">
-            <small>Menu demo · Simulasi pembayaran</small>
+        <figure class="saji-mockup">
+          <div class="saji-mockup-stage">
+            <img src="img/Design/Mockup/mockup-hp.png" width="1080" height="1920" fetchpriority="high" alt="Mockup ponsel yang menampilkan beranda SatSetSaji, pencarian restoran, dan empat cara pesan">
           </div>
-          <figcaption>Contoh banner QR untuk meja pelanggan</figcaption>
+          <figcaption>Aplikasi pelanggan di ponsel</figcaption>
         </figure>
       </div>
     </div>
@@ -114,69 +108,76 @@
             <span class="step-num" aria-hidden="true">1</span>
             <i class="bx bx-qr-scan" aria-hidden="true"></i>
             <h3>Pindai QR</h3>
-            <p>Pelanggan memindai QR di meja atau unit PS dengan kamera ponsel. Menu langsung terbuka di browser.</p>
+            <p>Pelanggan memindai QR meja dengan kamera ponsel. Menu langsung terbuka di browser.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">2</span>
             <i class="bx bx-food-menu" aria-hidden="true"></i>
             <h3>Pilih menu</h3>
-            <p>Pelanggan memilih menu, mengatur jumlah, dan bisa menambahkan catatan sebelum mengirim pesanan.</p>
+            <p>Pelanggan memilih menu, mengisi nama, dan bisa menambahkan catatan untuk dapur sebelum konfirmasi.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">3</span>
             <i class="bx bx-dish" aria-hidden="true"></i>
             <h3>Staf terima pesanan</h3>
-            <p>Pesanan muncul di layar dapur dengan lokasi, misalnya <strong>Meja 04</strong> atau <strong>PS 03</strong>, agar staf tahu ke mana harus mengantar.</p>
+            <p>Setelah pembayaran dikonfirmasi, pesanan masuk antrean dapur dengan nomor meja untuk pengantaran.</p>
           </li>
         </ol>
 
       </div>
     </section><!-- End Cara Kerja -->
 
-    <!-- ======= Contoh Penggunaan ======= -->
-    <section id="masalah" class="problem">
+    <!-- ======= Cara Pesan ======= -->
+    <section id="cara-pesan" class="problem">
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Pesan dari tempat duduk</h2>
+          <h2>Empat cara pesan</h2>
+          <p>Cara pesan mengikuti pengaturan restoran. Pelanggan hanya bisa memilih slot pickup atau pre-order yang masih memiliki kapasitas.</p>
         </div>
 
         <div class="row gy-4">
-          <div class="col-md-4">
+          <div class="col-sm-6 col-xl-3">
             <div class="ps-card">
-              <h3><i class="bi bi-shop" aria-hidden="true"></i> Warung</h3>
-              <p class="mb-0">Saat jam makan siang, pelanggan di Meja 04 pesan nasi ayam dengan catatan “tanpa sambal”. Dapur melihat catatan itu di pesanan.</p>
+              <h3><i class="bx bx-qr-scan" aria-hidden="true"></i> Makan di Tempat</h3>
+              <p class="mb-0">Pindai QR meja. Nomor meja ikut terkirim agar staf tahu ke mana pesanan harus diantar.</p>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-sm-6 col-xl-3">
             <div class="ps-card">
-              <h3><i class="bi bi-cup-hot" aria-hidden="true"></i> Kafe</h3>
-              <p class="mb-0">Pelanggan pesan es kopi dengan gula sedikit. Barista langsung melihat pilihan gula dan nomor meja di layar pesanan.</p>
+              <h3><i class="bi bi-clock" aria-hidden="true"></i> Pickup Terjadwal</h3>
+              <p class="mb-0">Pilih jam pengambilan yang masih tersedia hari ini.</p>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-sm-6 col-xl-3">
             <div class="ps-card">
-              <h3><i class="bx bx-joystick" aria-hidden="true"></i> Rental PS</h3>
-              <p class="mb-0">Pemain pesan dua es teh dari unit PS 03 sambil tetap bermain. Staf melihat nomor unit dan mengantar minuman ke sana.</p>
+              <h3><i class="bi bi-calendar-check" aria-hidden="true"></i> Pre-order H-1</h3>
+              <p class="mb-0">Pesan hari ini untuk diambil besok sesuai slot dan stok yang tersedia.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="ps-card">
+              <h3><i class="bi bi-bag" aria-hidden="true"></i> Bungkus Sekarang</h3>
+              <p class="mb-0">Pesan tanpa memilih jadwal dan ambil begitu dapur menandai pesanan siap.</p>
             </div>
           </div>
         </div>
 
       </div>
-    </section><!-- End Contoh Penggunaan -->
+    </section><!-- End Cara Pesan -->
 
     <section id="alur-pesanan" class="saji-tour" aria-labelledby="tour-title">
       <div class="container">
         <h2 id="tour-title">Dari meja ke laporan penjualan</h2>
-        <p class="tour-intro">Ikuti satu pesanan di Malalabar. Pilih langkah untuk melihat apa yang muncul di layar pelanggan, dapur, kasir, dan pemilik restoran.</p>
+        <p class="tour-intro">Ikuti simulasi satu pesanan dari Meja 01 Malalabar, mulai dari pemindaian QR hingga rekap omzet harian.</p>
 
         <div class="tour-layout">
           <div class="tour-controls" hidden>
             <ol class="tour-steps" aria-label="Langkah pesanan">
               <li><button type="button" aria-controls="alur-qr"><i class="bx bx-qr-scan" aria-hidden="true"></i><strong>Pindai QR meja</strong><small>Buka menu untuk meja tempat pelanggan duduk.</small></button></li>
               <li><button type="button" aria-controls="alur-menu"><i class="bx bx-food-menu" aria-hidden="true"></i><strong>Pilih menu</strong><small>Tentukan jumlah dan catatan untuk dapur.</small></button></li>
-              <li><button type="button" aria-controls="alur-dapur"><i class="bx bx-dish" aria-hidden="true"></i><strong>Siapkan pesanan</strong><small>Baca tiket yang masuk ke layar dapur.</small></button></li>
-              <li><button type="button" aria-controls="alur-kasir"><i class="bx bx-receipt" aria-hidden="true"></i><strong>Periksa pembayaran</strong><small>Cocokkan tagihan meja dengan status transaksi.</small></button></li>
+              <li><button type="button" aria-controls="alur-kasir"><i class="bx bx-receipt" aria-hidden="true"></i><strong>Simulasikan pembayaran</strong><small>Konfirmasi pembayaran di demo pelanggan.</small></button></li>
+              <li><button type="button" aria-controls="alur-dapur"><i class="bx bx-dish" aria-hidden="true"></i><strong>Siapkan pesanan</strong><small>Perbarui status di antrean dapur.</small></button></li>
               <li><button type="button" aria-controls="alur-laporan"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i><strong>Lihat laporan</strong><small>Lihat kontribusi pesanan pada penjualan hari ini.</small></button></li>
             </ol>
             <button class="tour-play" type="button"><i class="bx bx-play" aria-hidden="true"></i><span>Putar alur</span></button>
@@ -186,63 +187,94 @@
             <div class="tour-brand"><i class="bx bx-dish" aria-hidden="true"></i><b>SatSetSaji</b><span>Malalabar · Data contoh</span></div>
             <div class="tour-scene" id="alur-qr">
               <p class="tour-role">Manajemen meja</p>
-              <h3>QR untuk Meja 04</h3>
+              <h3>QR untuk Meja 01</h3>
               <div class="tour-pair">
                 <div class="tour-placard">
                   <span>Malalabar</span>
-                  <img src="img/demo-qr.png" width="128" height="128" alt="Kode QR yang mengarah ke menu demo Malalabar">
-                  <b>Meja 04</b>
+                  <img src="img/satsetsaji-demo-qr.png" width="128" height="128" alt="QR untuk membuka menu Meja 01 Malalabar">
+                  <b>Meja 01</b>
                 </div>
                 <div class="tour-box tour-detail">
                   <h4>Detail meja</h4>
-                  <dl><dt>Restoran</dt><dd>Malalabar</dd><dt>Nomor meja</dt><dd>04</dd><dt>Tujuan QR</dt><dd>Menu digital</dd></dl>
+                  <dl><dt>Restoran</dt><dd>Malalabar</dd><dt>Nomor meja</dt><dd>01</dd><dt>Tujuan QR</dt><dd>Menu digital</dd></dl>
                 </div>
               </div>
               <p class="tour-note"><i class="bx bx-mobile-alt" aria-hidden="true"></i>Setiap meja memiliki QR sendiri agar pesanan sampai dengan nomor meja yang tepat.</p>
             </div>
             <div class="tour-scene" id="alur-menu">
               <p class="tour-role">Menu pelanggan</p>
-              <h3>Pesanan Meja 04</h3>
+              <h3>Pesanan Meja 01</h3>
               <div class="tour-box">
-                <div class="tour-line"><span><b>Nasi goreng kampung</b><small>1 porsi · Tanpa cabai</small></span><strong>Rp28.000</strong></div>
-                <div class="tour-line"><span><b>Es teh manis</b><small>1 gelas · Sedikit es</small></span><strong>Rp8.000</strong></div>
-                <div class="tour-line tour-total"><b>Total pesanan</b><strong>Rp36.000</strong></div>
+                <div class="tour-line"><span><b>Nasi Ayam Bakar</b><small>1 porsi</small></span><strong>Rp32.000</strong></div>
+                <div class="tour-line"><span><b>Es Teh Manis</b><small>1 gelas</small></span><strong>Rp8.000</strong></div>
+                <div class="tour-line tour-total"><b>Total pesanan</b><strong>Rp40.000</strong></div>
               </div>
-              <p class="tour-note"><i class="bx bx-check-circle" aria-hidden="true"></i>Pesanan #104 dikirim bersama catatan untuk setiap menu.</p>
+              <p class="tour-note"><i class="bx bx-check-circle" aria-hidden="true"></i>Pelanggan mengisi nama dan menambahkan catatan “sambal dipisah” untuk dapur.</p>
+            </div>
+            <div class="tour-scene" id="alur-kasir">
+              <p class="tour-role">Pembayaran pelanggan</p>
+              <h3>Pembayaran Meja 01</h3>
+              <div class="tour-box">
+                <div class="tour-line"><b>Transaksi #104</b><span class="tour-state">Pembayaran diterima</span></div>
+                <div class="tour-line"><span>Metode pembayaran</span><strong>Simulasi QRIS</strong></div>
+                <div class="tour-line tour-total"><b>Total dibayar</b><strong>Rp40.000</strong></div>
+              </div>
+              <p class="tour-note"><i class="bx bx-credit-card" aria-hidden="true"></i>Konfirmasi di demo menambahkan pesanan ke antrean dapur tanpa menagih uang.</p>
             </div>
             <div class="tour-scene" id="alur-dapur">
               <p class="tour-role">Layar dapur · KDS</p>
               <h3>Antrean dapur</h3>
               <div class="tour-box tour-ticket">
-                <div class="tour-line"><span><small>Tiket #104</small><b>Meja 04</b></span><span class="tour-state tour-new">Pesanan baru</span></div>
-                <div class="tour-line"><span><b>1 × Nasi goreng kampung</b><small>Tanpa cabai</small></span></div>
-                <div class="tour-line"><span><b>1 × Es teh manis</b><small>Sedikit es</small></span></div>
+                <div class="tour-line"><span><small>Tiket #104</small><b>Meja 01</b></span><span class="tour-state tour-new">Sedang disiapkan</span></div>
+                <div class="tour-line"><b>1 × Nasi Ayam Bakar</b></div>
+                <div class="tour-line"><b>1 × Es Teh Manis</b></div>
+                <div class="tour-line"><span>Catatan pesanan</span><strong>Sambal dipisah</strong></div>
               </div>
-              <p class="tour-note"><i class="bx bx-dish" aria-hidden="true"></i>Dapur langsung menerima rincian yang dipilih pelanggan di ponsel.</p>
-            </div>
-            <div class="tour-scene" id="alur-kasir">
-              <p class="tour-role">Panel kasir</p>
-              <h3>Pembayaran Meja 04</h3>
-              <div class="tour-box">
-                <div class="tour-line"><b>Transaksi #104</b><span class="tour-state">Lunas</span></div>
-                <div class="tour-line"><span>Metode pembayaran</span><strong>Online · Midtrans</strong></div>
-                <div class="tour-line tour-total"><b>Total dibayar</b><strong>Rp36.000</strong></div>
-              </div>
-              <p class="tour-note"><i class="bx bx-credit-card" aria-hidden="true"></i>Kasir melihat status pembayaran meja. Demo menggunakan Midtrans dalam mode sandbox.</p>
+              <p class="tour-note"><i class="bx bx-dish" aria-hidden="true"></i>Staf memperbarui status hingga pesanan siap disajikan, lalu menandainya selesai. Pelanggan bisa melihat status di ponsel.</p>
             </div>
             <div class="tour-scene" id="alur-laporan">
               <p class="tour-role">Laporan pemilik</p>
               <h3>Penjualan hari ini</h3>
               <div class="tour-box">
-                <div class="tour-line tour-total"><span><small>Total penjualan</small><b>Rp36.000</b></span><strong>1 transaksi</strong></div>
-                <h4 class="tour-chart-title">Penjualan per menu</h4>
-                <div class="tour-line tour-chart-row"><span>Nasi goreng kampung</span><b>Rp28.000</b><meter min="0" max="36000" value="28000" aria-label="Bagian penjualan nasi goreng"></meter></div>
-                <div class="tour-line tour-chart-row"><span>Es teh manis</span><b>Rp8.000</b><meter min="0" max="36000" value="8000" aria-label="Bagian penjualan es teh"></meter></div>
+                <div class="tour-line tour-total"><span><small>Omzet harian</small><b>Rp40.000</b></span><strong>1 transaksi</strong></div>
+                <h4 class="tour-chart-title">Omzet per cara pesan</h4>
+                <div class="tour-line tour-chart-row"><span>Makan di Tempat</span><b>Rp40.000</b><meter min="0" max="40000" value="40000" aria-label="Bagian omzet dari makan di tempat"></meter></div>
               </div>
-              <p class="tour-note"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>Pesanan #104 menyumbang Rp36.000 dari dua menu yang terjual.</p>
+              <p class="tour-note"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>Transaksi masuk laporan sesuai tanggal pembayaran WIB dan bisa diunduh sebagai CSV.</p>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ======= Template QR ======= -->
+    <section id="template-qr" class="saji-templates section-bg" aria-labelledby="template-qr-title">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="template-qr-title">Contoh template QR</h2>
+          <p>Pilih poster untuk memperbesar. Untuk mencoba langsung, gunakan <a href="#demo">QR Meja 01 di bagian demo</a>.</p>
+        </div>
+
+        <ul class="saji-template-grid">
+          <li>
+            <a class="portfolio-lightbox saji-template-card" href="img/Design/QR/Scan%20Me%20%281%29.png" data-gallery="saji-templates" data-type="image" data-title="Poster QR biru muda">
+              <img src="img/Design/QR/Scan%20Me%20%281%29.png" width="1080" height="1920" alt="Poster Scan Me berlatar biru muda dengan tangan bersarung memegang nampan" loading="lazy" decoding="async">
+              <span>Biru muda <i class="bx bx-expand" aria-hidden="true"></i></span>
+            </a>
+          </li>
+          <li>
+            <a class="portfolio-lightbox saji-template-card" href="img/Design/QR/Scan%20Me%20%282%29.png" data-gallery="saji-templates" data-type="image" data-title="Poster QR merah">
+              <img src="img/Design/QR/Scan%20Me%20%282%29.png" width="1080" height="1920" alt="Poster Scan Me berlatar merah bertekstur dengan pelayan membawa nampan" loading="lazy" decoding="async">
+              <span>Merah <i class="bx bx-expand" aria-hidden="true"></i></span>
+            </a>
+          </li>
+          <li>
+            <a class="portfolio-lightbox saji-template-card" href="img/Design/QR/Scan%20Me%20%283%29.png" data-gallery="saji-templates" data-type="image" data-title="Poster QR krem">
+              <img src="img/Design/QR/Scan%20Me%20%283%29.png" width="1080" height="1920" alt="Poster Scan Me berlatar krem dengan nampan disodorkan dari kanan" loading="lazy" decoding="async">
+              <span>Krem <i class="bx bx-expand" aria-hidden="true"></i></span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -251,42 +283,39 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Coba demo Malalabar</h2>
-          <p>Coba pesan dari meja demo dengan menu contoh dan simulasi pembayaran.</p>
+          <h2>Coba demo SatSetSaji</h2>
+          <p>Malalabar menyediakan keempat cara pesan di demo. Gunakan data contoh untuk menjelajahi alur pelanggan dan dapur.</p>
         </div>
 
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4 col-md-6">
-            <div class="demo-card text-center">
-              <img src="img/demo-qr.png" class="img-fluid demo-qr" alt="Kode QR meja demo SatSetSaji">
-              <p class="mt-3">Pindai dengan kamera ponsel untuk memesan dari meja demo.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <a class="demo-card" href="https://malalabar-customer.vercel.app/order?t=v5ZsgMHstEYMxnIzo-tZBu_zC7UkBbTOQKEewhS0vJk.AsaI2s_loCGNDET6M8rsg-9gOvDXfC3srR68cH4AVw0" target="_blank" rel="noopener">
+            <a class="demo-card" href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/" target="_blank" rel="noopener">
               <i class="bx bx-mobile-alt" aria-hidden="true"></i>
-              <h4>Aplikasi Pelanggan</h4>
-              <p>Buka menu meja demo langsung di browser, tanpa perlu memindai QR.</p>
-              <span class="demo-link">Buka menu demo</span>
+              <h4>Aplikasi pelanggan</h4>
+              <p>Cari restoran, pilih cara pesan, dan lihat riwayat pesanan.</p>
+              <span class="demo-link">Buka demo pelanggan</span>
             </a>
           </div>
           <div class="col-lg-4 col-md-6">
-            <div class="demo-card">
-              <i class="bx bx-lock-alt" aria-hidden="true"></i>
-              <h4>Demo Admin, Kasir &amp; Dapur</h4>
-              <p>Akses panel admin, kasir, dan dapur (KDS) diberikan atas permintaan melalui email.</p>
-              <a href="mailto:founder@electricianinsomniac.my.id?subject=Permintaan%20akses%20demo%20admin%20SatSetSaji" class="btn-hero btn-hero-outline btn-small">Minta akses demo admin</a>
-              <a href="https://malalabar-admin.vercel.app/cashier" class="d-block mt-3" target="_blank" rel="noopener">Masuk sebagai staf</a>
-            </div>
+            <a class="demo-card" href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/q/malalabar-demo.table.43a2e3f036d7" target="_blank" rel="noopener">
+              <img class="saji-demo-qr" src="img/satsetsaji-demo-qr.png" width="112" height="112" alt="" loading="lazy">
+              <h4>Menu Meja 01 Malalabar</h4>
+              <p>Pindai QR atau buka menu langsung untuk mencoba pesan makan di tempat.</p>
+              <span class="demo-link">Buka menu meja</span>
+            </a>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <a class="demo-card" href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/dapur" target="_blank" rel="noopener">
+              <i class="bx bx-dish" aria-hidden="true"></i>
+              <h4>Dashboard dapur</h4>
+              <p>Pilih Malalabar dan klik “Masuk sebagai dapur demo” untuk mencoba antrean, QR, dan laporan.</p>
+              <span class="demo-link">Buka demo dapur</span>
+            </a>
           </div>
         </div>
 
         <div class="demo-note">
-          <p><i class="bi bi-info-circle" aria-hidden="true"></i> <strong>Catatan demo:</strong></p>
-          <ul>
-            <li>Pembayaran memakai Midtrans mode sandbox — tidak ada uang sungguhan yang ditagih.</li>
-            <li>Server demo bisa butuh sekitar 1 menit untuk aktif saat pertama kali dibuka.</li>
-          </ul>
+          <p class="mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> Pembayaran QRIS di demo hanya simulasi. QRIS otomatis untuk merchant masih dalam pengembangan.</p>
         </div>
 
       </div>
@@ -305,14 +334,14 @@
           <article class="saji-plan">
             <h3>Gratis</h3>
             <strong class="saji-price">Rp0</strong>
-            <p>Hingga 50 pesanan per dapur per bulan.</p>
+            <p>Untuk 50 pesanan berhasil pertama per dapur.</p>
             <a href="mailto:founder@electricianinsomniac.my.id?subject=Uji%20coba%20SatSetSaji%20untuk%20usaha%20saya&amp;body=Halo%20SatSetSaji%2C%0D%0ASaya%20ingin%20mencoba%20pesan%20lewat%20QR.%0D%0ANama%20usaha%3A%20%0D%0AJenis%20usaha%3A%20%0D%0ALokasi%3A%20" class="btn-hero">Ajukan Uji Coba Gratis</a>
           </article>
           <article class="saji-plan saji-plan-promo">
-            <h3>Promo</h3>
-            <div><strong class="saji-price">Rp50.000</strong><span class="saji-price-unit">per dapur per bulan</span></div>
-            <p>Kuota tambahan</p>
-            <a href="mailto:founder@electricianinsomniac.my.id?subject=Kuota%20tambahan%20SatSetSaji" class="btn-hero btn-hero-outline">Tanya kuota tambahan</a>
+            <h3>Paket tanpa batas</h3>
+            <div><strong class="saji-price">Rp50.000</strong><span class="saji-price-unit">contoh harga di demo</span></div>
+            <p>Paket demo berlaku satu bulan kalender. Hubungi SatSetSaji untuk harga usaha Anda.</p>
+            <a href="mailto:founder@electricianinsomniac.my.id?subject=Harga%20paket%20SatSetSaji" class="btn-hero btn-hero-outline">Tanya harga paket</a>
           </article>
           <article class="saji-plan">
             <h3>Enterprise</h3>
@@ -321,7 +350,6 @@
             <a href="mailto:founder@electricianinsomniac.my.id?subject=Penawaran%20Enterprise%20SatSetSaji" class="btn-hero btn-hero-outline">Hubungi SatSetSaji</a>
           </article>
         </div>
-        <p class="text-center mt-4 mb-0">Tanpa komisi SatSetSaji per pesanan. Biaya pemrosesan pembayaran mengikuti penyedianya.</p>
 
       </div>
     </section><!-- End Paket & Harga -->
@@ -331,87 +359,77 @@
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
-          <h2>Fitur Utama</h2>
-          <p>Mulai dari QR di meja. Saat pesanan masuk, dapur melihat apa yang perlu dimasak, kasir melihat status bayar, dan pemilik bisa mengikuti penjualan usahanya.</p>
+          <h2>Fitur SatSetSaji</h2>
         </div>
 
         <div class="row gy-4">
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
-              <i class="bx bx-qr-scan" aria-hidden="true"></i>
-              <h4>Pesan lewat QR meja</h4>
-              <p>Pelanggan memesan dari ponsel lewat QR di meja, tanpa instal aplikasi.</p>
+              <i class="bx bx-map" aria-hidden="true"></i>
+              <h4>Cari restoran terdekat</h4>
+              <p>Cari berdasarkan nama atau area. Izinkan akses lokasi untuk mengurutkan restoran berdasarkan jarak.</p>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
               <i class="bx bx-food-menu" aria-hidden="true"></i>
-              <h4>Menu digital</h4>
-              <p>Menu dengan foto dan opsi kustomisasi.</p>
+              <h4>Menu digital dan rekomendasi</h4>
+              <p>Lihat foto, rating, menu populer, dan pilihan unggulan restoran sebelum memesan.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+              <i class="bx bx-receipt" aria-hidden="true"></i>
+              <h4>Lacak status dan riwayat</h4>
+              <p>Pantau pesanan hingga siap disajikan atau diambil. Buka kembali pesanan sebelumnya di perangkat yang sama.</p>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
               <i class="bx bx-dish" aria-hidden="true"></i>
-              <h4>Pesanan real-time ke dapur</h4>
-              <p>Pesanan masuk seketika ke layar dapur (Kitchen Display System/KDS).</p>
+              <h4>Antrean dapur dan QR siap cetak</h4>
+              <p>Kelola pesanan dari semua cara pesan. Cetak QR untuk tiap meja atau cara pesan yang aktif.</p>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
-              <i class="bx bx-credit-card" aria-hidden="true"></i>
-              <h4>Kasir &amp; pembayaran online</h4>
-              <p>Panel kasir dengan pembayaran online melalui Midtrans (mode sandbox di demo).</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <i class="bx bx-qr" aria-hidden="true"></i>
-              <h4>Manajemen meja &amp; QR</h4>
-              <p>Kelola daftar meja dan kode QR untuk setiap meja.</p>
+              <i class="bx bx-time-five" aria-hidden="true"></i>
+              <h4>Status restoran dan stok PO</h4>
+              <p>Jeda pesanan dengan waktu buka otomatis, tandai menu habis, dan atur jumlah porsi PO untuk besok.</p>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
               <i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>
-              <h4>Laporan &amp; analitik</h4>
-              <p>Penjualan, menu terlaris, dan penjualan per jam.</p>
+              <h4>Laporan harian dan ekspor CSV</h4>
+              <p>Lihat omzet per cara pesan, menu terlaris, dan jam pembayaran teramai. Unduh rekap atau rincian transaksi.</p>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="feature-card">
-              <i class="bx bx-shield-quarter" aria-hidden="true"></i>
-              <h4>Peran staf &amp; audit log</h4>
-              <p>Hak akses terpisah untuk kasir dan admin, dengan catatan aktivitas (audit log).</p>
+              <i class="bx bx-bulb" aria-hidden="true"></i>
+              <h4>Insight penjualan</h4>
+              <p>Dapatkan saran persiapan dari laporan harian saat AI dikonfigurasi. Ringkasan data tetap tersedia saat layanan AI tidak aktif.</p>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
-            <!-- Status kartu ini mengikuti data-ai-insight di tag <html> -->
-            <div class="feature-card feature-ai">
-              <span class="badge-soon ai-soon">Segera hadir</span>
-              <span class="badge-live ai-live">Tersedia</span>
-              <i class="bx bx-bulb" aria-hidden="true"></i>
-              <h4>AI Insight</h4>
-              <p>Ringkasan laporan penjualan dalam bahasa Indonesia yang dibuat oleh Claude (Anthropic).</p>
+            <div class="feature-card">
+              <i class="bx bx-star" aria-hidden="true"></i>
+              <h4>Rating dan komentar</h4>
+              <p>Pelanggan bisa memberi rating setelah pesanan selesai. Staf melihat komentar di dashboard, dengan opsi notifikasi WhatsApp untuk rating 1–4 jika dikonfigurasi.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+              <i class="bx bx-gift" aria-hidden="true"></i>
+              <h4>Google Maps dan promo makan di tempat</h4>
+              <p>Hubungkan profil outlet ke Google Maps. Jika promo aktif, pelanggan yang memesan lewat QR meja bisa memilih hadiah setelah membuka Maps. Ulasan tetap sukarela.</p>
             </div>
           </div>
         </div>
 
       </div>
     </section><!-- End Fitur -->
-
-    <!-- ======= Dalam Pengembangan ======= -->
-    <section id="status" class="status saji-upcoming" aria-labelledby="status-title">
-      <div class="container" data-aos="fade-up">
-        <div class="saji-roadmap">
-          <h2 id="status-title">Dalam Pengembangan</h2>
-          <ul class="d-flex flex-wrap gap-3 list-unstyled mb-0">
-            <li><i class="bi bi-bag" aria-hidden="true"></i> Pesan bungkus</li>
-            <li><i class="bi bi-calendar-check" aria-hidden="true"></i> PO dengan pilihan jam ambil</li>
-          </ul>
-        </div>
-      </div>
-    </section><!-- End Dalam Pengembangan -->
 
     <!-- ======= Founder ======= -->
     <section id="founder" class="founder section-bg">
@@ -441,10 +459,10 @@
 
         <div class="section-title">
           <h2>About (English)</h2>
-          <p>Self-service ordering for food stalls, cafés, and PlayStation lounges in Indonesia.</p>
+          <p>Self-service food ordering and kitchen management for Indonesian restaurants.</p>
         </div>
 
-        <p>Guests scan a QR code at their table or console and order on their phones. Staff receive the order with its location. Restoran Malalabar tested the QR ordering flow. The public demo uses sample orders and simulated payments. Businesses can request a trial by email for up to 50 free orders per kitchen per month.</p>
+        <p>Guests can scan a table QR code, schedule a same-day pickup, pre-order for tomorrow, or order takeaway. Staff manage the queue, menu availability, and daily sales in the kitchen dashboard. The public demo uses sample data and simulated QRIS payments. The first 50 successful orders per kitchen are free.</p>
 
       </div>
     </section><!-- End About (English) -->

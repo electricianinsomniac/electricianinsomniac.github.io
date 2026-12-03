@@ -35,7 +35,27 @@
 #hero .saji-pilot { font-size: .95rem; line-height: 1.5; }
 #hero .saji-offer { font-weight: 600; }
 #hero .saji-pilot { margin-top: .35rem; }
-.saji-counter { margin: 0; text-align: center; color: #385269; }
+.saji-mockup {
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  text-align: center;
+  color: #385269;
+}
+.saji-mockup-stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem) 1rem;
+  border-radius: 2rem;
+  background: radial-gradient(ellipse at 55% 30%, #3266a6, #182a58 74%);
+  box-shadow: 0 1rem 2.5rem #172c4c26;
+}
+.saji-mockup img {
+  display: block;
+  width: min(78%, 14.5rem);
+  height: auto;
+  filter: drop-shadow(0 .75rem 1rem #091a38a0);
+}
+.saji-mockup figcaption { margin-top: .75rem; font-size: .9375rem; }
 #cara-kerja .step h3 {
   margin: .75rem 0 .5rem;
   color: #45505b;
@@ -62,36 +82,45 @@
 .saji-price-unit { display: block; color: #385269; }
 .saji-plan p { margin: .5rem 0 1.3rem; }
 .saji-plan .btn-hero { margin-top: auto; padding-inline: 1rem; text-align: center; }
-.saji-upcoming { padding-top: 0; }
-.saji-roadmap {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .75rem 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid #dbe4ec;
-  border-radius: .85rem;
-  background: #f4f8fb;
-  color: #385269;
-}
-.saji-roadmap h2 { margin: 0; color: #102e46; font-size: 1.25rem; font-weight: 700; }
-.saji-roadmap i { margin-right: .25rem; color: #135f9b; }
-.saji-table-sign {
+.saji-template-grid {
   display: grid;
-  justify-items: center;
-  gap: .85rem;
-  max-width: 17rem;
-  margin: auto;
-  padding: 1.6rem 1.25rem;
-  color: white;
-  background: linear-gradient(155deg, #155b80, #102e46);
-  border-radius: 1.25rem 1.25rem .3rem .3rem;
-  border-bottom: .45rem solid #72c5dc;
-  box-shadow: 0 .8rem 1.8rem #173b5424;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 2.5vw, 1.75rem);
+  max-width: 48rem;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
 }
-.saji-table-sign strong { font-size: 1.65rem; line-height: 1.15; }
-.saji-table-sign img { background: white; padding: .5rem; border-radius: .4rem; }
-.saji-counter figcaption { margin-top: .9rem; font-size: .9rem; }
+.saji-template-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #dbe4ec;
+  border-radius: .9rem;
+  background: #fff;
+  color: #102e46;
+  box-shadow: 0 .5rem 1.25rem #173b5414;
+}
+.saji-template-card:hover { border-color: #135f9b; color: #135f9b; }
+.saji-template-card:focus-visible { outline: 3px solid #135f9b; outline-offset: 3px; }
+.saji-template-card img { display: block; width: 100%; height: auto; }
+.saji-template-card span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  font-weight: 600;
+}
+.saji-templates .section-title a { text-decoration: underline; }
+.saji-demo-qr {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: .75rem;
+  border: 1px solid #dbe4ec;
+  border-radius: .5rem;
+  background: #fff;
+}
 @media (max-width: 991px) {
   .saji-plans { grid-template-columns: 1fr; max-width: 36rem; margin-inline: auto; }
 }
@@ -103,6 +132,16 @@
 @media (max-width: 575px) {
   #hero .hero-actions { margin-top: 1.25rem; }
   #hero .hero-actions .btn-hero { width: 100%; }
+  .saji-template-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(68%, 14rem);
+    overflow-x: auto;
+    scroll-snap-type: inline mandatory;
+    scroll-padding-inline-start: .375rem;
+    padding: .375rem .375rem 1rem;
+  }
+  .saji-template-grid li { scroll-snap-align: start; }
 }
 
 .saji-tour {
