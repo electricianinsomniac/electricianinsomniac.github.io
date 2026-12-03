@@ -35,7 +35,7 @@
 
   <!-- Template Main CSS File -->
   <link href="css/style.css?v=20261014" rel="stylesheet">
-  <link href="css/satsetsaji-tour.css" rel="stylesheet">
+  <link href="css/satsetsaji-tour.css?v=20261203" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: MyResume - v4.10.0
@@ -48,7 +48,7 @@
 <body>
 
   <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-lg-none" role="button" aria-label="Buka menu"></i>
+  <button type="button" class="bi bi-list mobile-nav-toggle d-lg-none" aria-label="Menu navigasi"></button>
   <!-- ======= Header ======= -->
   <header id="header" class="d-flex flex-column justify-content-center">
 
@@ -74,14 +74,13 @@
       <div class="saji-hero-grid">
         <div>
           <p class="saji-wordmark"><i class="bx bx-dish" aria-hidden="true"></i> SatSetSaji</p>
-          <h1>Pesan di meja atau jadwalkan untuk dibawa pulang.</h1>
-          <p class="hero-sub">Pelanggan memesan dari browser. Dapur mengelola pesanan makan di tempat, pickup terjadwal, pre-order besok, dan bungkus dalam satu antrean.</p>
+          <h1>Temukan tempat makan. <em>Pesan sat set.</em></h1>
+          <p class="hero-sub">Pesan dari meja, jadwalkan pickup hari ini, pre-order untuk besok, atau bungkus dari restoran pilihanmu.</p>
           <div class="hero-actions">
-            <a href="mailto:founder@electricianinsomniac.my.id?subject=Uji%20coba%20SatSetSaji%20untuk%20usaha%20saya&amp;body=Halo%20SatSetSaji%2C%0D%0ASaya%20ingin%20mencoba%20pesan%20lewat%20QR.%0D%0ANama%20usaha%3A%20%0D%0AJenis%20usaha%3A%20%0D%0ALokasi%3A%20" class="btn-hero">Ajukan Uji Coba Gratis</a>
-            <a href="#demo" class="btn-hero btn-hero-outline">Coba Demo</a>
+            <a href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/" class="btn-hero" target="_blank" rel="noopener">Coba Demo SatSetSaji</a>
+            <a href="#demo" class="btn-hero btn-hero-outline"><i class="bx bx-qr-scan" aria-hidden="true"></i> Pindai QR Demo</a>
           </div>
-          <p class="saji-offer">50 pesanan berhasil pertama gratis per dapur.</p>
-          <p class="saji-pilot">Alur pesan lewat QR sudah diuji di Restoran Malalabar.</p>
+          <p class="saji-offer">Punya usaha kuliner? <a href="#kontak">Lihat paket dan uji coba gratis</a>.</p>
         </div>
         <figure class="saji-mockup">
           <div class="saji-mockup-stage">
@@ -191,15 +190,15 @@
               <div class="tour-pair">
                 <div class="tour-placard">
                   <span>Malalabar</span>
-                  <img src="img/satsetsaji-demo-qr.png" width="128" height="128" alt="QR untuk membuka menu Meja 01 Malalabar">
+                  <i class="bx bx-qr tour-qr-symbol" aria-hidden="true"></i>
                   <b>Meja 01</b>
                 </div>
                 <div class="tour-box tour-detail">
                   <h4>Detail meja</h4>
-                  <dl><dt>Restoran</dt><dd>Malalabar</dd><dt>Nomor meja</dt><dd>01</dd><dt>Tujuan QR</dt><dd>Menu digital</dd></dl>
+                  <dl><dt>Restoran</dt><dd>Malalabar</dd><dt>Nomor meja</dt><dd>01</dd><dt>Tujuan QR meja</dt><dd>Menu digital</dd></dl>
                 </div>
               </div>
-              <p class="tour-note"><i class="bx bx-mobile-alt" aria-hidden="true"></i>Setiap meja memiliki QR sendiri agar pesanan sampai dengan nomor meja yang tepat.</p>
+              <p class="tour-note"><i class="bx bx-mobile-alt" aria-hidden="true"></i>Ilustrasi QR meja. Setiap meja memiliki QR sendiri agar nomor meja ikut tercatat di pesanan.</p>
             </div>
             <div class="tour-scene" id="alur-menu">
               <p class="tour-role">Menu pelanggan</p>
@@ -252,7 +251,7 @@
       <div class="container">
         <div class="section-title">
           <h2 id="template-qr-title">Contoh template QR</h2>
-          <p>Pilih poster untuk memperbesar. Untuk mencoba langsung, gunakan <a href="#demo">QR Meja 01 di bagian demo</a>.</p>
+          <p>Pilih poster untuk memperbesar. Untuk membuka aplikasi, pindai <a href="#demo">QR demo SatSetSaji</a>.</p>
         </div>
 
         <ul class="saji-template-grid">
@@ -284,31 +283,23 @@
 
         <div class="section-title">
           <h2>Coba demo SatSetSaji</h2>
-          <p>Malalabar menyediakan keempat cara pesan di demo. Gunakan data contoh untuk menjelajahi alur pelanggan dan dapur.</p>
+          <p>Jelajahi restoran dan cara pesan dari beranda demo, atau coba kelola pesanan dari dashboard dapur.</p>
         </div>
 
         <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4 col-md-6">
+          <div class="col-lg-5 col-md-6">
             <a class="demo-card" href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/" target="_blank" rel="noopener">
-              <i class="bx bx-mobile-alt" aria-hidden="true"></i>
+              <img class="saji-demo-qr" src="img/satsetsaji-demo-qr.png?v=2" width="128" height="128" alt="QR beranda demo SatSetSaji" loading="lazy">
               <h4>Aplikasi pelanggan</h4>
-              <p>Cari restoran, pilih cara pesan, dan lihat riwayat pesanan.</p>
-              <span class="demo-link">Buka demo pelanggan</span>
+              <p>Pindai QR atau buka beranda demo untuk mencari restoran dan memilih cara pesan.</p>
+              <span class="demo-link">Buka demo SatSetSaji</span>
             </a>
           </div>
-          <div class="col-lg-4 col-md-6">
-            <a class="demo-card" href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/q/malalabar-demo.table.43a2e3f036d7" target="_blank" rel="noopener">
-              <img class="saji-demo-qr" src="img/satsetsaji-demo-qr.png" width="112" height="112" alt="" loading="lazy">
-              <h4>Menu Meja 01 Malalabar</h4>
-              <p>Pindai QR atau buka menu langsung untuk mencoba pesan makan di tempat.</p>
-              <span class="demo-link">Buka menu meja</span>
-            </a>
-          </div>
-          <div class="col-lg-4 col-md-6">
+          <div class="col-lg-5 col-md-6">
             <a class="demo-card" href="https://sudden-housewares-metropolitan-driving.trycloudflare.com/dapur" target="_blank" rel="noopener">
               <i class="bx bx-dish" aria-hidden="true"></i>
               <h4>Dashboard dapur</h4>
-              <p>Pilih Malalabar dan klik “Masuk sebagai dapur demo” untuk mencoba antrean, QR, dan laporan.</p>
+              <p>Pilih restoran lalu klik “Masuk sebagai dapur demo” untuk mencoba antrean, QR, dan laporan.</p>
               <span class="demo-link">Buka demo dapur</span>
             </a>
           </div>
