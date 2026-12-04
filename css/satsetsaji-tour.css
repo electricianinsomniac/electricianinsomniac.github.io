@@ -199,6 +199,45 @@ body:not(.mobile-nav-active) .mobile-nav-toggle {
 .saji-price-unit { display: block; color: #385269; }
 .saji-plan p { margin: .5rem 0 1.3rem; }
 .saji-plan .btn-hero { margin-top: auto; padding-inline: 1rem; text-align: center; }
+.saji-table-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, .7fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  max-width: 56rem;
+  margin: 0 auto clamp(1.75rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 5vw, 3rem);
+  border: 2px solid var(--saji-navy);
+  border-radius: 1.5rem;
+  background: var(--saji-navy);
+  color: #fff;
+  box-shadow: .3rem .4rem 0 #0a1738;
+}
+.saji-table-label {
+  margin-bottom: .45rem;
+  color: var(--saji-yellow);
+  font-weight: 700;
+}
+.saji-table-banner h3 {
+  margin-bottom: .6rem;
+  font: 400 clamp(2.1rem, 5.5vw, 4rem)/1.05 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+.saji-table-banner-copy > p:not(.saji-table-label) { max-width: 30ch; margin-bottom: 1.25rem; }
+.saji-table-banner-link {
+  display: inline-flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: .6rem;
+  color: var(--saji-yellow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.saji-table-banner-link:hover { color: #fff; }
+.saji-table-banner-link:focus-visible { outline: 2px solid var(--saji-yellow); outline-offset: .3rem; }
+.saji-table-banner-link img { border-radius: .5rem; }
+.saji-table-mockup { width: min(100%, 13rem); height: auto; justify-self: center; }
 .saji-template-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -274,6 +313,8 @@ body:not(.mobile-nav-active) .mobile-nav-toggle {
   #hero .saji-hero-grid h1 { font-size: clamp(2.7rem, 12vw, 3.7rem); }
   #hero .hero-actions { margin-top: 1.25rem; }
   #hero .hero-actions .btn-hero { width: 100%; }
+  .saji-table-banner { grid-template-columns: minmax(0, 1fr); }
+  .saji-table-mockup { width: min(56%, 9rem); }
   .saji-template-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
