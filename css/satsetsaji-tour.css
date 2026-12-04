@@ -298,27 +298,81 @@ body:not(.mobile-nav-active) .mobile-nav-toggle {
   #hero.hero-product { padding-left: 100px; }
 }
 @media (max-width: 991px) {
+  .saji-page #main { margin-left: 0; }
   .saji-plans { grid-template-columns: 1fr; max-width: 36rem; margin-inline: auto; }
+  .saji-page #header { justify-content: flex-start !important; }
+  .saji-page #navbar { margin-block: auto; }
+  .saji-page .nav-menu a { height: 48px; margin-bottom: .375rem; }
 }
 @media (max-width: 767px) {
-  #hero.hero-product { padding-block: 4.25rem 2.5rem; }
+  .saji-page :is(#hero, #main > section, #footer) > .container { --bs-gutter-x: 2rem; }
+  .saji-page #main > section { padding-block: clamp(2.25rem, 7vw, 3.5rem); }
+  .saji-page .section-title { padding-bottom: 1.1rem; text-align: left; }
+  .saji-page .section-title h2 { margin-bottom: .7rem; padding-bottom: .625rem; text-wrap: balance; }
+  .saji-page .section-title h2::before { left: 0; width: 5rem; }
+  .saji-page .section-title h2::after { left: 0; width: 2rem; }
+  .saji-page .section-title h2:last-child { margin-bottom: 0; }
+  #hero.hero-product { padding-block: 4rem 1.75rem; }
   .saji-hero-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    padding: clamp(1.125rem, 4.5vw, 2rem);
+    box-shadow: .25rem .3rem 0 var(--saji-navy);
     background-image: linear-gradient(180deg, #162650 41%, #162650b8 70%, #16265066),
       url("../img/satsetsaji-hero.webp");
   }
-  .saji-mockup img { width: min(52%, 13rem); }
+  #hero .saji-wordmark { margin-bottom: .85rem; font-size: 1.125rem; }
+  #hero .saji-wordmark i { width: 2rem; height: 2rem; }
+  #hero .saji-hero-grid h1 { max-width: none; font-size: clamp(2.35rem, 10.8vw, 3.7rem); }
+  #hero .saji-hero-grid h1 em { font-size: .72em; text-wrap: balance; }
+  #hero .saji-hero-grid .hero-sub { margin-top: .625rem; font-size: 1rem; }
+  #hero .hero-actions { gap: .625rem; margin-top: 1rem; }
+  #hero .saji-hero-grid .btn-hero { min-height: 48px; padding: .625rem 1rem; text-align: center; }
+  #hero .saji-offer { margin-top: .75rem; }
+  .saji-mockup img { width: min(46%, 10rem); }
+  .saji-page #main > section > .container > .row { --bs-gutter-y: .875rem; }
+  #cara-kerja .steps, .saji-plans { gap: .875rem; }
+}
+@media (min-width: 576px) and (max-width: 767px) {
+  .saji-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .55fr);
+    background-image: linear-gradient(90deg, #162650 45%, #162650ab 80%, #16265066),
+      url("../img/satsetsaji-hero.webp");
+  }
+  #hero .saji-hero-grid h1 { font-size: clamp(2.5rem, 6.5vw, 3.15rem); }
+  .saji-mockup img { width: min(100%, 9rem); }
 }
 @media (max-width: 575px) {
-  #hero .saji-hero-grid h1 { font-size: clamp(2.7rem, 12vw, 3.7rem); }
-  #hero .hero-actions { margin-top: 1.25rem; }
   #hero .hero-actions .btn-hero { width: 100%; }
-  .saji-table-banner { grid-template-columns: minmax(0, 1fr); }
-  .saji-table-mockup { width: min(56%, 9rem); }
+  #cara-kerja .step {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: start;
+    gap: .375rem .75rem;
+    padding: 1rem;
+  }
+  #cara-kerja .step-num { grid-column: 1; position: static; }
+  #cara-kerja .step > i { display: none; }
+  #cara-kerja .step h3 { align-self: center; margin: 0; }
+  #cara-kerja .step p { grid-column: 2; }
+  .saji-plan { padding: 1rem; }
+  .saji-plan .btn-hero { width: 100%; }
+  .saji-table-banner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: .625rem .875rem;
+    padding: 1rem;
+  }
+  .saji-table-banner-copy { display: contents; }
+  .saji-table-banner-copy > :is(p, h3) { grid-column: 1 / -1; margin: 0; }
+  .saji-table-banner-copy > p:not(.saji-table-label) { margin: 0 0 .375rem; }
+  .saji-table-banner-link { font-size: .875rem; }
+  .saji-table-banner-link img { max-width: 100%; height: auto; }
+  .saji-table-mockup { width: min(100%, 7.75rem); }
   .saji-template-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: min(68%, 14rem);
+    grid-auto-columns: min(64%, 13rem);
+    gap: .75rem;
     overflow-x: auto;
     scroll-snap-type: inline mandatory;
     scroll-padding-inline-start: .375rem;
@@ -475,14 +529,14 @@ body:not(.mobile-nav-active) .mobile-nav-toggle {
 .tour-chart-row meter::-moz-meter-bar { background: #277fb3; }
 @media (max-width: 767px) {
   .tour-layout:has(.tour-controls:not([hidden])) { grid-template-columns: 1fr; gap: 1rem; }
-  .tour-steps { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .tour-steps button, .tour-steps button[aria-current] { display: flex; gap: .35rem; min-height: 44px; padding: .45rem .6rem; font-size: .875rem; }
+  .tour-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
+  .tour-steps button, .tour-steps button[aria-current] { gap: .35rem; height: 100%; min-height: 44px; padding: .45rem .6rem; font-size: .875rem; }
   .tour-steps button[aria-current] small { display: none; }
   .tour-steps button[aria-current]::after { inset: auto .55rem .2rem; }
   .tour-intro { margin-bottom: 1rem; }
   .tour-brand { padding: .7rem; gap: .4rem; flex-wrap: wrap; }
   .tour-line, .tour-detail { padding: .8rem; }
-  .tour-scene { min-height: 25rem; }
+  .tour-scene { min-height: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .tour-controls:not([hidden]) + .tour-window .tour-scene:not([hidden]) .tour-box,
