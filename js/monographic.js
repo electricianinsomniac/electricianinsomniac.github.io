@@ -66,6 +66,7 @@ function sajiComparison(name, image, id, alt, ramai, generik) {
   };
 }
 const gordesLink = 'https://www.instagram.com/p/CFrzkeyH-uK/';
+const sookaPost = 'CFj3EkoHnY0';
 const studio = {
   iced: sajiComparison('Iced Drink Series', 'drink-series', 'iced',
     'Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru',
@@ -111,17 +112,18 @@ const studio = {
     generik: ['gordes-ai-generik.webp', 'Sate dengan filter sepia dan teks krem tipis',
       'Huruf tipis dan filter cokelat membuat nama kedai sulit terbaca. Di sampul asli, judul putih menonjol di atas latar gelap.']
   },
-  kopi: {
-    name: 'Mono Kopi', src: asset('portfolio-7.webp'),
-    original: 'https://www.electricianinsomniac.my.id/img/portfolio/portfolio-7.jpg',
-    alt: 'Konsep logo hitam geometris Mono Kopi pada gelas putih',
-    ramai: ['ai-ramai.webp', 'Kemasan dengan mahkota, pita, dan tulisan emas',
-      'Mahkota, pita, dan klaim rekaan menutupi gelas. Konsep Mono Kopi memakai satu simbol hitam yang juga mudah dikenali pada cangkir.'],
-    generik: ['ai-generik.webp', 'Gambar cangkir berwarna pucat pada gelas kopi',
-      'Ikon cangkir yang samar bisa mewakili banyak kedai. Monogram hitam memberi Mono Kopi bentuk khas yang terlihat dari jauh.']
+  sooka: {
+    name: 'Sooka Cafe', src: asset('sooka-cup.jpg'),
+    original: 'https://www.instagram.com/p/' + sookaPost + '/',
+    alt: 'Foto Sooka Cafe dengan dua pengendara berhelm yang berbagi minuman di tengah kota pada malam hari',
+    ramai: ['sooka-ai-ramai.webp', 'Pantulan cahaya neon dan kilau lampu kota di sekitar dua pengendara berhelm',
+      'Di simulasi AI, warna neon dan kilau lampu menarik perhatian ke latar. Dalam foto Monographic, cahaya lembut menonjolkan senyum, tangan, dan gelas Sooka Cafe.'],
+    generik: ['sooka-ai-generik.webp', 'Dua pengendara berbagi minuman dengan pencahayaan rata dan warna pucat',
+      'Cahaya yang rata membuat suasana malam kurang terasa. Dalam foto Monographic, gelas tampak jelas di depan jaket hitam dan lampu kota terlihat samar di belakangnya.']
   }
 };
-let brand = location.hash === '#spicy-savory' ? 'spicy' : 'iced';
+const comparisonLinks = {'#iced-drink-series':'iced', '#spicy-savory':'spicy', '#sooka-cafe':'sooka'};
+let brand = comparisonLinks[location.hash] || 'iced';
 let mode = 'ramai';
 const slider = $('split');
 const canvas = slider.closest('.canvas');
@@ -222,7 +224,7 @@ function drawComparison() {
   $('ai').alt = 'Simulasi AI. ' + alt;
   $('critique').textContent = text;
   setSource($('source'), item.original || item.src,
-    brand === 'kopi' ? 'Lihat konsep asli' : brand === 'gordes' ? 'Lihat unggahan asli' : 'Lihat desain utuh');
+    item.original ? 'Lihat unggahan asli' : 'Lihat desain utuh');
   syncPlayback();
 }
 function setSource(link, url, title) {
@@ -257,7 +259,7 @@ function openPair() {
   syncPlayback();
 }
 $('pair').addEventListener('click', openPair);
-if (location.hash === '#iced-drink-series' || location.hash === '#spicy-savory') openPair();
+if (comparisonLinks[location.hash]) openPair();
 
 const posts = [
   { name:studio.iced.name, title:'Banner minuman', drink:true, type:'konten', saji:true, project:'iced',
@@ -299,25 +301,26 @@ const posts = [
   { name:'Sate Gordes', title:'Foto menu', type:'foto', id:'CFy6A6RHEbg',
     images:[['gordes-oishi','Sate, jeruk nipis, dan mangkuk putih di atas papan saji']],
     copy:'Sudut pandang dekat memperlihatkan tekstur sate. Tulisan di pojok mengikuti garis papan saji.' },
-  { name:'Sooka', title:'Quality Time', type:'konten', id:'CFokmP3HKwl',
+  { name:'Sooka Cafe', title:'Quality Time', type:'konten', id:'CFokmP3HKwl',
     images:[['sooka-time','Dua orang berhelm membawa minuman di atas skuter merah']],
     copy:'Satu minuman di tengah perjalanan malam. Kata “Time” ditulis bebas agar terasa seperti catatan pada foto kenangan.' },
-  { name:'Mono Kopi', title:'Konsep identitas', type:'merek',
-    images:[['cup','Gelas bawa pulang berlogo Mono Kopi'],['mug','Cangkir di meja kedai'],['tabletop','Cangkir putih di depan dedaunan']],
-    copy:'Satu bentuk geometris diterapkan pada gelas bawa pulang dan cangkir. Kontras hitam putih menjaga logo mudah terbaca di kedua permukaan.' },
+  { name:studio.sooka.name, title:'Fotografi gaya hidup', type:'foto', id:sookaPost, project:'sooka', slug:'fotografi-sooka',
+    images:[['sooka-cup',studio.sooka.alt]],
+    copy:'Di tengah perjalanan malam, penumpang menyodorkan minuman kepada pengendara. Bingkai yang rapat mempertemukan ekspresi keduanya dengan gelas Sooka Cafe.' },
   { name:'Sate Gordes', title:'Seri foto produk', type:'foto', id:'CFrzkeyH-uK',
     images:[['gordes-table','Sajian sate dari atas dengan piring putih'],['gordes-composition','Komposisi tiga foto hidangan sate'],['gordes-detail','Detail sate diangkat dari piring']],
     copy:'Sudut lebar menunjukkan satu porsi utuh. Foto detail mengajak pembaca melihat permukaan sate lebih dekat.' },
-  { name:'Sooka', title:'Fotografi gaya hidup', type:'foto', id:'CFj3EkoHnY0',
-    images:[['sooka-cup','Minuman Sooka di tengah suasana kota pada malam hari']],
-    copy:'Gelas hadir di antara dua orang yang sedang berbagi momen. Latar kota dibuat samar agar perhatian jatuh pada ekspresi dan minuman.' },
+  { name:'Sooka Cafe', title:'Potret di jalan', type:'foto', id:'CFhLC5iHv8c',
+    images:[['sooka-portrait','Dua pengendara berhelm di atas skuter merah, dengan gelas Sooka Cafe di tangan penumpang'],
+      ['sooka-street','Pengendara menikmati minuman Sooka Cafe di antara lampu kendaraan']],
+    copy:'Dari samping, senyum penumpang dan gelas di tangannya terlihat jelas. Sudut depan memperlihatkan skuter merah dan lalu lintas malam di sekitar mereka.' },
   { name:'Sate Gordes', title:'Sampul karusel', type:'konten', id:'CFrzkeyH-uK',
     images:[['gordes','Judul Gordes menyatu dengan jajaran tusuk sate'],['gordes-table','Tampilan hidangan dari atas'],['gordes-composition','Detail dan porsi sate'],['gordes-detail','Sate dan saus dari dekat'],['gordes-end','Foto penutup karusel Gordes']],
     copy:'Sampul memadukan nama Gordes dengan susunan tusuk sate. Geser untuk mengikuti urutan foto dari sajian utuh sampai detail.' },
-  { name:'Mono Kopi', title:'Penerapan pada cangkir', type:'merek',
-    images:[['mug','Logo hitam Mono Kopi pada cangkir di meja kedai'],['tabletop','Cangkir putih Mono Kopi di depan dedaunan'],['cup','Logo pada gelas bawa pulang']],
-    copy:'Contoh penerapan logo pada cangkir dalam suasana kedai. Bandingkan ukurannya dengan versi gelas bawa pulang.' },
-  { name:'Sooka', title:'Cerita perjalanan', type:'konten', id:'CFhLC5iHv8c',
+  { name:'Mono Kopi', title:'Logo & mockup', type:'merek', slug:'logo-mono-kopi',
+    images:[['cup','Mockup logo Mono Kopi pada gelas bawa pulang'],['mug','Mockup logo hitam Mono Kopi pada cangkir putih'],['tabletop','Mockup cangkir Mono Kopi di depan dedaunan']],
+    copy:'Tiga mockup sederhana memperlihatkan ukuran dan keterbacaan logo Mono Kopi pada gelas bawa pulang dan cangkir.' },
+  { name:'Sooka Cafe', title:'Cerita perjalanan', type:'konten', id:'CFhLC5iHv8c',
     images:[['sooka','Skuter merah dan lampu kota pada sampul karusel'],['sooka-street','Minuman dibawa di atas skuter'],['sooka-portrait','Potret berdua memakai helm hitam'],['sooka-contact','Kolase detail perjalanan'],['sooka-end','Penutup karusel Sooka']],
     copy:'Warna merah skuter dan cahaya lampu jalan mengikat rangkaian foto. Setiap bingkai memperlihatkan bagian lain dari perjalanan.' },
   { name:'Sate Gordes', title:'Konten varian rasa', type:'konten', id:'CFuFeX9HXKQ',
@@ -359,7 +362,7 @@ const cards = posts.map((post,i) => {
   if (post.images.length > 1) {
     const count = document.createElement('span');
     count.className = 'stack';
-    count.textContent = post.images.length + ' foto';
+    count.textContent = post.images.length + (post.type === 'merek' ? ' mockup' : ' foto');
     card.firstChild.append(count);
   }
   card.addEventListener('click',() => openWork(i));
@@ -386,11 +389,14 @@ function renderWork() {
   $('modal-heading').textContent = flavor ? 'Es ' + flavor.toLowerCase() : post.name;
   $('category').textContent = (post.saji ? 'SatSetSaji · ' : '') + (flavor ? post.name : post.title);
   $('about-work').textContent = post.copy;
+  $('similar').textContent = post.type === 'foto' ? 'Diskusikan sesi foto' : 'Diskusikan desain serupa';
   $('compare-work').hidden = !post.project || frame !== 0;
   const original = post.saji ? file(key) : post.id ? 'https://www.instagram.com/p/' + post.id + '/' :
     'https://www.electricianinsomniac.my.id/img/portfolio/portfolio-' + sources[key] + '.jpg';
   setSource($('post'), original, post.id ? 'Lihat unggahan Instagram' : 'Buka gambar asli');
-  $('count').textContent = (visible.indexOf(selected)+1) + ' / ' + visible.length + (post.images.length>1?' · Foto ' + (frame+1) + '/' + post.images.length:'');
+  const unit = post.type === 'merek' ? 'Mockup' : 'Foto';
+  $('count').textContent = (visible.indexOf(selected)+1) + ' / ' + visible.length +
+    (post.images.length > 1 ? ' · ' + unit + ' ' + (frame+1) + '/' + post.images.length : '');
   const strip = $('thumbnails');
   strip.hidden = post.images.length<2;
   const refocus = strip.contains(document.activeElement);
