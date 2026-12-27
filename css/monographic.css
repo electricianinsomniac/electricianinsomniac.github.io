@@ -220,7 +220,9 @@ h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .canvas img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .canvas .ai { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
 .comp-switch { margin-bottom: 1rem; gap: .5rem }
-.comp-switch > span { font-size: .9rem; font-weight: 650; margin-right: auto }
+#playback { margin-right: auto; gap: .4rem; min-width: 5.6rem; min-height: 2.65rem; justify-content: center; background: var(--mint); color: var(--deep); border-color: transparent }
+#playback:hover { border-color: var(--accent) }
+#playback[data-playing=true] .play-icon, #playback[data-playing=false] .pause-icon { display: none }
 .comp-switch button { padding: .49rem 1rem; font-size: .875rem }
 .comp-switch [aria-pressed=true],.filters [aria-pressed=true] { color: var(--bg); background: var(--ink); border-color: var(--ink) }
 .legend { display: flex; justify-content: space-between; align-items: center; gap: .25rem; margin-top: .65rem }
@@ -243,9 +245,10 @@ h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .filters { margin: 2rem 0 1.7rem }
 .grid { display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 2rem 1.4rem }
 .grid > .entry { grid-column: span 4 }
-.grid > .saji { grid-column: span 3 }
+.grid > .banner { grid-column: span 3 }
+.filters:has([data-filter=minuman][aria-pressed=true]) + .grid > .banner { grid-column: span 4 }
 .saji .entry-title { display: grid; gap: .15rem }
-.filters:has([data-filter=minuman][aria-pressed=true]) + .grid #menu-minuman .tile { aspect-ratio: 3/4 }
+.entry.drink-set .tile { aspect-ratio: 3/4 }
 #menu-minuman .tile img { object-position: center 71% }
 .entry { min-width: 0; text-align: left; align-self: start }
 .entry.banner .tile { aspect-ratio: 3 / 4 }
@@ -307,7 +310,8 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .intro .actions .textlink { font-size: .875rem }
   .details { padding: 3.6rem 1.5rem 1.5rem }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .grid > .entry { grid-column: auto }
+  .grid > .entry, .filters:has([data-filter=minuman][aria-pressed=true]) + .grid > .banner { grid-column: auto }
+  .filters:not(:has([data-filter=minuman][aria-pressed=true])) + .grid #menu-minuman .tile { aspect-ratio: 1 }
 }
 @media (max-width: 50rem) {
   .showcase { grid-template-columns: minmax(0,1fr); padding-block: 1.5rem 2.5rem; gap: 0 }
@@ -323,7 +327,6 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   #critique { order: 6; margin-top: 1.25rem; min-height: 0 }
   .intro .actions { order: 7; margin-top: 1.25rem }
   .comp-switch { justify-content:center; margin-bottom:.75rem }
-  .comp-switch > span { font-size: .875rem; margin-right: .25rem }
   .tag { font-size: .78rem; padding: .3rem .65rem }
   .ig-link { font-size: .875rem }
   .gallery-title { flex-wrap: wrap }
@@ -384,6 +387,8 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .modal-actions .button { padding-inline: .85rem }
 }
 @media (max-width: 21.5rem) {
-  .comp-switch > span, .intro .burst, .status-choices span { display: none }
+  .comp-switch button { padding-inline: .55rem }
+  #playback { padding-inline: .5rem; min-width: 4.85rem }
+  .intro .burst, .status-choices span { display: none }
 }
 @media (prefers-reduced-motion: reduce) { .tile img { transition: none } }

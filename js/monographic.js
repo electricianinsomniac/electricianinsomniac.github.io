@@ -125,12 +125,89 @@ let brand = location.hash === '#spicy-savory' ? 'spicy' : 'iced';
 let mode = 'ramai';
 const slider = $('split');
 const canvas = slider.closest('.canvas');
-function showSplit() {
-  const percent = Number(slider.value);
+const playback = $('playback');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const comparisonImages = [$('real'), $('ai')];
+const travelMs = 4200;
+const holdMs = 1100;
+let playing = !motion.matches;
+let inView = false;
+let animationId;
+let lastTime = null;
+let progress = .5;
+let direction = -1;
+let hold = 0;
+
+function showSplit(percent) {
   canvas.style.setProperty('--split', percent + '%');
-  slider.setAttribute('aria-valuetext', percent + '% simulasi AI dan ' + (100 - percent) + '% karya Monographic');
+  const rounded = Math.round(percent);
+  if (slider.valueAsNumber !== rounded) slider.value = rounded;
+  const label = rounded + '% simulasi AI dan ' + (100 - rounded) + '% karya Monographic';
+  if (slider.getAttribute('aria-valuetext') !== label) slider.setAttribute('aria-valuetext', label);
 }
-slider.addEventListener('input',showSplit);
+function animateSplit(now) {
+  const delta = lastTime === null ? 0 : Math.min(now - lastTime, 100);
+  lastTime = now;
+  if (hold > 0) {
+    hold -= delta;
+  } else {
+    progress = Math.min(1, Math.max(0, progress + direction * delta / travelMs));
+    // Ease into each end so the complete design stays visible before reversing.
+    showSplit(50 * (1 - Math.cos(Math.PI * progress)));
+    if (progress === 0 || progress === 1) {
+      direction *= -1;
+      hold = holdMs;
+    }
+  }
+  animationId = requestAnimationFrame(animateSplit);
+}
+function syncPlayback() {
+  cancelAnimationFrame(animationId);
+  lastTime = null;
+  if (playing && inView && !document.hidden && !$('viewer').open && !$('side').open &&
+      comparisonImages.every(img => img.complete && img.naturalWidth)) {
+    animationId = requestAnimationFrame(animateSplit);
+  }
+}
+function setPlaying(enabled) {
+  playing = enabled;
+  const action = playing ? 'Jeda' : 'Putar';
+  playback.dataset.playing = String(playing);
+  playback.querySelector('span').textContent = action;
+  playback.setAttribute('aria-label', action + ' perbandingan otomatis');
+  playback.hidden = false;
+  syncPlayback();
+}
+function takeControl() {
+  if (playing) setPlaying(false);
+}
+slider.addEventListener('pointerdown', takeControl);
+slider.addEventListener('focus', takeControl);
+slider.addEventListener('input', () => {
+  takeControl();
+  const value = slider.valueAsNumber;
+  // Resume from the manually selected position without jumping back to the middle.
+  progress = Math.acos(1 - value / 50) / Math.PI;
+  if (value <= 5) direction = 1;
+  if (value >= 95) direction = -1;
+  hold = 0;
+  showSplit(value);
+});
+playback.addEventListener('click', () => setPlaying(!playing));
+motion.addEventListener('change', event => { if (event.matches) setPlaying(false); });
+document.addEventListener('visibilitychange', syncPlayback);
+comparisonImages.forEach(img => img.addEventListener('load', syncPlayback));
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close', syncPlayback));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncPlayback();
+  }).observe(canvas);
+} else {
+  inView = true;
+}
+showSplit(slider.valueAsNumber);
+setPlaying(playing);
 function drawComparison() {
   const item = studio[brand];
   const [src, alt, text] = item[mode];
@@ -146,8 +223,7 @@ function drawComparison() {
   $('critique').textContent = text;
   setSource($('source'), item.original || item.src,
     brand === 'kopi' ? 'Lihat konsep asli' : brand === 'gordes' ? 'Lihat unggahan asli' : 'Lihat desain utuh');
-  slider.value = brand === 'gordes' ? 42 : 50;
-  showSplit();
+  syncPlayback();
 }
 function setSource(link, url, title) {
   link.href = url;
@@ -178,6 +254,7 @@ function openPair() {
   }
   $('pair-note').textContent = $('critique').textContent;
   $('side').showModal();
+  syncPlayback();
 }
 $('pair').addEventListener('click', openPair);
 if (location.hash === '#iced-drink-series' || location.hash === '#spicy-savory') openPair();
@@ -195,6 +272,14 @@ const posts = [
   { name:'Chocolatos vs Milo', title:'Banner cokelat', drink:true, type:'konten', saji:true,
     images:[['saji-drink-cokelat','Dua gelas cokelat dalam panel komik kuning dan hijau']],
     copy:'Cokelat dan malt sama-sama berwarna cokelat. Panel kuning dan hijau membedakan kedua pilihan sejak pandangan pertama.' },
+  { name:'Mont Blanc Jeruk', title:'Menu minuman', type:'menu', saji:true, drink:true, slug:'mont-blanc-jeruk',
+    images:[['saji-mont-jeruk-langit','Mont Blanc dengan krim putih dan potongan jeruk di atas podium merah muda'],
+      ['saji-mont-jeruk-meja','Mont Blanc jeruk di meja biru dengan irisan jeruk di sekeliling gelas']],
+    copy:'Jeruk segar dan warna biru langit memberi kontras pada lapisan minuman. Di versi meja biru, pantulan gelas memperlihatkan gradasi warna sampai ke dasarnya.' },
+  { name:'Mont Blanc Beri', title:'Menu minuman', type:'menu', saji:true, drink:true, slug:'mont-blanc-beri',
+    images:[['saji-mont-beri-langit','Mont Blanc merah tua dengan lapisan krim, buah beri, dan latar langit biru'],
+      ['saji-mont-beri-meja','Gelas Mont Blanc dan buah beri merah di meja biru dengan sendok kayu']],
+    copy:'Lapisan krim putih menonjol di atas minuman merah tua. Buah beri dan sendok kayu menjadi penanda varian ini pada kedua latar.' },
   { name:'Menu Minuman', title:'Seri buah', type:'menu', saji:true, drink:true, slug:'menu-minuman',
     images:[['saji-buah-jeruk','Es jeruk dengan irisan jeruk di bibir gelas','Jeruk'],
       ['saji-buah-lemon','Es lemon dengan irisan lemon di dalam gelas dan di atas podium','Lemon'],
@@ -249,12 +334,12 @@ let selected = 0;
 let frame = 0;
 let visible = posts.map((_,i) => i);
 let origin = null;
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
 function openWork(index) {
   selected = index;
   frame = 0;
   renderWork();
   viewer.showModal();
+  syncPlayback();
 }
 const cards = posts.map((post,i) => {
   const card = document.createElement('button');
@@ -262,6 +347,7 @@ const cards = posts.map((post,i) => {
   card.className = 'entry';
   if (post.saji) card.classList.add('saji');
   if (post.saji && post.type === 'konten') card.classList.add('banner');
+  if (post.drink && post.type === 'menu') card.classList.add('drink-set');
   if (post.slug) card.id = post.slug;
   const [key,alt] = post.images[0];
   card.setAttribute('aria-label',post.name + ' — ' + post.title);
@@ -290,7 +376,8 @@ selectButtons('[data-filter]','filter', filter => {
     if(!card.hidden) visible.push(i);
   });
 });
-if (location.hash === '#menu-minuman') $('menu-minuman').click();
+const linkedWork = posts.findIndex(post => post.slug && location.hash === '#' + post.slug);
+if (linkedWork !== -1) openWork(linkedWork);
 function renderWork() {
   const post = posts[selected];
   const [key,alt,flavor] = post.images[frame];

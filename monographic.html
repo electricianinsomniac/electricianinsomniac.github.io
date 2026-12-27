@@ -19,8 +19,8 @@
     :where(img) { max-width: 100%; height: auto }
     :where(button, figure, select) { max-width: 100%; box-sizing: border-box }
   </style>
-  <link rel="stylesheet" href="css/monographic.css?v=20261227.4">
-  <script src="js/monographic.js?v=20261227.4" defer></script>
+  <link rel="stylesheet" href="css/monographic.css?v=20261227.5">
+  <script src="js/monographic.js?v=20261227.5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati navigasi</a>
@@ -69,8 +69,14 @@
         </div>
       </div>
       <figure class="comparison portrait" aria-label="Simulasi desain AI dan karya asli, geser untuk membandingkan">
-        <div class="comp-switch" role="group" aria-label="Pilih jenis simulasi AI">
-          <span>Bandingkan<span class="wide-label"> dengan</span></span>
+        <div class="comp-switch" role="group" aria-label="Kontrol perbandingan">
+          <button type="button" id="playback" aria-controls="split" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="pause-icon" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
+              <path class="play-icon" d="M4 1.5v13L14 8z"/>
+            </svg>
+            <span>Jeda</span>
+          </button>
           <button type="button" data-ai="generik" aria-pressed="false">AI generik</button>
           <button type="button" data-ai="ramai" aria-pressed="true">AI slop</button>
         </div>
@@ -82,7 +88,7 @@
         </div>
         <div class="legend"><span class="tag tag-ai" id="ai-name">Simulasi AI slop</span><span class="tag tag-real">Monographic.co</span></div>
         <figcaption>
-          <span id="compare-desc">Geser garis<span class="hint-extra"> untuk membandingkan</span></span>
+          <span id="compare-desc">Geser garis<span class="hint-extra"> secara manual</span></span>
           <button type="button" class="textlink" id="pair">Lihat berdampingan</button>
         </figcaption>
         <p class="credit">Versi AI dibuat khusus untuk perbandingan ini. Karya Monographic.co ditampilkan di sebelah kanan.</p>
