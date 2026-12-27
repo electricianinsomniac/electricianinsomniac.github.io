@@ -10,21 +10,6 @@ theme.addEventListener('click', () => {
   themeState();
   try { localStorage.setItem('monographic-theme', root.dataset.theme) } catch {}
 });
-document.querySelectorAll('.switch').forEach(group => {
-  const options = group.querySelectorAll('button');
-  options.forEach(option => option.addEventListener('click', () => {
-    options.forEach(other => {
-      const active = option === other;
-      const panel = document.getElementById(other.getAttribute('aria-controls'));
-      other.setAttribute('aria-pressed', String(active));
-      panel.hidden = !active;
-      if (active && panel.dataset.message) {
-        document.querySelector('#why').textContent = panel.dataset.message;
-        document.querySelector('#ordering').hidden = panel.id !== 'table';
-      }
-    });
-  }));
-});
 let reference = '';
 const need = document.querySelector('#need');
 function updateMessage() {
@@ -44,6 +29,34 @@ updateMessage();
 
 const $ = id => document.getElementById(id);
 const asset = name => 'img/monographic/' + name;
+const formats = document.querySelectorAll('.formats button');
+function updateStudy() {
+  const format = document.querySelector('.formats [aria-pressed="true"]').getAttribute('aria-controls');
+  const selection = document.querySelector('[data-status][aria-pressed="true"]');
+  const color = selection.dataset.status;
+  const promo = color === 'promo';
+  const showQR = format === 'status' && !promo;
+  formats.forEach(btn => {
+    const id = btn.getAttribute('aria-controls');
+    $(id).hidden = id !== format;
+  });
+  $('scan-poster').hidden = promo;
+  $('promo').hidden = !promo;
+  $('status-actions').hidden = !showQR;
+  $('ordering').hidden = format !== 'table';
+  $('why').textContent = $(format === 'status' && promo ? 'promo' : format).dataset.message;
+  $('sample-caption').textContent = showQR ? 'Status WhatsApp · 1080 × 1920 px' : 'Contoh desain · Data simulasi';
+  if (showQR) {
+    const poster = asset('saji-scan-' + color + '.jpg');
+    $('scan-art').src = poster;
+    $('scan-art').alt = 'Status WhatsApp Scan Me ' + (color === 'biru' ? 'biru muda' : color) + ' dengan kode QR menu Malalabar Meja 01';
+    $('download-status').href = poster;
+    $('download-status').download = 'SatSetSaji-Scan-Me-' + selection.textContent.trim() + '.jpg';
+  }
+}
+selectButtons('.formats button', null, updateStudy);
+selectButtons('[data-status]', null, updateStudy);
+updateStudy();
 function sajiComparison(name, image, id, alt, ramai, generik) {
   const src = asset('saji-' + image + '.webp');
   return {
@@ -60,6 +73,12 @@ const studio = {
      'Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.'],
     ['Empat gelas dan judul tipis berlatar krem',
      'Latar krem menyatu dengan warna kopi susu. Di banner Monographic, langit biru memberi kontras pada keempat gelas dan memperkuat kesan dingin.']),
+  spicy: sajiComparison('Spicy & Savory', 'spicy-savory', 'spicy',
+    'Banner merah dan kuning dengan mi goreng di kiri atas dan mi kuah di kanan bawah',
+    ['Mi goreng dan mi kuah dikelilingi api, cabai raksasa, dan huruf emas',
+     'Api dan kilau emas di versi AI menarik mata ke judul. Monographic menempatkan label putih di dekat tiap hidangan agar pelanggan langsung bisa membedakan mi goreng dan mi kuah.'],
+    ['Dua sajian mi dengan judul tipis dan latar krem',
+     'Huruf tipis dan latar krem memberi kesan lembut. Di banner Monographic, warna merah dan kuning menonjolkan tema pedas, sementara posisi kedua hidangan mengarahkan mata ke tombol pesan.']),
   americano: sajiComparison('Americano vs Kopi Susu', 'drink-kopi', 'kopi-es',
     'Dua gelas kopi di dua panel komik biru dan jingga',
     ['Dua gelas kopi di tengah percikan susu dan judul emas',
@@ -102,7 +121,7 @@ const studio = {
       'Ikon cangkir yang samar bisa mewakili banyak kedai. Monogram hitam memberi Mono Kopi bentuk khas yang terlihat dari jauh.']
   }
 };
-let brand = 'iced';
+let brand = location.hash === '#spicy-savory' ? 'spicy' : 'iced';
 let mode = 'ramai';
 const slider = $('split');
 const canvas = slider.closest('.canvas');
@@ -144,7 +163,7 @@ function selectButtons(selector, key, onSelect) {
   const group = document.querySelectorAll(selector);
   group.forEach(btn => btn.addEventListener('click',() => {
     group.forEach(sibling => sibling.setAttribute('aria-pressed', String(btn === sibling)));
-    onSelect(btn.dataset[key]);
+    onSelect(key ? btn.dataset[key] : undefined);
   }));
 }
 $('project').addEventListener('change', e => { brand = e.target.value; drawComparison(); });
@@ -161,18 +180,28 @@ function openPair() {
   $('side').showModal();
 }
 $('pair').addEventListener('click', openPair);
-if (location.hash === '#iced-drink-series') openPair();
+if (location.hash === '#iced-drink-series' || location.hash === '#spicy-savory') openPair();
 
 const posts = [
-  { name:studio.iced.name, title:'Banner minuman', type:'konten', saji:true, project:'iced',
+  { name:studio.iced.name, title:'Banner minuman', drink:true, type:'konten', saji:true, project:'iced',
     images:[['saji-drink-series',studio.iced.alt]],
     copy:'Pop Ice, Good Day, Chocolatos, dan Milo tampil dalam satu banner. Dua tingkat podium menjaga keempat label tetap terlihat.' },
-  { name:studio.americano.name, title:'Banner kopi', type:'konten', saji:true, project:'americano',
+  { name:studio.spicy.name, title:'Banner mi', type:'konten', saji:true, project:'spicy',
+    images:[['saji-spicy-savory',studio.spicy.alt]],
+    copy:'Mi goreng dan mi kuah mengapit judul Spicy & Savory. Label di dekat piring dan mangkuk membantu pelanggan membedakan kedua pilihan di layar ponsel.' },
+  { name:studio.americano.name, title:'Banner kopi', drink:true, type:'konten', saji:true, project:'americano',
     images:[['saji-drink-kopi',studio.americano.alt]],
     copy:'Americano di sisi biru dan kopi susu di sisi jingga. Garis diagonal membagi poster menjadi dua panel komik dengan ajakan “Pilih favoritmu!”' },
-  { name:'Chocolatos vs Milo', title:'Banner cokelat', type:'konten', saji:true,
+  { name:'Chocolatos vs Milo', title:'Banner cokelat', drink:true, type:'konten', saji:true,
     images:[['saji-drink-cokelat','Dua gelas cokelat dalam panel komik kuning dan hijau']],
     copy:'Cokelat dan malt sama-sama berwarna cokelat. Panel kuning dan hijau membedakan kedua pilihan sejak pandangan pertama.' },
+  { name:'Menu Minuman', title:'Seri buah', type:'menu', saji:true, drink:true, slug:'menu-minuman',
+    images:[['saji-buah-jeruk','Es jeruk dengan irisan jeruk di bibir gelas','Jeruk'],
+      ['saji-buah-lemon','Es lemon dengan irisan lemon di dalam gelas dan di atas podium','Lemon'],
+      ['saji-buah-apel','Minuman dingin berisi irisan apel merah','Apel'],
+      ['saji-buah-leci','Minuman es dengan buah leci di dalam dan di sisi gelas','Leci'],
+      ['saji-buah-mangga','Minuman dingin dengan potongan mangga segar','Mangga']],
+    copy:'Lima rasa, satu latar langit biru. Warna minuman dan potongan buah di sekitar gelas membantu pelanggan mengenali tiap pilihan.' },
   { name:studio.geprek.name, title:'Menu sambal merah', type:'menu', saji:true, project:'geprek',
     images:[['saji-geprek-plate',studio.geprek.alt],['saji-geprek-close','Tekstur ayam renyah dan irisan cabai merah dari dekat'],['saji-geprek-table','Ayam geprek dan nasi dari sudut meja']],
     copy:'Tiga sudut memperlihatkan isi sepiring ayam geprek, tekstur sambal merah, dan tampilan hidangan saat sampai di meja.' },
@@ -230,7 +259,10 @@ function openWork(index) {
 const cards = posts.map((post,i) => {
   const card = document.createElement('button');
   card.type = 'button';
-  card.className = post.saji && post.type === 'konten' ? 'entry banner' : 'entry';
+  card.className = 'entry';
+  if (post.saji) card.classList.add('saji');
+  if (post.saji && post.type === 'konten') card.classList.add('banner');
+  if (post.slug) card.id = post.slug;
   const [key,alt] = post.images[0];
   card.setAttribute('aria-label',post.name + ' — ' + post.title);
   card.innerHTML = '<span class="tile"><img loading="lazy" alt="" width="640" height="640"></span><span class="entry-title"><strong></strong><span></span></span>';
@@ -251,17 +283,21 @@ const cards = posts.map((post,i) => {
 selectButtons('[data-filter]','filter', filter => {
   visible = [];
   cards.forEach((card,i) => {
-    card.hidden = filter === 'saji' ? !posts[i].saji : filter !== 'all' && posts[i].type !== filter;
+    const post = posts[i];
+    const match = filter === 'all' || filter === post.type ||
+      (filter === 'saji' && post.saji) || (filter === 'minuman' && post.drink);
+    card.hidden = !match;
     if(!card.hidden) visible.push(i);
   });
 });
+if (location.hash === '#menu-minuman') $('menu-minuman').click();
 function renderWork() {
   const post = posts[selected];
-  const [key,alt] = post.images[frame];
+  const [key,alt,flavor] = post.images[frame];
   $('large').src = file(key);
   $('large').alt = alt;
-  $('modal-heading').textContent = post.name;
-  $('category').textContent = (post.saji ? 'SatSetSaji · ' : '') + post.title;
+  $('modal-heading').textContent = flavor ? 'Es ' + flavor.toLowerCase() : post.name;
+  $('category').textContent = (post.saji ? 'SatSetSaji · ' : '') + (flavor ? post.name : post.title);
   $('about-work').textContent = post.copy;
   $('compare-work').hidden = !post.project || frame !== 0;
   const original = post.saji ? file(key) : post.id ? 'https://www.instagram.com/p/' + post.id + '/' :
@@ -318,7 +354,7 @@ $('compare-work').addEventListener('click', () => {
 $('similar').addEventListener('click',e => {
   e.preventDefault();
   const post = posts[selected];
-  reference = post.name + ' (' + post.title + ')';
+  reference = post.name + ' (' + (post.images[frame][2] || post.title) + ')';
   need.value = {merek:'identitas',foto:'foto',konten:'promo',menu:'menu'}[post.type];
   updateMessage();
   viewer.close();

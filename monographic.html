@@ -19,8 +19,8 @@
     :where(img) { max-width: 100%; height: auto }
     :where(button, figure, select) { max-width: 100%; box-sizing: border-box }
   </style>
-  <link rel="stylesheet" href="css/monographic.css?v=20261227.3">
-  <script src="js/monographic.js?v=20261227.3" defer></script>
+  <link rel="stylesheet" href="css/monographic.css?v=20261227.4">
+  <script src="js/monographic.js?v=20261227.4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati navigasi</a>
@@ -52,6 +52,7 @@
             <img id="project-preview" src="img/monographic/saji-drink-series.webp" width="32" height="32" alt="">
             <select id="project">
               <option value="iced">Iced Drink Series</option>
+              <option value="spicy">Spicy &amp; Savory</option>
               <option value="americano">Americano vs Kopi Susu</option>
               <option value="geprek">Ayam Geprek</option>
               <option value="ijo">Geprek Cabai Hijau</option>
@@ -97,6 +98,7 @@
         <div class="filters" role="group" aria-label="Kategori karya">
           <button type="button" data-filter="all" aria-pressed="true">Semua</button>
           <button type="button" data-filter="saji" aria-pressed="false">SatSetSaji</button>
+          <button type="button" data-filter="minuman" aria-pressed="false">Minuman</button>
           <button type="button" data-filter="foto" aria-pressed="false">Fotografi</button>
           <button type="button" data-filter="konten" aria-pressed="false">Konten sosial</button>
           <button type="button" data-filter="merek" aria-pressed="false">Identitas visual</button>
@@ -148,20 +150,24 @@
       <div class="wrap example">
         <div class="info">
           <p class="eyebrow">Studi desain <span aria-hidden="true">/</span> Demo SatSetSaji</p>
-          <h2 id="work-title">Satu menu,<br><em>tiga tampilan.</em></h2>
-          <p>Ayam bakar, nasi, dan es teh seharga Rp40.000. Lihat bagaimana informasi yang sama kami susun untuk tiga situasi berbeda.</p>
+          <h2 id="work-title">Satu kedai,<br><em>tiga tampilan.</em></h2>
+          <p>Lihat cara Malalabar menampilkan menu di meja dan membagikannya lewat Status WhatsApp.</p>
           <div class="formats switch" role="group" aria-label="Pilih contoh materi">
-            <button type="button" aria-pressed="true" aria-controls="printed">Menu cetak</button>
-            <button type="button" aria-pressed="false" aria-controls="status">Status WhatsApp</button>
+            <button type="button" aria-pressed="false" aria-controls="printed" aria-label="Menu cetak">Menu<span class="print-long"> cetak</span></button>
+            <button type="button" aria-pressed="true" aria-controls="status" aria-label="Status WhatsApp">Status <span class="wa-long">WhatsApp</span><span class="wa-short">WA</span></button>
             <button type="button" aria-pressed="false" aria-controls="table">QR meja</button>
           </div>
           <div aria-live="polite" class="explanation">
-            <p id="why">Di meja, pelanggan perlu membandingkan pilihan. Nama hidangan, isi paket, dan harga bisa dibaca dalam sekali lihat.</p>
+            <p id="why">Pilih warna poster “Scan Me”, lalu unduh untuk Status WhatsApp. Pindai QR atau ketuk poster untuk membuka menu demo Malalabar Meja 01.</p>
+            <div id="status-actions" class="status-actions">
+              <a class="button mint" id="download-status" href="img/monographic/saji-scan-biru.jpg" download="SatSetSaji-Scan-Me-Biru.jpg">Unduh Status WA</a>
+              <a class="textlink" href="https://www.electricianinsomniac.my.id/satsetsaji.html#template-qr" target="_blank" rel="noopener">Lihat template SatSetSaji</a>
+            </div>
             <a href="https://www.electricianinsomniac.my.id/satsetsaji.html#alur-pesanan" id="ordering" class="textlink" target="_blank" rel="noopener" hidden>Lihat alur pemesanan SatSetSaji</a>
           </div>
         </div>
-        <div class="artboard" aria-label="Contoh desain menggunakan menu dan harga simulasi">
-          <article class="sample print" id="printed" data-message="Di meja, pelanggan perlu membandingkan pilihan. Nama hidangan, isi paket, dan harga bisa dibaca dalam sekali lihat.">
+        <div class="artboard" aria-label="Contoh materi untuk kedai demo Malalabar">
+          <article class="sample print" id="printed" hidden data-message="Di meja, pelanggan perlu membandingkan pilihan. Nama hidangan, isi paket, dan harga bisa dibaca dalam sekali lihat.">
             <div class="mastprint"><b>Malalabar</b><span>Menu siang</span></div>
             <img src="img/satsetsaji-hero.webp" alt="Ayam bakar dengan nasi, sambal, lalapan, dan es teh" loading="lazy">
             <div class="price"><strong>Ayam bakar</strong><b>32.000</b></div>
@@ -169,17 +175,28 @@
             <div class="price"><strong>Es teh manis</strong><b>8.000</b></div>
             <div class="combo"><span>Paket makan siang</span><b>Rp40.000</b></div>
           </article>
-          <article class="sample story" id="status" data-message="Di Status WhatsApp, pelanggan melihat satu penawaran dalam beberapa detik. Foto, harga paket, dan cara memesan mendapat ruang paling besar." hidden>
-            <img src="img/satsetsaji-hero.webp" alt="Paket ayam bakar dan es teh untuk promosi di ponsel" loading="lazy">
-            <div><b>Malalabar</b><strong>Siang ini,<br>ayam bakar.</strong><span>Nasi, sambal, lalapan &amp; es teh</span><b>Rp40.000</b><small>Balas status ini untuk memesan</small></div>
-          </article>
+          <div id="status" data-message="Pilih warna poster “Scan Me”, lalu unduh untuk Status WhatsApp. Pindai QR atau ketuk poster untuk membuka menu demo Malalabar Meja 01.">
+            <div class="status-choices" role="group" aria-label="Pilih desain Status WhatsApp">
+              <button type="button" aria-pressed="true" data-status="biru"><span aria-hidden="true"></span>Biru</button>
+              <button type="button" aria-pressed="false" data-status="merah"><span aria-hidden="true"></span>Merah</button>
+              <button type="button" aria-pressed="false" data-status="krem"><span aria-hidden="true"></span>Krem</button>
+              <button type="button" aria-pressed="false" data-status="promo">Promo</button>
+            </div>
+            <a class="sample scan-poster" id="scan-poster" href="https://satsetsaji.vercel.app/q/malalabar-demo.table.43a2e3f036d7" target="_blank" rel="noopener" aria-label="Buka menu demo Malalabar Meja 01 di SatSetSaji">
+              <img id="scan-art" src="img/monographic/saji-scan-biru.jpg" width="1080" height="1920" alt="Status WhatsApp Scan Me biru muda dengan kode QR menu Malalabar Meja 01" loading="lazy">
+            </a>
+            <article class="sample story" id="promo" data-message="Di Status WhatsApp, pelanggan melihat satu penawaran dalam beberapa detik. Foto, harga paket, dan cara memesan mendapat ruang paling besar." hidden>
+              <img src="img/satsetsaji-hero.webp" alt="Paket ayam bakar dan es teh untuk promosi di ponsel" loading="lazy">
+              <div><b>Malalabar</b><strong>Siang ini,<br>ayam bakar.</strong><span>Nasi, sambal, lalapan &amp; es teh</span><b>Rp40.000</b><small>Balas status ini untuk memesan</small></div>
+            </article>
+          </div>
           <article class="sample table" id="table" data-message="SatSetSaji sudah menyediakan QR meja siap cetak. Jika Anda ingin tampilan khusus, Monographic merancang penanda dengan logo, warna, dan gaya bahasa kedai Anda." hidden>
             <div class="mastprint"><b>Malalabar</b><span>Meja 01</span></div>
             <strong>Pindai untuk<br>pesan.</strong>
             <img src="img/satsetsaji-meja-01-qr.png" alt="Kode QR demo pemesanan SatSetSaji Meja 01">
             <a href="https://satsetsaji.vercel.app/q/malalabar-demo.table.43a2e3f036d7" target="_blank" rel="noopener">Buka menu demo</a>
           </article>
-          <span class="caption">Contoh desain · Data simulasi</span>
+          <span class="caption" id="sample-caption">Status WhatsApp · 1080 × 1920 px</span>
         </div>
       </div>
     </section>

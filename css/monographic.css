@@ -59,15 +59,26 @@ h2 { font-size: clamp(3.2rem, 5.2vw, 5rem); margin: 1.2rem 0 1.55rem }
 .work { background: var(--deep); color: #f7fffa }
 .work, .contact { --accent: var(--mint); --body: #d0e3dc }
 .example, .services, .process { padding-block: clamp(4rem, 7.2vw, 7rem) }
-.example { grid-template-columns: 1fr 1.04fr; gap: 4% }
+.example { grid-template-columns: minmax(0,1fr) minmax(0,1.04fr); gap: 4% }
 .info .eyebrow span { opacity: .7 }
 .formats { margin-top: 2.3rem; gap: .55rem; flex-wrap: wrap }
 .formats button { border: 1px solid #ffffff60; min-height: 2.8rem }
+.wa-short { display: none }
 .formats button:hover { border-color: #a1ffe1 }
 .formats button[aria-pressed=true] { background: var(--mint); color: var(--deep); border-color: var(--mint) }
 .explanation { margin-top: 1.2rem; min-height: 7.2rem; max-width: 31rem; color: var(--body) }
 #ordering { display: inline-block; margin-top: .8rem; color: var(--mint) }
-.artboard { border-radius: .9rem; background: #c5e3d6; min-height: 35rem; position: relative; padding: 2.3rem 1.2rem 3.7rem; display: grid; place-items: center; overflow: hidden }
+.status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.45rem }
+.status-actions .mint { color: var(--deep) }
+.artboard { grid-template-columns: minmax(0,1fr); border-radius: .9rem; background: #c5e3d6; min-height: 35rem; position: relative; padding: 2.3rem 1.2rem 3.7rem; display: grid; place-items: center; overflow: hidden }
+#status { display: grid; width: 100%; justify-items: center; gap: 1.1rem }
+.status-choices { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; color: var(--deep) }
+.status-choices button { display: flex; align-items: center; gap: .4rem; font-size: .875rem; font-weight: 700; background: #ffffff80; padding: .5rem .8rem; border-radius: 2rem; border: 1px solid transparent; min-height: 2.6rem }
+.status-choices button:hover { border-color: var(--deep) }
+.status-choices [aria-pressed=true] { background: var(--deep); color: #fff }
+.status-choices span { width: .8rem; height: .8rem; border-radius: 50%; background: #d8edff; border: 1px solid #072a2030 }
+[data-status=merah] span { background: #da2729 }
+[data-status=krem] span { background: #f3e8d5 }
 .sample { font: 600 1rem/1.3 var(--sans); box-shadow: 0 1.5rem 2.1rem -.8rem #24443755; width: min(89%, 21rem); color: #6a1d13; background: #fff6d7 }
 .caption { color: #163e32; position: absolute; bottom: 1.1rem; font-size: .875rem; font-weight: 600 }
 .mastprint, .combo, .price { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem }
@@ -79,6 +90,8 @@ h2 { font-size: clamp(3.2rem, 5.2vw, 5rem); margin: 1.2rem 0 1.55rem }
 .price strong { font: 600 1.3rem/1.1 Georgia, serif; letter-spacing: -.05em }
 .print small, .story small { font: 600 .875rem/1.3 var(--sans) }
 .combo { background: #872818; color: #ffe8a4; font-weight: bold; margin: 1.25rem -1.45rem -1.45rem; padding: 1rem 1.45rem; font-size: .93rem }
+.scan-poster { display: block; width: min(100%, 16.875rem); border-radius: .35rem; overflow: hidden }
+.scan-poster img { display: block; width: 100%; height: auto; aspect-ratio: 9/16 }
 .story { position: relative; width: min(100%, 16.3rem); aspect-ratio: 9/16; background: #0b1837; overflow: hidden; color: #fff9e9; border-radius: .35rem }
 .story img { position: absolute; right: 0; bottom: 0; object-position: 69% center; width: 100%; height: 60%; object-fit: cover }
 .story div { position: absolute; inset: 0; padding: 1rem; display: flex; flex-flow: column; align-items: center; justify-content: flex-start; background: linear-gradient(#0b1837 40%, transparent 62%, transparent 74%, #0b1837dd); text-align: center }
@@ -115,6 +128,7 @@ footer { border: 0; min-height: 8rem }
   .mast, nav, .tools { gap: 1rem }
   .formats button { padding-inline: .8rem }
   .artboard { min-height: 33rem }
+  .status-choices button { padding: .4rem .62rem }
 }
 @media (max-width: 50rem) {
   .wrap { width: min(90%, 36rem) }
@@ -130,14 +144,31 @@ footer { border: 0; min-height: 8rem }
   h2 { font-size: clamp(2.65rem, 11vw, 4rem) }
   .actions { margin-top: 1.5rem }
   .eyebrow { font-size: .875rem; letter-spacing: .03em }
-  .explanation { min-height: auto }
+  .example { gap: 0; grid-template-columns: minmax(0, 1fr) }
+  .example .info { display: contents }
+  .example .artboard { margin-top: 1.25rem; order: 2 }
+  .example .explanation { order: 3; min-height: auto }
   .formats { margin-top: 1.5rem; gap: .45rem }
   .formats button { padding-inline: .8rem }
-  .artboard { min-height: 31.5rem; padding-inline: .8rem }
+  .artboard { min-height: 31.5rem; padding: 1.1rem .8rem 3.3rem }
+  .status-actions { gap: 1.1rem }
+  .status-actions .button { padding: .8rem 1rem; font-size: .875rem }
+  .status-actions .textlink { font-size: .875rem }
+  .status-choices button { font-size: .82rem; padding-inline: .54rem; gap: .3rem }
+  .status-choices { gap: .28rem }
   .process ol { gap: 1.8rem; margin-top: 2rem }
   .contact { padding: 2rem 1.3rem }
   .contact .actions { gap: 1rem }
   footer { flex-wrap: wrap; padding-block: 2rem; gap: 1rem }
+}
+@media (max-width: 27rem), (min-width: 50.01rem) and (max-width: 58rem) {
+  .wa-short { display: inline }
+  .wa-long { display: none }
+  .formats { gap: .35rem }
+  .formats button { padding-inline: .55rem; font-size: .875rem }
+}
+@media (max-width: 22rem) {
+  .print-long { display: none }
 }
 @media (max-width: 26rem) {
   .mast, .tools { column-gap: .45rem }
@@ -210,7 +241,12 @@ h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .gallery h2 { margin: 0 }
 .ig-link { font-weight: 650; font-size: .97rem }
 .filters { margin: 2rem 0 1.7rem }
-.grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem 1.4rem }
+.grid { display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 2rem 1.4rem }
+.grid > .entry { grid-column: span 4 }
+.grid > .saji { grid-column: span 3 }
+.saji .entry-title { display: grid; gap: .15rem }
+.filters:has([data-filter=minuman][aria-pressed=true]) + .grid #menu-minuman .tile { aspect-ratio: 3/4 }
+#menu-minuman .tile img { object-position: center 71% }
 .entry { min-width: 0; text-align: left; align-self: start }
 .entry.banner .tile { aspect-ratio: 3 / 4 }
 .entry.banner img { object-fit: contain }
@@ -271,6 +307,7 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .intro .actions .textlink { font-size: .875rem }
   .details { padding: 3.6rem 1.5rem 1.5rem }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .grid > .entry { grid-column: auto }
 }
 @media (max-width: 50rem) {
   .showcase { grid-template-columns: minmax(0,1fr); padding-block: 1.5rem 2.5rem; gap: 0 }
@@ -333,6 +370,9 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .pagination span { text-align:center }
 }
 @media (max-width: 24rem) {
+  .status-choices button { padding-inline: .38rem }
+  .status-choices span { width: .62rem; height: .62rem }
+  .status-choices { gap: .2rem }
   .wide-label { display: none }
   .mast nav { gap: .4rem; justify-content: space-between }
   .mast .tools { gap: .4rem }
@@ -344,6 +384,6 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .modal-actions .button { padding-inline: .85rem }
 }
 @media (max-width: 21.5rem) {
-  .comp-switch > span, .intro .burst { display: none }
+  .comp-switch > span, .intro .burst, .status-choices span { display: none }
 }
 @media (prefers-reduced-motion: reduce) { .tile img { transition: none } }
