@@ -356,6 +356,19 @@ const posts = [
   { name:'Varian Indomie', title:'Seri menu mi', type:'menu', saji:true, project:'mi',
     images:[['saji-mi-telur',studio.mi.alt],['saji-mi-matah','Mi goreng telur dengan irisan bawang merah, cabai, dan jeruk'],['saji-mi-pedas','Mi pedas dengan cabai merah, sawi, dan kerupuk'],['saji-mi-sawi','Mi goreng dengan sawi hijau dan kerupuk'],['saji-mi-kuah','Semangkuk mi kuah dengan telur, tomat, dan jeruk nipis']],
     copy:'Lima sajian mi memakai latar meja gelap yang sama. Warna telur, sambal, dan sayuran membantu pembeli membedakan tiap varian di katalog.' },
+  { name:'Sooka Kopi', title:'SOOKA 002', type:'foto', id:'CEG-8Tqn65T', slug:'sooka-002',
+    images:[['sooka-kopi-002','Sampul SOOKA 002 dengan barista di balik jendela kedai berwarna toska'],
+      ['sooka-kopi-barista','Kolase barista menyiapkan minuman di balik meja Sooka Kopi'],
+      ['sooka-kopi-espresso','Detail tangan memadatkan bubuk kopi dan barista di depan mesin espresso'],
+      ['sooka-kopi-meja','Pengunjung menikmati kopi di meja kayu dekat jendela kedai'],
+      ['sooka-kopi-kedai','Ruang duduk Sooka Kopi dengan lampu gantung, bangku warna-warni, dan tulisan “thanks”']],
+    copy:'Dari jendela toska Sooka Kopi, kita mengikuti barista meracik kopi sampai minuman tersaji di meja pengunjung. Foto terakhir memperlihatkan ruang duduk kedai di Tasikmalaya.' },
+  { name:'Sooka Kopi', title:'Happy Coffee', type:'konten', drink:true, id:'CEJaqKknZLH', slug:'happy-coffee',
+    images:[['sooka-kopi-happy-coffee','Dua gelas es kopi di meja kayu dengan tulisan “happy coffee” berwarna putih dan kuning']],
+    copy:'Dua gelas es kopi di tengah obrolan. Tulisan tangan kuning di bawah kata “happy” menyisakan ruang untuk memperlihatkan suasana di meja.' },
+  { name:'Sooka Kopi', title:'Foto produk', type:'foto', drink:true, id:'CEJalfanqH1', slug:'sooka-kopi-gelas',
+    images:[['sooka-kopi-gelas','Es kopi dalam gelas berlogo Sooka Kopi di atas meja kayu, dengan tanaman di sampingnya']],
+    copy:'Cahaya dari samping menonjolkan embun pada gelas. Latar yang lembut membuat logo Sooka Kopi tetap terbaca di tengah suasana kedai.' },
   { name:'Sate Gordes', title:'Foto menu', type:'foto', id:'CFy6A6RHEbg',
     images:[['gordes-oishi','Sate, jeruk nipis, dan mangkuk putih di atas papan saji']],
     copy:'Sudut pandang dekat memperlihatkan tekstur sate. Tulisan di pojok mengikuti garis papan saji.' },
@@ -432,11 +445,13 @@ selectButtons('[data-filter]','filter', filter => {
   cards.forEach((card,i) => {
     const post = posts[i];
     const match = filter === 'all' || filter === post.type ||
-      (filter === 'saji' && post.saji) || (filter === 'minuman' && post.drink);
+      (filter === 'saji' && post.saji) || (filter === 'sooka' && post.name.startsWith('Sooka ')) ||
+      (filter === 'minuman' && post.drink);
     card.hidden = !match;
     if(!card.hidden) visible.push(i);
   });
 });
+if (location.hash === '#koleksi-sooka') document.querySelector('[data-filter="sooka"]').click();
 const linkedWork = posts.findIndex(post => post.slug && location.hash === '#' + post.slug);
 if (linkedWork !== -1) openWork(linkedWork);
 function renderWork() {

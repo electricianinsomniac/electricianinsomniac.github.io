@@ -271,6 +271,7 @@ h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .entry-title strong { font-size: 1.05rem; letter-spacing: -.03em }
 .entry-title span { font-size: .875rem; color: var(--body) }
 .stack { position: absolute; top: .75rem; right: .75rem; font-size: .8rem; padding: .33rem .65rem }
+#sooka-002 .stack { top: 3%; left: 3%; right: auto; padding: .12rem .5rem }
 .more-work { text-align: center; margin-top: 2.5rem }
 html:has(dialog[open]) { overflow: hidden }
 dialog { width: min(93%,65rem); max-width: none; max-height: 92dvh; padding: 0; color: var(--ink); background: var(--bg); border-radius: 1rem; border: 0; overscroll-behavior: contain }
