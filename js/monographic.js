@@ -68,18 +68,18 @@ function sajiComparison(name, image, id, alt, ramai, generik) {
 const gordesLink = 'https://www.instagram.com/p/CFrzkeyH-uK/';
 const sookaPost = 'CFj3EkoHnY0';
 const studio = {
-  iced: sajiComparison('Iced Drink Series', 'drink-series', 'iced',
-    'Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru',
-    ['Empat minuman es, huruf timbul, kilau, dan percikan warna-warni',
-     'Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.'],
-    ['Empat gelas dan judul tipis berlatar krem',
-     'Latar krem menyatu dengan warna kopi susu. Di banner Monographic, langit biru memberi kontras pada keempat gelas dan memperkuat kesan dingin.']),
   spicy: sajiComparison('Spicy & Savory', 'spicy-savory', 'spicy',
     'Banner merah dan kuning dengan mi goreng di kiri atas dan mi kuah di kanan bawah',
     ['Mi goreng dan mi kuah dikelilingi api, cabai raksasa, dan huruf emas',
      'Api dan kilau emas di versi AI menarik mata ke judul. Monographic menempatkan label putih di dekat tiap hidangan agar pelanggan langsung bisa membedakan mi goreng dan mi kuah.'],
     ['Dua sajian mi dengan judul tipis dan latar krem',
      'Huruf tipis dan latar krem memberi kesan lembut. Di banner Monographic, warna merah dan kuning menonjolkan tema pedas, sementara posisi kedua hidangan mengarahkan mata ke tombol pesan.']),
+  iced: sajiComparison('Iced Drink Series', 'drink-series', 'iced',
+    'Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru',
+    ['Empat minuman es, huruf timbul, kilau, dan percikan warna-warni',
+     'Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.'],
+    ['Empat gelas dan judul tipis berlatar krem',
+     'Latar krem menyatu dengan warna kopi susu. Di banner Monographic, langit biru memberi kontras pada keempat gelas dan memperkuat kesan dingin.']),
   americano: sajiComparison('Americano vs Kopi Susu', 'drink-kopi', 'kopi-es',
     'Dua gelas kopi di dua panel komik biru dan jingga',
     ['Dua gelas kopi di tengah percikan susu dan judul emas',
@@ -123,7 +123,10 @@ const studio = {
   }
 };
 const comparisonLinks = {'#iced-drink-series':'iced', '#spicy-savory':'spicy', '#sooka-cafe':'sooka'};
-let brand = comparisonLinks[location.hash] || 'iced';
+const project = $('project');
+const rotation = $('rotate-projects');
+const linkedProject = comparisonLinks[location.hash];
+let brand = linkedProject || project.options[0].value;
 let mode = 'ramai';
 const slider = $('split');
 const canvas = slider.closest('.canvas');
@@ -139,6 +142,37 @@ let lastTime = null;
 let progress = .5;
 let direction = -1;
 let hold = 0;
+const seenEnds = new Set();
+let upcoming = null;
+rotation.checked = !linkedProject && !motion.matches;
+rotation.closest('label').hidden = false;
+
+function resetCycle() {
+  seenEnds.clear();
+  upcoming = null;
+  $('critique').setAttribute('aria-live', rotation.checked && playing ? 'off' : 'polite');
+}
+function prepareNextProject() {
+  const index = (project.selectedIndex + 1) % project.options.length;
+  const key = project.options[index].value;
+  const item = studio[key];
+  // Load just the next pair while the current comparison is still on screen.
+  const images = [item.src, asset(item[mode][0])].map(src => {
+    const img = new Image();
+    img.src = src;
+    return img;
+  });
+  upcoming = { key, images };
+}
+function chooseProject(key) {
+  rotation.checked = false;
+  brand = key;
+  drawComparison();
+}
+rotation.addEventListener('change', () => {
+  resetCycle();
+  if (rotation.checked && !playing) setPlaying(true);
+});
 
 function showSplit(percent) {
   canvas.style.setProperty('--split', percent + '%');
@@ -159,6 +193,21 @@ function animateSplit(now) {
     if (progress === 0 || progress === 1) {
       direction *= -1;
       hold = holdMs;
+      if (rotation.checked) {
+        seenEnds.add(progress);
+        if (!upcoming) prepareNextProject();
+      }
+    } else if (seenEnds.size === 2 && (progress - .5) * direction >= 0) {
+      // Change at the midpoint, after both images have been shown in full.
+      if (rotation.checked && project !== document.activeElement &&
+          upcoming.images.every(img => img.complete && img.naturalWidth)) {
+        brand = upcoming.key;
+        progress = .5;
+        showSplit(50);
+        drawComparison();
+        return;
+      }
+      resetCycle();
     }
   }
   animationId = requestAnimationFrame(animateSplit);
@@ -173,6 +222,7 @@ function syncPlayback() {
 }
 function setPlaying(enabled) {
   playing = enabled;
+  $('critique').setAttribute('aria-live', rotation.checked && playing ? 'off' : 'polite');
   const action = playing ? 'Jeda' : 'Putar';
   playback.dataset.playing = String(playing);
   playback.querySelector('span').textContent = action;
@@ -187,6 +237,7 @@ slider.addEventListener('pointerdown', takeControl);
 slider.addEventListener('focus', takeControl);
 slider.addEventListener('input', () => {
   takeControl();
+  resetCycle();
   const value = slider.valueAsNumber;
   // Resume from the manually selected position without jumping back to the middle.
   progress = Math.acos(1 - value / 50) / Math.PI;
@@ -211,14 +262,18 @@ if ('IntersectionObserver' in window) {
 showSplit(slider.valueAsNumber);
 setPlaying(playing);
 function drawComparison() {
+  resetCycle();
   const item = studio[brand];
   const [src, alt, text] = item[mode];
   $('real').src = item.src;
   $('real').alt = item.alt;
-  $('project').value = brand;
+  project.value = brand;
   $('project-preview').src = item.src;
   canvas.closest('.comparison').classList.toggle('portrait', !!item.portrait);
   $('side').classList.toggle('portrait', !!item.portrait);
+  document.querySelectorAll('[data-ai]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.ai === mode));
+  });
   $('ai-name').textContent = mode === 'ramai' ? 'Simulasi AI slop' : 'Simulasi AI generik';
   $('ai').src = asset(src);
   $('ai').alt = 'Simulasi AI. ' + alt;
@@ -244,8 +299,11 @@ function selectButtons(selector, key, onSelect) {
     onSelect(key ? btn.dataset[key] : undefined);
   }));
 }
-$('project').addEventListener('change', e => { brand = e.target.value; drawComparison(); });
-selectButtons('[data-ai]', 'ai', key => { mode = key; drawComparison(); });
+project.addEventListener('change', () => chooseProject(project.value));
+document.querySelectorAll('[data-ai]').forEach(btn => btn.addEventListener('click', () => {
+  mode = btn.dataset.ai;
+  drawComparison();
+}));
 drawComparison();
 function openPair() {
   $('side-title').textContent = studio[brand].name;
@@ -259,15 +317,15 @@ function openPair() {
   syncPlayback();
 }
 $('pair').addEventListener('click', openPair);
-if (comparisonLinks[location.hash]) openPair();
+if (linkedProject) openPair();
 
 const posts = [
-  { name:studio.iced.name, title:'Banner minuman', drink:true, type:'konten', saji:true, project:'iced',
-    images:[['saji-drink-series',studio.iced.alt]],
-    copy:'Pop Ice, Good Day, Chocolatos, dan Milo tampil dalam satu banner. Dua tingkat podium menjaga keempat label tetap terlihat.' },
   { name:studio.spicy.name, title:'Banner mi', type:'konten', saji:true, project:'spicy',
     images:[['saji-spicy-savory',studio.spicy.alt]],
     copy:'Mi goreng dan mi kuah mengapit judul Spicy & Savory. Label di dekat piring dan mangkuk membantu pelanggan membedakan kedua pilihan di layar ponsel.' },
+  { name:studio.iced.name, title:'Banner minuman', drink:true, type:'konten', saji:true, project:'iced',
+    images:[['saji-drink-series',studio.iced.alt]],
+    copy:'Pop Ice, Good Day, Chocolatos, dan Milo tampil dalam satu banner. Dua tingkat podium menjaga keempat label tetap terlihat.' },
   { name:studio.americano.name, title:'Banner kopi', drink:true, type:'konten', saji:true, project:'americano',
     images:[['saji-drink-kopi',studio.americano.alt]],
     copy:'Americano di sisi biru dan kopi susu di sisi jingga. Garis diagonal membagi poster menjadi dua panel komik dengan ajakan “Pilih favoritmu!”' },
@@ -439,9 +497,9 @@ $('large').addEventListener('touchend',e => {
   origin = null;
 }, {passive:true});
 $('compare-work').addEventListener('click', () => {
-  brand = posts[selected].project;
   viewer.close();
-  document.querySelector('[data-ai="ramai"]').click();
+  mode = 'ramai';
+  chooseProject(posts[selected].project);
   openPair();
 });
 $('similar').addEventListener('click',e => {

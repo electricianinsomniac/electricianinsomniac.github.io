@@ -201,9 +201,18 @@ h1 { font: 750 clamp(3.7rem,6.8vw,6.5rem)/1.05 var(--sans); letter-spacing: -.06
 h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .lead { font-size: clamp(1rem,1.32vw,1.18rem); max-width: 29rem; line-height: 1.65 }
 .projects,.comp-switch,.filters { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
-.projects { margin: 2.15rem 0 1rem; max-width: 28rem; gap: 1rem }
+.projects { margin: 1.5rem 0 1rem; max-width: 28rem; gap: .35rem 1rem; justify-content: space-between }
 .projects label { font-size: .9rem; font-weight: 650 }
-.project-picker { position: relative; min-width: 0; flex: 1 }
+.projects .rotation { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.35rem; font-size: .85rem; color: var(--body); cursor: pointer }
+#rotate-projects { appearance: none; position: relative; width: 2.45rem; height: 1.4rem; margin: 0; background: var(--rule); border: 1px solid transparent; border-radius: 2rem; cursor: pointer }
+#rotate-projects::after { content: ""; position: absolute; inset: 50% auto auto .17rem; width: .94rem; height: .94rem; background: var(--ink); border-radius: 50%; transform: translateY(-50%) }
+#rotate-projects:checked { background: var(--mint) }
+#rotate-projects:checked::after { left: auto; right: .17rem; background: var(--deep) }
+@media (forced-colors: active) {
+  #rotate-projects { appearance: auto }
+  #rotate-projects::after { display: none }
+}
+.project-picker { position: relative; min-width: 0; flex: 1 0 100% }
 .project-picker img { position: absolute; top: 50%; left: .42rem; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; pointer-events: none; transform: translateY(-50%) }
 .project-picker::after { content: ""; position: absolute; top: 43%; right: 1.2rem; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none }
 #project { appearance: none; display: block; width: 100%; text-overflow: ellipsis; color: var(--ink); background: #20d9a70d; font-size: 1rem; font-weight: 650; padding: .6rem 2.5rem .6rem 3rem; min-height: 3rem; border: 1px solid var(--accent); border-radius: 2rem }
@@ -321,7 +330,7 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .intro h1 br { display:none }
   .intro h1 em { margin-left: .04em }
   .intro .lead { order: 3; font-size: 1rem; line-height: 1.55; text-align: center; margin: auto; max-width: 27rem }
-  .projects { order: 4; margin: 1.3rem auto .8rem; width: 100%; justify-content: center }
+  .projects { order: 4; margin: .75rem auto .8rem; width: 100% }
   .comparison.portrait { max-width: 27rem }
   .comparison { order: 5 }
   #critique { order: 6; margin-top: 1.25rem; min-height: 0 }
@@ -355,7 +364,6 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .intro h1 { letter-spacing: -.07em }
   .comparison figcaption { align-items: center }
   .hint-extra { display: none }
-  .projects label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
   .projects { max-width: 23rem }
   #side.portrait { width: 96% }
   .side-content { padding: 1rem }
