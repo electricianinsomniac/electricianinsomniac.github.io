@@ -14,8 +14,13 @@
   <script>
     try { if (localStorage.getItem('monographic-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
-  <link rel="stylesheet" href="css/monographic.css">
-  <script src="js/monographic.js" defer></script>
+  <style>
+    /* Keep full-resolution photos inside the page even if the stylesheet is delayed. */
+    :where(img) { max-width: 100%; height: auto }
+    :where(button, figure, select) { max-width: 100%; box-sizing: border-box }
+  </style>
+  <link rel="stylesheet" href="css/monographic.css?v=20261227.2">
+  <script src="js/monographic.js?v=a06eccd2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati navigasi</a>
@@ -24,7 +29,7 @@
     <nav aria-label="Navigasi utama">
       <a href="#bandingkan">Bandingkan</a>
       <a href="#karya">Portofolio</a>
-      <a href="#contoh">Menu &amp; QR</a>
+      <a href="#contoh">Menu<span class="wide-label"> &amp; QR</span></a>
       <a href="#services">Layanan</a>
     </nav>
     <div class="tools">
@@ -32,7 +37,7 @@
       <button type="button" id="theme" aria-label="Mode gelap" aria-pressed="false" title="Ganti tema">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18Z" fill="currentColor"/></svg>
       </button>
-      <a href="#contact" class="button ink">Diskusi proyek</a>
+      <a href="#contact" class="button ink"><span>Diskusi<span class="wide-label"> proyek</span></span></a>
     </div>
   </header>
   <main id="main">
@@ -42,8 +47,8 @@
         <h1 id="hero-title">Rasa khas. <br><em>Visual khas.</em></h1>
         <p class="lead">Kami memotret hidangan, merancang identitas, dan menyusun konten agar kedai Anda mudah dikenali.</p>
         <div class="projects" role="group" aria-label="Pilih karya pembanding">
-          <button type="button" data-project="gordes" aria-pressed="true"><img src="img/monographic/gordes.jpg" alt="">Sate Gordes</button>
-          <button type="button" data-project="kopi" aria-pressed="false"><img src="img/monographic/portfolio-7.webp" alt="">Mono Kopi</button>
+          <button type="button" data-project="gordes" aria-pressed="true"><img src="img/monographic/gordes.jpg" width="32" height="32" alt="">Sate Gordes</button>
+          <button type="button" data-project="kopi" aria-pressed="false"><img src="img/monographic/portfolio-7.webp" width="32" height="32" alt="">Mono Kopi</button>
         </div>
         <p id="critique" aria-live="polite">Efek api dan huruf emas berebut perhatian dengan sate. Di sampul Monographic, tusuk sate justru menjadi bagian dari judul.</p>
         <div class="actions">
@@ -53,7 +58,7 @@
       </div>
       <figure class="comparison" aria-label="Simulasi desain AI dan karya asli, geser untuk membandingkan">
         <div class="comp-switch" role="group" aria-label="Pilih jenis simulasi AI">
-          <span>Bandingkan dengan</span>
+          <span>Bandingkan<span class="wide-label"> dengan</span></span>
           <button type="button" data-ai="generik" aria-pressed="false">AI generik</button>
           <button type="button" data-ai="ramai" aria-pressed="true">AI slop</button>
         </div>
@@ -65,7 +70,7 @@
           <input id="split" type="range" min="0" max="100" value="42" aria-label="Geser batas antara simulasi AI dan karya Monographic" aria-describedby="compare-desc">
         </div>
         <figcaption>
-          <span id="compare-desc">Geser garis untuk membandingkan</span>
+          <span id="compare-desc">Geser garis<span class="hint-extra"> untuk membandingkan</span></span>
           <button type="button" class="textlink" id="pair">Lihat berdampingan</button>
         </figcaption>
         <p class="credit">Kami sengaja membuat versi AI yang generik atau berlebihan dari karya asli untuk menunjukkan perbedaan desain.</p>
