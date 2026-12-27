@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monographic — Fotografi, konten, dan desain untuk bisnis kuliner</title>
-  <meta name="description" content="Portofolio Monographic untuk kafe, restoran, dan merek lokal. Bandingkan simulasi AI dengan karya studio, dari foto sate hingga kemasan kopi.">
+  <meta name="description" content="Portofolio Monographic untuk kafe, restoran, dan merek lokal. Bandingkan simulasi AI dengan karya studio, dari banner minuman hingga foto menu.">
   <meta property="og:title" content="Monographic — Rasa khas. Visual khas.">
   <meta property="og:description" content="Lihat foto produk, kampanye kuliner, menu, dan identitas visual dari Monographic.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:url" content="https://www.electricianinsomniac.my.id/monographic.html">
-  <meta property="og:image" content="https://www.electricianinsomniac.my.id/img/monographic/gordes.jpg">
+  <meta property="og:image" content="https://www.electricianinsomniac.my.id/img/monographic/saji-drink-series.webp">
   <script>
     try { if (localStorage.getItem('monographic-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
@@ -19,8 +19,8 @@
     :where(img) { max-width: 100%; height: auto }
     :where(button, figure, select) { max-width: 100%; box-sizing: border-box }
   </style>
-  <link rel="stylesheet" href="css/monographic.css?v=20261227.2">
-  <script src="js/monographic.js?v=a06eccd2" defer></script>
+  <link rel="stylesheet" href="css/monographic.css?v=20261227.3">
+  <script src="js/monographic.js?v=20261227.3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati navigasi</a>
@@ -46,34 +46,45 @@
         <p class="eyebrow"><span class="burst" aria-hidden="true">✳</span> Studio kreatif untuk bisnis kuliner</p>
         <h1 id="hero-title">Rasa khas. <br><em>Visual khas.</em></h1>
         <p class="lead">Kami memotret hidangan, merancang identitas, dan menyusun konten agar kedai Anda mudah dikenali.</p>
-        <div class="projects" role="group" aria-label="Pilih karya pembanding">
-          <button type="button" data-project="gordes" aria-pressed="true"><img src="img/monographic/gordes.jpg" width="32" height="32" alt="">Sate Gordes</button>
-          <button type="button" data-project="kopi" aria-pressed="false"><img src="img/monographic/portfolio-7.webp" width="32" height="32" alt="">Mono Kopi</button>
+        <div class="projects">
+          <label for="project">Pilih karya</label>
+          <div class="project-picker">
+            <img id="project-preview" src="img/monographic/saji-drink-series.webp" width="32" height="32" alt="">
+            <select id="project">
+              <option value="iced">Iced Drink Series</option>
+              <option value="americano">Americano vs Kopi Susu</option>
+              <option value="geprek">Ayam Geprek</option>
+              <option value="ijo">Geprek Cabai Hijau</option>
+              <option value="mi">Indomie Goreng</option>
+              <option value="gordes">Sate Gordes</option>
+              <option value="kopi">Mono Kopi</option>
+            </select>
+          </div>
         </div>
-        <p id="critique" aria-live="polite">Efek api dan huruf emas berebut perhatian dengan sate. Di sampul Monographic, tusuk sate justru menjadi bagian dari judul.</p>
+        <p id="critique" aria-live="polite">Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.</p>
         <div class="actions">
           <a class="button mint" href="#karya">Jelajahi portofolio</a>
-          <a class="textlink" id="source" target="_blank" rel="noopener" href="https://www.instagram.com/p/CFrzkeyH-uK/">Lihat karya asli</a>
+          <a class="textlink" id="source" target="_blank" rel="noopener" href="img/monographic/saji-drink-series.webp">Lihat desain utuh</a>
         </div>
       </div>
-      <figure class="comparison" aria-label="Simulasi desain AI dan karya asli, geser untuk membandingkan">
+      <figure class="comparison portrait" aria-label="Simulasi desain AI dan karya asli, geser untuk membandingkan">
         <div class="comp-switch" role="group" aria-label="Pilih jenis simulasi AI">
           <span>Bandingkan<span class="wide-label"> dengan</span></span>
           <button type="button" data-ai="generik" aria-pressed="false">AI generik</button>
           <button type="button" data-ai="ramai" aria-pressed="true">AI slop</button>
         </div>
-        <div class="canvas" style="--split:42%">
-          <img class="real" id="real" src="img/monographic/gordes.jpg" alt="Sampul asli Monographic dengan tusuk sate di depan tulisan Gordes" fetchpriority="high">
-          <img class="ai" id="ai" src="img/monographic/gordes-ai-ramai.webp" alt="Simulasi AI yang menambahkan api dan tulisan tiga dimensi pada poster sate" fetchpriority="high">
-          <span class="tag tag-ai">Simulasi AI</span><span class="tag tag-real">Monographic</span>
+        <div class="canvas" style="--split:50%">
+          <img class="real" id="real" src="img/monographic/saji-drink-series.webp" alt="Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru" fetchpriority="high">
+          <img class="ai" id="ai" src="img/monographic/saji-ai-iced-ramai.webp" alt="Simulasi AI slop untuk Iced Drink Series dengan percikan dan judul timbul" fetchpriority="high">
           <div class="splitter" aria-hidden="true"><span><svg width="26" height="24" fill="none" viewBox="0 0 26 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M18 7l5 5-5 5"/></svg></span></div>
-          <input id="split" type="range" min="0" max="100" value="42" aria-label="Geser batas antara simulasi AI dan karya Monographic" aria-describedby="compare-desc">
+          <input id="split" type="range" min="0" max="100" value="50" aria-label="Geser batas antara simulasi AI dan karya Monographic" aria-describedby="compare-desc">
         </div>
+        <div class="legend"><span class="tag tag-ai" id="ai-name">Simulasi AI slop</span><span class="tag tag-real">Monographic.co</span></div>
         <figcaption>
           <span id="compare-desc">Geser garis<span class="hint-extra"> untuk membandingkan</span></span>
           <button type="button" class="textlink" id="pair">Lihat berdampingan</button>
         </figcaption>
-        <p class="credit">Kami sengaja membuat versi AI yang generik atau berlebihan dari karya asli untuk menunjukkan perbedaan desain.</p>
+        <p class="credit">Versi AI dibuat khusus untuk perbandingan ini. Karya Monographic.co ditampilkan di sebelah kanan.</p>
       </figure>
     </section>
 
@@ -85,6 +96,7 @@
         </div>
         <div class="filters" role="group" aria-label="Kategori karya">
           <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" data-filter="saji" aria-pressed="false">SatSetSaji</button>
           <button type="button" data-filter="foto" aria-pressed="false">Fotografi</button>
           <button type="button" data-filter="konten" aria-pressed="false">Konten sosial</button>
           <button type="button" data-filter="merek" aria-pressed="false">Identitas visual</button>
@@ -107,6 +119,7 @@
           <p id="about-work"></p>
           <div class="thumbnails" id="thumbnails" role="group" aria-label="Pilih gambar"></div>
           <div class="modal-actions">
+            <button type="button" class="textlink" id="compare-work" hidden>Bandingkan dengan AI slop</button>
             <a class="textlink" id="post" href="https://www.instagram.com/monographic.co/" target="_blank" rel="noopener">Lihat unggahan asli</a>
             <a class="button mint" href="#contact" id="similar">Diskusikan desain serupa</a>
           </div>
@@ -122,13 +135,13 @@
     <dialog id="side" aria-labelledby="side-title">
       <div class="side-content">
         <button type="button" class="dismiss" aria-label="Tutup perbandingan">×</button>
-        <h2 id="side-title">Sate Gordes</h2>
+        <h2 id="side-title">Iced Drink Series</h2>
         <div class="pair-grid">
           <figure><figcaption id="pair-caption">Simulasi AI slop</figcaption><img id="pair-ai" alt=""></figure>
-          <figure><figcaption>Portofolio Monographic</figcaption><img id="pair-real" alt=""></figure>
+          <figure><figcaption>Monographic.co</figcaption><img id="pair-real" alt=""></figure>
         </div>
         <p id="pair-note"></p>
-        <p class="credit">Kami membuat simulasi AI dari karya yang sudah ada untuk membandingkan gaya visual. Karya asli dibuat lebih dulu.</p>
+        <p class="credit">Kami membuat simulasi AI dari karya Monographic.co khusus untuk perbandingan ini.</p>
       </div>
     </dialog>
     <section class="work" id="contoh" aria-labelledby="work-title">

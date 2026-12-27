@@ -43,11 +43,49 @@ need.addEventListener('change', () => { reference = ''; updateMessage(); });
 updateMessage();
 
 const $ = id => document.getElementById(id);
-const files = 'img/monographic/';
+const asset = name => 'img/monographic/' + name;
+function sajiComparison(name, image, id, alt, ramai, generik) {
+  const src = asset('saji-' + image + '.webp');
+  return {
+    name, src, alt, portrait: id !== 'mi',
+    ramai: ['saji-ai-' + id + '-ramai.webp', ...ramai],
+    generik: ['saji-ai-' + id + '-generik.webp', ...generik]
+  };
+}
 const gordesLink = 'https://www.instagram.com/p/CFrzkeyH-uK/';
 const studio = {
+  iced: sajiComparison('Iced Drink Series', 'drink-series', 'iced',
+    'Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru',
+    ['Empat minuman es, huruf timbul, kilau, dan percikan warna-warni',
+     'Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.'],
+    ['Empat gelas dan judul tipis berlatar krem',
+     'Latar krem menyatu dengan warna kopi susu. Di banner Monographic, langit biru memberi kontras pada keempat gelas dan memperkuat kesan dingin.']),
+  americano: sajiComparison('Americano vs Kopi Susu', 'drink-kopi', 'kopi-es',
+    'Dua gelas kopi di dua panel komik biru dan jingga',
+    ['Dua gelas kopi di tengah percikan susu dan judul emas',
+     'Di versi AI, judul emas dan percikan memenuhi bidang. Monographic memakai dua panel komik untuk memisahkan pilihan, lalu mengajak pembaca memilih favorit.'],
+    ['Dua gelas kopi berdampingan di depan latar krem',
+     'Dua gelas berjajar di latar yang sama. Panel biru dan jingga di banner Monographic memberi tiap minuman warna sendiri.']),
+  geprek: sajiComparison('Ayam Geprek', 'geprek-plate', 'geprek',
+    'Ayam geprek sambal merah dengan nasi dan mentimun di atas alas bambu',
+    ['Ayam geprek di antara cabai melayang dan percikan bara',
+     'Cabai raksasa dan bara membuat seluruh gambar tampak merah. Di menu Monographic, warna merah terkonsentrasi pada sambal di atas ayam.'],
+    ['Sepiring ayam geprek di atas meja abu-abu dengan pantulan cahaya',
+     'Pantulan lampu di meja menarik mata ke luar piring. Latar gelap dan sudut pengambilan yang lebih dekat memperjelas tekstur cabai.']),
+  ijo: sajiComparison('Geprek Cabai Hijau', 'ijo-plate', 'ijo',
+    'Ayam geprek sambal hijau di atas piring putih dengan nasi dan mentimun',
+    ['Sepiring ayam di tengah cabai melayang dan percikan hijau menyala',
+     'Percikan hijau di sekeliling piring menyamarkan warna sambal. Monographic memakai piring putih agar cabai hijau terlihat jelas di atas ayam keemasan.'],
+    ['Ayam dengan sambal hijau pucat di meja abu-abu',
+     'Cahaya kehijauan ikut mewarnai nasi dan piring. Di menu Monographic, putihnya nasi memudahkan mata membedakan warna sambal dan ayam.']),
+  mi: sajiComparison('Indomie Goreng', 'mi-telur', 'mi',
+    'Mi goreng dengan telur mata sapi dan bawang goreng di atas piring putih',
+    ['Mi dan telur terangkat di tengah kilau keemasan',
+     'Mi dan telur tampak melayang di versi AI. Di menu Monographic, telur di atas mi dan taburan bawang memperlihatkan isi satu porsi.'],
+    ['Piring mi berukuran kecil di tengah bidang abu-abu',
+     'Banyak ruang di sekeliling piring membuat isi menu sulit dilihat. Dalam bingkai yang lebih dekat, bawang goreng dan tepi telur terlihat jelas.']),
   gordes: {
-    name: 'Sate Gordes', src: files + 'gordes.jpg', original: gordesLink,
+    name: 'Sate Gordes', src: asset('gordes.jpg'), original: gordesLink,
     alt: 'Sampul Monographic dengan tusuk sate di depan tulisan Gordes',
     ramai: ['gordes-ai-ramai.webp', 'Sate dikelilingi api dan huruf tiga dimensi',
       'Efek api dan huruf emas berebut perhatian dengan sate. Di sampul Monographic, tusuk sate justru menjadi bagian dari judul.'],
@@ -55,7 +93,7 @@ const studio = {
       'Huruf tipis dan filter cokelat membuat nama kedai sulit terbaca. Di sampul asli, judul putih menonjol di atas latar gelap.']
   },
   kopi: {
-    name: 'Mono Kopi', src: files + 'portfolio-7.webp',
+    name: 'Mono Kopi', src: asset('portfolio-7.webp'),
     original: 'https://www.electricianinsomniac.my.id/img/portfolio/portfolio-7.jpg',
     alt: 'Konsep logo hitam geometris Mono Kopi pada gelas putih',
     ramai: ['ai-ramai.webp', 'Kemasan dengan mahkota, pita, dan tulisan emas',
@@ -64,15 +102,13 @@ const studio = {
       'Ikon cangkir yang samar bisa mewakili banyak kedai. Monogram hitam memberi Mono Kopi bentuk khas yang terlihat dari jauh.']
   }
 };
-let brand = 'gordes';
+let brand = 'iced';
 let mode = 'ramai';
 const slider = $('split');
 const canvas = slider.closest('.canvas');
 function showSplit() {
   const percent = Number(slider.value);
   canvas.style.setProperty('--split', percent + '%');
-  canvas.classList.toggle('near-left',percent < 26);
-  canvas.classList.toggle('near-right',percent > 70);
   slider.setAttribute('aria-valuetext', percent + '% simulasi AI dan ' + (100 - percent) + '% karya Monographic');
 }
 slider.addEventListener('input',showSplit);
@@ -81,13 +117,28 @@ function drawComparison() {
   const [src, alt, text] = item[mode];
   $('real').src = item.src;
   $('real').alt = item.alt;
-  $('ai').src = files + src;
+  $('project').value = brand;
+  $('project-preview').src = item.src;
+  canvas.closest('.comparison').classList.toggle('portrait', !!item.portrait);
+  $('side').classList.toggle('portrait', !!item.portrait);
+  $('ai-name').textContent = mode === 'ramai' ? 'Simulasi AI slop' : 'Simulasi AI generik';
+  $('ai').src = asset(src);
   $('ai').alt = 'Simulasi AI. ' + alt;
   $('critique').textContent = text;
-  $('source').href = item.original;
-  $('source').textContent = brand === 'kopi' ? 'Lihat konsep asli' : 'Lihat unggahan asli';
-  slider.value = brand === 'kopi' ? 50 : 42;
+  setSource($('source'), item.original || item.src,
+    brand === 'kopi' ? 'Lihat konsep asli' : brand === 'gordes' ? 'Lihat unggahan asli' : 'Lihat desain utuh');
+  slider.value = brand === 'gordes' ? 42 : 50;
   showSplit();
+}
+function setSource(link, url, title) {
+  link.href = url;
+  if (url.startsWith('data:')) {
+    link.download = 'monographic.webp';
+    link.textContent = 'Unduh gambar';
+  } else {
+    link.removeAttribute('download');
+    link.textContent = title;
+  }
 }
 function selectButtons(selector, key, onSelect) {
   const group = document.querySelectorAll(selector);
@@ -96,21 +147,41 @@ function selectButtons(selector, key, onSelect) {
     onSelect(btn.dataset[key]);
   }));
 }
-selectButtons('[data-project]', 'project', key => { brand = key; drawComparison(); });
+$('project').addEventListener('change', e => { brand = e.target.value; drawComparison(); });
 selectButtons('[data-ai]', 'ai', key => { mode = key; drawComparison(); });
-showSplit();
-$('pair').addEventListener('click', () => {
+drawComparison();
+function openPair() {
   $('side-title').textContent = studio[brand].name;
-  $('pair-caption').textContent = mode === 'ramai' ? 'Simulasi AI slop' : 'Simulasi AI generik';
+  $('pair-caption').textContent = $('ai-name').textContent;
   for (const kind of ['ai','real']) {
     $('pair-' + kind).src = $(kind).src;
     $('pair-' + kind).alt = $(kind).alt;
   }
   $('pair-note').textContent = $('critique').textContent;
   $('side').showModal();
-});
+}
+$('pair').addEventListener('click', openPair);
+if (location.hash === '#iced-drink-series') openPair();
 
 const posts = [
+  { name:studio.iced.name, title:'Banner minuman', type:'konten', saji:true, project:'iced',
+    images:[['saji-drink-series',studio.iced.alt]],
+    copy:'Pop Ice, Good Day, Chocolatos, dan Milo tampil dalam satu banner. Dua tingkat podium menjaga keempat label tetap terlihat.' },
+  { name:studio.americano.name, title:'Banner kopi', type:'konten', saji:true, project:'americano',
+    images:[['saji-drink-kopi',studio.americano.alt]],
+    copy:'Americano di sisi biru dan kopi susu di sisi jingga. Garis diagonal membagi poster menjadi dua panel komik dengan ajakan “Pilih favoritmu!”' },
+  { name:'Chocolatos vs Milo', title:'Banner cokelat', type:'konten', saji:true,
+    images:[['saji-drink-cokelat','Dua gelas cokelat dalam panel komik kuning dan hijau']],
+    copy:'Cokelat dan malt sama-sama berwarna cokelat. Panel kuning dan hijau membedakan kedua pilihan sejak pandangan pertama.' },
+  { name:studio.geprek.name, title:'Menu sambal merah', type:'menu', saji:true, project:'geprek',
+    images:[['saji-geprek-plate',studio.geprek.alt],['saji-geprek-close','Tekstur ayam renyah dan irisan cabai merah dari dekat'],['saji-geprek-table','Ayam geprek dan nasi dari sudut meja']],
+    copy:'Tiga sudut memperlihatkan isi sepiring ayam geprek, tekstur sambal merah, dan tampilan hidangan saat sampai di meja.' },
+  { name:studio.ijo.name, title:'Menu sambal hijau', type:'menu', saji:true, project:'ijo',
+    images:[['saji-ijo-plate',studio.ijo.alt],['saji-ijo-close','Potongan cabai hijau di atas ayam renyah dari dekat']],
+    copy:'Piring, alas bambu, dan arah cahaya mengikuti seri sambal merah. Pembeli bisa langsung mengenali varian dari warna cabainya.' },
+  { name:'Varian Indomie', title:'Seri menu mi', type:'menu', saji:true, project:'mi',
+    images:[['saji-mi-telur',studio.mi.alt],['saji-mi-matah','Mi goreng telur dengan irisan bawang merah, cabai, dan jeruk'],['saji-mi-pedas','Mi pedas dengan cabai merah, sawi, dan kerupuk'],['saji-mi-sawi','Mi goreng dengan sawi hijau dan kerupuk'],['saji-mi-kuah','Semangkuk mi kuah dengan telur, tomat, dan jeruk nipis']],
+    copy:'Lima sajian mi memakai latar meja gelap yang sama. Warna telur, sambal, dan sayuran membantu pembeli membedakan tiap varian di katalog.' },
   { name:'Sate Gordes', title:'Foto menu', type:'foto', id:'CFy6A6RHEbg',
     images:[['gordes-oishi','Sate, jeruk nipis, dan mangkuk putih di atas papan saji']],
     copy:'Sudut pandang dekat memperlihatkan tekstur sate. Tulisan di pojok mengikuti garis papan saji.' },
@@ -141,7 +212,8 @@ const posts = [
 ];
 const sources = {cup:7, mug:8, tabletop:6};
 function file(name) {
-  return sources[name] ? files + 'portfolio-' + sources[name] + '.webp' : files + name + '.jpg';
+  if (name.startsWith('saji-')) return asset(name + '.webp');
+  return asset(sources[name] ? 'portfolio-' + sources[name] + '.webp' : name + '.jpg');
 }
 const viewer = $('viewer');
 let selected = 0;
@@ -158,7 +230,7 @@ function openWork(index) {
 const cards = posts.map((post,i) => {
   const card = document.createElement('button');
   card.type = 'button';
-  card.className = 'entry';
+  card.className = post.saji && post.type === 'konten' ? 'entry banner' : 'entry';
   const [key,alt] = post.images[0];
   card.setAttribute('aria-label',post.name + ' — ' + post.title);
   card.innerHTML = '<span class="tile"><img loading="lazy" alt="" width="640" height="640"></span><span class="entry-title"><strong></strong><span></span></span>';
@@ -179,7 +251,7 @@ const cards = posts.map((post,i) => {
 selectButtons('[data-filter]','filter', filter => {
   visible = [];
   cards.forEach((card,i) => {
-    card.hidden = filter !== 'all' && posts[i].type !== filter;
+    card.hidden = filter === 'saji' ? !posts[i].saji : filter !== 'all' && posts[i].type !== filter;
     if(!card.hidden) visible.push(i);
   });
 });
@@ -189,10 +261,12 @@ function renderWork() {
   $('large').src = file(key);
   $('large').alt = alt;
   $('modal-heading').textContent = post.name;
-  $('category').textContent = post.title;
+  $('category').textContent = (post.saji ? 'SatSetSaji · ' : '') + post.title;
   $('about-work').textContent = post.copy;
-  $('post').href = post.id ? 'https://www.instagram.com/p/' + post.id + '/' : 'https://www.electricianinsomniac.my.id/img/portfolio/portfolio-' + sources[key] + '.jpg';
-  $('post').textContent = post.id ? 'Lihat unggahan Instagram' : 'Buka gambar asli';
+  $('compare-work').hidden = !post.project || frame !== 0;
+  const original = post.saji ? file(key) : post.id ? 'https://www.instagram.com/p/' + post.id + '/' :
+    'https://www.electricianinsomniac.my.id/img/portfolio/portfolio-' + sources[key] + '.jpg';
+  setSource($('post'), original, post.id ? 'Lihat unggahan Instagram' : 'Buka gambar asli');
   $('count').textContent = (visible.indexOf(selected)+1) + ' / ' + visible.length + (post.images.length>1?' · Foto ' + (frame+1) + '/' + post.images.length:'');
   const strip = $('thumbnails');
   strip.hidden = post.images.length<2;
@@ -235,11 +309,17 @@ $('large').addEventListener('touchend',e => {
   if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.4) step(dx<0?1:-1);
   origin = null;
 }, {passive:true});
+$('compare-work').addEventListener('click', () => {
+  brand = posts[selected].project;
+  viewer.close();
+  document.querySelector('[data-ai="ramai"]').click();
+  openPair();
+});
 $('similar').addEventListener('click',e => {
   e.preventDefault();
   const post = posts[selected];
   reference = post.name + ' (' + post.title + ')';
-  need.value = {merek:'identitas',foto:'foto',konten:'promo'}[post.type];
+  need.value = {merek:'identitas',foto:'foto',konten:'promo',menu:'menu'}[post.type];
   updateMessage();
   viewer.close();
   $('contact').scrollIntoView({behavior:motion.matches?'instant':'smooth'});

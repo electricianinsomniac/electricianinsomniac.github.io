@@ -170,15 +170,21 @@ h1 { font: 750 clamp(3.7rem,6.8vw,6.5rem)/1.05 var(--sans); letter-spacing: -.06
 h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .lead { font-size: clamp(1rem,1.32vw,1.18rem); max-width: 29rem; line-height: 1.65 }
 .projects,.comp-switch,.filters { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
-.projects { margin: 2.15rem 0 1rem }
-.projects button,.filters button,.comp-switch button { display: inline-flex; align-items: center; gap: .6rem; border: 1px solid var(--rule); border-radius: 2rem; padding: .65rem 1.1rem; font-size: .9rem; font-weight: 650; line-height: 1.45 }
-.projects img { width: 2.05rem; height: 2.05rem; border-radius: 50%; object-fit: cover }
-.projects button { padding: .3rem 1rem .3rem .3rem }
-.projects button:hover,.filters button:hover,.comp-switch button:hover { border-color: var(--accent) }
-.projects [aria-pressed=true] { border-color: var(--accent); background: #20d9a71a; box-shadow: inset 0 0 0 .5px var(--accent) }
+.projects { margin: 2.15rem 0 1rem; max-width: 28rem; gap: 1rem }
+.projects label { font-size: .9rem; font-weight: 650 }
+.project-picker { position: relative; min-width: 0; flex: 1 }
+.project-picker img { position: absolute; top: 50%; left: .42rem; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; pointer-events: none; transform: translateY(-50%) }
+.project-picker::after { content: ""; position: absolute; top: 43%; right: 1.2rem; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none }
+#project { appearance: none; display: block; width: 100%; text-overflow: ellipsis; color: var(--ink); background: #20d9a70d; font-size: 1rem; font-weight: 650; padding: .6rem 2.5rem .6rem 3rem; min-height: 3rem; border: 1px solid var(--accent); border-radius: 2rem }
+#project option { color: var(--ink); background: var(--bg) }
+.filters button,.comp-switch button { display: inline-flex; align-items: center; gap: .6rem; border: 1px solid var(--rule); border-radius: 2rem; padding: .65rem 1.1rem; font-size: .9rem; font-weight: 650; line-height: 1.45 }
+.filters button:hover,.comp-switch button:hover { border-color: var(--accent) }
 #critique { max-width: 30rem; min-height: 4.9em; font-size: 1rem; color: var(--body); line-height: 1.62 }
 .intro .actions { margin-top: 1.65rem }
-.comparison { min-width: 0 }
+.comparison { min-width: 0; width: 100%; justify-self: center }
+.comparison.portrait { max-width: clamp(23rem, 46vh, 27rem) }
+.portrait .canvas { aspect-ratio: 3 / 4; border-radius: .85rem }
+.portrait .canvas img { object-fit: contain }
 .canvas { position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; border-radius: 1.3rem; background: #b4c7d4; user-select: none }
 .canvas img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .canvas .ai { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
@@ -186,11 +192,10 @@ h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .comp-switch > span { font-size: .9rem; font-weight: 650; margin-right: auto }
 .comp-switch button { padding: .49rem 1rem; font-size: .875rem }
 .comp-switch [aria-pressed=true],.filters [aria-pressed=true] { color: var(--bg); background: var(--ink); border-color: var(--ink) }
-.tag,.stack { position: absolute; font-size: .875rem; font-weight: 700; line-height: 1.4; border-radius: 2rem; padding: .4rem .8rem; background: #051e18ea; color: white; pointer-events: none }
-.tag { bottom: 1.1rem }
-.tag-ai { left: 1rem }
-.tag-real { right: 1rem; background: var(--mint); color: var(--deep) }
-.near-left .tag-ai,.near-right .tag-real { visibility: hidden }
+.legend { display: flex; justify-content: space-between; align-items: center; gap: .25rem; margin-top: .65rem }
+.tag,.stack { font-size: .81rem; font-weight: 700; line-height: 1.4; border-radius: 2rem; padding: .32rem .72rem; background: #051e18; color: white; pointer-events: none }
+.tag-ai { border: 1px solid var(--rule) }
+.tag-real { background: var(--mint); color: var(--deep) }
 .splitter { position: absolute; left: var(--split); top: 0; bottom: 0; width: 3px; transform: translateX(-50%); background: white; pointer-events: none; box-shadow: 0 0 12px #0002 }
 .splitter span { display: grid; place-items: center; position: absolute; width: 3rem; height: 3rem; border-radius: 50%; background: white; color: #072a20; top: 50%; left: 50%; transform: translate(-50%,-50%); box-shadow: 0 3px 12px #0004 }
 .canvas:focus-within .splitter span { outline: 3px solid #1087ef }
@@ -206,14 +211,18 @@ h1 em { font: italic 400 1.31em/.96 var(--title); letter-spacing: -.046em }
 .ig-link { font-weight: 650; font-size: .97rem }
 .filters { margin: 2rem 0 1.7rem }
 .grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem 1.4rem }
-.entry { min-width: 0; text-align: left }
+.entry { min-width: 0; text-align: left; align-self: start }
+.entry.banner .tile { aspect-ratio: 3 / 4 }
+.entry.banner img { object-fit: contain }
+.entry.banner:hover img { transform: none }
+.entry.banner:hover strong { text-decoration: underline; text-underline-offset: .25rem }
 .tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--rule); border-radius: .8rem }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s }
 .entry:hover img { transform: scale(1.04) }
 .entry-title { display: flex; align-items: baseline; gap: .25rem .8rem; flex-wrap: wrap; justify-content: space-between; margin-top: .8rem }
 .entry-title strong { font-size: 1.05rem; letter-spacing: -.03em }
 .entry-title span { font-size: .875rem; color: var(--body) }
-.stack { top: .75rem; right: .75rem; font-size: .8rem; padding: .33rem .65rem }
+.stack { position: absolute; top: .75rem; right: .75rem; font-size: .8rem; padding: .33rem .65rem }
 .more-work { text-align: center; margin-top: 2.5rem }
 html:has(dialog[open]) { overflow: hidden }
 dialog { width: min(93%,65rem); max-width: none; max-height: 92dvh; padding: 0; color: var(--ink); background: var(--bg); border-radius: 1rem; border: 0; overscroll-behavior: contain }
@@ -233,8 +242,12 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
 .pagination { grid-column: 1/-1; display: flex; justify-content: space-between; gap: .25rem; align-items: center; padding: .5rem 1.5rem; border-top: 1px solid var(--rule); font-size: .875rem }
 .pagination button { padding: .65rem 0; font-weight: 700 }
 .side-content { padding: clamp(1.25rem,3.2vw,2.5rem) }
-.side-content h2 { margin-top: 0 }
-.pair-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin: 1.4rem 0 }
+.side-content h2 { margin: 0 2.5rem 0 0 }
+#side.portrait { width: min(93%, max(36rem, 92vh), 65rem) }
+#side.portrait .pair-grid img { aspect-ratio: 3/4; max-height: none }
+#side.portrait .pair-grid { gap: clamp(.6rem, 1.5vw, 1.2rem) }
+.pair-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 1.4rem 0 }
+.pair-grid figure { display: grid; grid-template-rows: 1fr auto; align-items: end }
 .pair-grid img { display: block; width: 100%; max-height: 54vh; object-fit: contain; border-radius: .6rem }
 .pair-grid figcaption { font-weight: 700; font-size: .95rem; padding-bottom: .6rem }
 @media (max-width: 68rem) {
@@ -256,7 +269,6 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .comp-switch button { padding: .5rem .7rem }
   .intro .actions .button { font-size: .875rem; padding-inline: 1rem }
   .intro .actions .textlink { font-size: .875rem }
-  .projects button { font-size: .875rem; padding-right: .75rem }
   .details { padding: 3.6rem 1.5rem 1.5rem }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
@@ -268,15 +280,14 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .intro h1 br { display:none }
   .intro h1 em { margin-left: .04em }
   .intro .lead { order: 3; font-size: 1rem; line-height: 1.55; text-align: center; margin: auto; max-width: 27rem }
-  .projects { order: 4; margin: 1.3rem 0 .8rem; justify-content: center }
+  .projects { order: 4; margin: 1.3rem auto .8rem; width: 100%; justify-content: center }
+  .comparison.portrait { max-width: 27rem }
   .comparison { order: 5 }
   #critique { order: 6; margin-top: 1.25rem; min-height: 0 }
   .intro .actions { order: 7; margin-top: 1.25rem }
   .comp-switch { justify-content:center; margin-bottom:.75rem }
   .comp-switch > span { font-size: .875rem; margin-right: .25rem }
-  .tag { font-size: .8rem; padding: .35rem .65rem; bottom: .75rem }
-  .tag-ai { left: .75rem }
-  .tag-real { right: .75rem }
+  .tag { font-size: .78rem; padding: .3rem .65rem }
   .ig-link { font-size: .875rem }
   .gallery-title { flex-wrap: wrap }
   .filters { margin: 1.4rem 0 1rem }
@@ -289,7 +300,7 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   #large { max-height: 47dvh }
   .side-content { padding: 1.25rem }
   .pair-grid { gap: .65rem }
-  .pair-grid figcaption { padding: 0 0 .5rem; display: block; font-size: .875rem; min-height: 3.6em }
+  .pair-grid figcaption { padding: 0 0 .5rem; display: block; font-size: .875rem }
   .ig-icon { display:none }
   .entry-title { margin-top: .5rem }
   .entry-title strong { font-size: 1rem }
@@ -304,6 +315,10 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .intro h1 { letter-spacing: -.07em }
   .comparison figcaption { align-items: center }
   .hint-extra { display: none }
+  .projects label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  .projects { max-width: 23rem }
+  #side.portrait { width: 96% }
+  .side-content { padding: 1rem }
   #pair { text-align: right; line-height: 1.55 }
   .gallery-title { display: grid; gap: .65rem }
   .grid { gap: 1.2rem .8rem }
@@ -312,7 +327,7 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .stack { top: .4rem; right:.4rem; font-size:.78rem }
   .filters { gap: .4rem }
   .filters button { padding: .5rem .64rem }
-  .pair-grid figcaption { line-height: 1.35; min-height:3.5em }
+  .pair-grid figcaption { line-height: 1.35 }
   .side-content h2 { margin-right: 2rem }
   .pagination { font-size: .875rem }
   .pagination span { text-align:center }
@@ -324,8 +339,7 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .mast .ink { padding-inline: .7rem }
   .intro .eyebrow { letter-spacing: 0; gap: .3rem }
   .intro h1 { font-size: 8.1vw }
-  .projects { gap:.4rem }
-  .projects button { font-size: .875rem; gap: .4rem; padding-right: .5rem }
+  .tag { font-size: .735rem; padding-inline: .52rem }
   .intro .actions { gap: .75rem }
   .modal-actions .button { padding-inline: .85rem }
 }
