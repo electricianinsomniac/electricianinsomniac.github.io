@@ -1,314 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" data-theme="light">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <!-- Use the saved preference before CSS renders; first visits stay in light mode. -->
-  <script>
-    (function() {
-      try {
-        const savedTheme = window.localStorage.getItem('monographic-theme');
-        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
-      } catch (error) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
-
-  <title>monographic.co — AI-Powered DFY Creative Agency</title>
-  <meta name="description" content="monographic.co adalah AI-Powered Done-For-You Creative Agency yang memadukan strategi kreatif dan workflow berbantuan AI untuk membantu bisnis bergerak dari brief ke aset siap pakai.">
-
-  <!-- Open Graph -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monographic — Fotografi, konten, dan desain untuk bisnis kuliner</title>
+  <meta name="description" content="Portofolio Monographic untuk kafe, restoran, dan merek lokal. Bandingkan simulasi AI dengan karya studio, dari foto sate hingga kemasan kopi.">
+  <meta property="og:title" content="Monographic — Rasa khas. Visual khas.">
+  <meta property="og:description" content="Lihat foto produk, kampanye kuliner, menu, dan identitas visual dari Monographic.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:site_name" content="monographic.co">
-  <meta property="og:title" content="monographic.co — AI-Powered DFY Creative Agency">
-  <meta property="og:description" content="Anda beri arahan. Kami tuntaskan proses kreatifnya. Dari strategi hingga aset final, monographic.co membantu bisnis bergerak lebih efisien dengan workflow berbantuan AI.">
   <meta property="og:url" content="https://www.electricianinsomniac.my.id/monographic.html">
-
-  <!-- Favicons -->
-  <link href="img/R.png" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="vendor/aos/aos.css" rel="stylesheet">
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-
-  <!-- Shared template styles and monographic.co theme -->
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/monographic.css" rel="stylesheet">
-</head>
-
-<body class="monographic-page">
-
-  <i class="bi bi-list mobile-nav-toggle d-lg-none" role="button" aria-label="Open navigation"></i>
-  <header id="header" class="d-flex flex-column justify-content-center">
-    <nav id="navbar" class="navbar nav-menu" aria-label="monographic.co navigation">
-      <ul>
-        <li><a href="index.html" class="nav-link"><i class="bx bx-home" aria-hidden="true"></i> <span>Portfolio Hub</span></a></li>
-        <li><a href="#mg-hero" class="nav-link scrollto active"><i class="bx bx-palette" aria-hidden="true"></i> <span>monographic.co</span></a></li>
-        <li><a href="#evolution" class="nav-link scrollto"><i class="bx bx-refresh" aria-hidden="true"></i> <span>Evolusi</span></a></li>
-        <li><a href="#value" class="nav-link scrollto"><i class="bx bx-bulb" aria-hidden="true"></i> <span>Model DFY</span></a></li>
-        <li><a href="#services" class="nav-link scrollto"><i class="bx bx-briefcase" aria-hidden="true"></i> <span>Layanan</span></a></li>
-        <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope" aria-hidden="true"></i> <span>Mulai brief</span></a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <nav class="mg-topbar" aria-label="monographic.co theme controls">
-    <div class="container">
-      <a href="#mg-hero" class="mg-topbar-brand">monographic<span>.co</span></a>
-      <button class="mg-theme-toggle" id="mg-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-        <i class="bi bi-moon-stars" aria-hidden="true"></i>
-        <span class="mg-theme-label">Dark</span>
-      </button>
-    </div>
-  </nav>
-
-  <main id="main">
-
-    <!-- Hero -->
-    <section id="mg-hero" class="mg-hero">
-      <div class="container">
-        <div class="mg-hero-copy" data-aos="fade-up">
-            <span class="mg-eyebrow"><span class="mg-eyebrow-dot" aria-hidden="true"></span> AI-POWERED · DONE-FOR-YOU CREATIVE AGENCY</span>
-            <h1>Anda beri arahan. <span>Kami tuntaskan proses kreatifnya.</span></h1>
-            <p class="mg-hero-lead">Berawal dari layanan desain grafis dan editing tradisional, monographic.co kini menjadi partner kreatif end-to-end yang memadukan strategi manusia dengan workflow berbantuan AI. Anda cukup menyampaikan brief dan feedback; kami mengelola proses dari eksplorasi hingga aset final—agar kebutuhan kreatif bisnis Anda bergerak lebih cepat dan efisien.</p>
-            <div class="mg-hero-actions">
-              <a href="#contact" class="mg-btn mg-btn-primary">Mulai dengan brief Anda <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="#services" class="mg-btn mg-btn-secondary">Lihat layanan <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
-            </div>
-            <p class="mg-audience">Untuk <strong>E-commerce</strong><span>·</span><strong>Startup</strong><span>·</span><strong>Agensi</strong><span>·</span><strong>Kreator</strong></p>
-        </div>
-
-        <div class="mg-hero-stage" data-aos="fade-up" data-aos-delay="100">
-            <div class="mg-creative-board" aria-hidden="true">
-              <div class="mg-board-topline">
-                <span>MONOGRAPHIC.CO</span>
-                <span>CREATIVE SYSTEMS <i class="bi bi-arrow-up-right"></i></span>
-              </div>
-              <div class="mg-board-grid">
-                <div class="mg-board-tile mg-board-ad">
-                  <span class="mg-board-index">01 / PAID MEDIA</span>
-                  <strong>AD<br>CREATIVE</strong>
-                  <span class="mg-board-shape mg-board-shape-ad"></span>
-                  <span class="mg-board-sticker">MAKE<br>IT CLEAR</span>
-                </div>
-                <div class="mg-board-tile mg-board-identity">
-                  <span class="mg-board-index">02 / BRAND</span>
-                  <strong>VISUAL<br>IDENTITY</strong>
-                  <span class="mg-identity-swatches"><i></i><i></i><i></i></span>
-                </div>
-                <div class="mg-board-tile mg-board-product">
-                  <span class="mg-board-index">03 / PRODUCT</span>
-                  <strong>PRODUCT<br>STAGING</strong>
-                  <span class="mg-product-shape"></span>
-                </div>
-              </div>
-              <div class="mg-board-footline">
-                <span>BRIEF</span><i class="bi bi-arrow-right"></i>
-                <span>AI-ASSISTED</span><i class="bi bi-arrow-right"></i>
-                <span>CURATED</span>
-              </div>
-              <span class="mg-board-orbit mg-board-orbit-one"></span>
-              <span class="mg-board-orbit mg-board-orbit-two"></span>
-            </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Evolution -->
-    <section id="evolution" class="mg-section mg-evolution">
-      <div class="container">
-        <div class="mg-section-heading" data-aos="fade-up">
-          <span class="mg-kicker">01 / THE EVOLUTION</span>
-          <h2>Berubah agar bisnis bisa bergerak lebih cepat.</h2>
-          <p>monographic.co bermula sebagai penyedia jasa desain grafis dan editing tradisional. Kini, kami memadukan strategi kreatif dengan workflow yang dipercepat AI: teknologi membantu mempercepat eksplorasi dan produksi, sementara arah kreatif dan kurasi menjaga aset tetap selaras dengan brand. Transformasi ini kami lakukan untuk membantu klien mengeksekusi kebutuhan kreatif lebih cepat dan mengelola biaya secara lebih efisien—tanpa mengabaikan kualitas.</p>
-        </div>
-
-        <div class="mg-evolution-grid" data-aos="fade-up" data-aos-delay="100">
-          <article class="mg-evolution-card mg-evolution-before">
-            <span class="mg-card-kicker">SEBELUMNYA</span>
-            <h3>Desain grafis &amp; editing tradisional</h3>
-            <p>Fondasi layanan monographic.co—membantu kebutuhan visual melalui pengerjaan desain dan editing.</p>
-          </article>
-          <div class="mg-evolution-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
-          <article class="mg-evolution-card mg-evolution-now">
-            <span class="mg-card-kicker">SEKARANG</span>
-            <h3>Strategi kreatif, dipercepat AI</h3>
-            <p>Workflow DFY menggabungkan arah kreatif, produksi berbantuan AI, dan kurasi hingga aset siap digunakan.</p>
-          </article>
-        </div>
-
-        <ol class="mg-process-flow" aria-label="Alur kerja kreatif monographic.co" data-aos="fade-up" data-aos-delay="150">
-          <li><span>01</span>Brief</li>
-          <li><span>02</span>Arah kreatif</li>
-          <li><span>03</span>Produksi berbantuan AI</li>
-          <li><span>04</span>Kurasi &amp; aset final</li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Value Proposition -->
-    <section id="value" class="mg-section mg-value-section">
-      <div class="container">
-        <div class="mg-section-heading mg-section-heading-compact" data-aos="fade-up">
-          <span class="mg-kicker">02 / MODEL DFY</span>
-          <h2>Lebih sedikit koordinasi. Lebih banyak ruang untuk fokus pada bisnis.</h2>
-          <p>Anda menyampaikan kebutuhan. Kami membantu mengelola proses kreatif dari awal hingga aset final.</p>
-        </div>
-
-        <div class="mg-value-grid">
-          <article class="mg-value-card" data-aos="fade-up" data-aos-delay="50">
-            <span class="mg-value-number">01</span>
-            <div class="mg-value-icon"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></div>
-            <h3>Skalabel mengikuti kebutuhan</h3>
-            <p>Sesuaikan volume dan ragam aset dengan ritme kampanye atau perkembangan bisnis—tanpa memulai ulang arah visual setiap kali.</p>
-          </article>
-          <article class="mg-value-card" data-aos="fade-up" data-aos-delay="100">
-            <span class="mg-value-number">02</span>
-            <div class="mg-value-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></div>
-            <h3>Strategi tetap memimpin</h3>
-            <p>AI mempercepat eksplorasi dan produksi; creative direction menjaga aset tetap selaras dengan brand, audiens, dan penawaran.</p>
-          </article>
-          <article class="mg-value-card" data-aos="fade-up" data-aos-delay="150">
-            <span class="mg-value-number">03</span>
-            <div class="mg-value-icon"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i></div>
-            <h3>Done-for-you, minim koordinasi</h3>
-            <p>Kirimkan brief dan feedback. Kami mengelola alur kreatif dari eksplorasi hingga file final siap digunakan.</p>
-          </article>
-          <article class="mg-value-card" data-aos="fade-up" data-aos-delay="200">
-            <span class="mg-value-number">04</span>
-            <div class="mg-value-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></div>
-            <h3>Dirancang dengan tujuan bisnis</h3>
-            <p>Setiap aset memiliki peran—menarik perhatian, menjelaskan nilai, atau mengarahkan audiens pada langkah berikutnya.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="mg-section mg-services">
-      <div class="container">
-        <div class="mg-section-heading" data-aos="fade-up">
-          <span class="mg-kicker">03 / LAYANAN UNGGULAN</span>
-          <h2>Satu partner kreatif untuk beragam kebutuhan bisnis.</h2>
-          <p>Dari aset iklan hingga identitas visual, kami membantu menerjemahkan kebutuhan bisnis menjadi materi kreatif yang siap digunakan.</p>
-        </div>
-
-        <div class="mg-service-grid">
-          <article class="mg-service-card" data-aos="fade-up" data-aos-delay="50">
-            <div class="mg-service-top"><span>01</span><i class="bi bi-megaphone" aria-hidden="true"></i></div>
-            <h3>AI Ad Creatives</h3>
-            <p>Konsep dan variasi visual untuk iklan digital, promosi, peluncuran produk, dan kampanye—diarahkan oleh audiens serta penawaran Anda.</p>
-            <span class="mg-service-fit">E-commerce · Startup · Agensi</span>
-          </article>
-          <article class="mg-service-card" data-aos="fade-up" data-aos-delay="100">
-            <div class="mg-service-top"><span>02</span><i class="bi bi-bezier2" aria-hidden="true"></i></div>
-            <h3>Visual Identity</h3>
-            <p>Sistem visual brand yang konsisten, mulai dari aset identitas dan arahan visual hingga template untuk berbagai touchpoint.</p>
-            <span class="mg-service-fit">Startup · Agensi · Kreator</span>
-          </article>
-          <article class="mg-service-card" data-aos="fade-up" data-aos-delay="150">
-            <div class="mg-service-top"><span>03</span><i class="bi bi-box-seam" aria-hidden="true"></i></div>
-            <h3>Virtual Product Staging</h3>
-            <p>Visual produk dalam setting yang terkurasi untuk menghadirkan konteks pada katalog, listing e-commerce, dan materi kampanye.</p>
-            <span class="mg-service-fit">E-commerce · Brand produk</span>
-          </article>
-          <article class="mg-service-card" data-aos="fade-up" data-aos-delay="200">
-            <div class="mg-service-top"><span>04</span><i class="bi bi-grid-1x2" aria-hidden="true"></i></div>
-            <h3>Campaign &amp; Content Kits</h3>
-            <p>Paket aset untuk berbagai kanal—social content, banner e-commerce, thumbnail, dan materi peluncuran yang mengikuti satu arah kreatif.</p>
-            <span class="mg-service-fit">E-commerce · Startup · Agensi · Kreator</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Closing CTA -->
-    <section id="contact" class="mg-contact-section">
-      <div class="container">
-        <div class="mg-contact-panel" data-aos="zoom-in">
-          <span class="mg-kicker">04 / LANGKAH BERIKUTNYA</span>
-          <h2>Punya brief yang ingin mulai dijalankan?</h2>
-          <p>Mulai dari satu kebutuhan kreatif. Ceritakan tujuan, audiens, dan kanal yang Anda tuju; kami bantu menyusun pendekatan lalu mengurus eksekusinya hingga aset siap digunakan.</p>
-          <div class="mg-contact-actions">
-            <a href="mailto:founder@electricianinsomniac.my.id?subject=Konsultasi%20monographic.co" class="mg-btn mg-btn-light">Konsultasikan kebutuhan kreatif <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-            <a href="mailto:founder@electricianinsomniac.my.id?subject=Paket%20desain%20pertama%20monographic.co" class="mg-btn mg-btn-quiet">Mulai paket desain pertama</a>
-          </div>
-          <p class="mg-contact-note">Anda cukup memberi arahan. Kami mengelola proses kreatifnya.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="mg-footer">
-    <div class="container">
-      <a href="#mg-hero" class="mg-footer-brand">monographic<span>.co</span></a>
-      <span>AI-Powered Done-For-You Creative Agency</span>
-      <a href="index.html" class="mg-footer-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Portfolio Hub</a>
-    </div>
-  </footer>
-
-  <!-- Vendor JS Files -->
-  <script src="vendor/aos/aos.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
-
+  <meta property="og:image" content="https://www.electricianinsomniac.my.id/img/monographic/gordes.jpg">
   <script>
-    (function() {
-      "use strict";
-
-      const root = document.documentElement;
-      const toggle = document.getElementById('mg-theme-toggle');
-      const icon = toggle ? toggle.querySelector('i') : null;
-      const label = toggle ? toggle.querySelector('.mg-theme-label') : null;
-
-      function applyTheme(theme, savePreference) {
-        const isDark = theme === 'dark';
-        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-
-        if (toggle) {
-          toggle.setAttribute('aria-pressed', String(isDark));
-          toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-          toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-        }
-
-        if (icon) {
-          icon.classList.toggle('bi-sun', isDark);
-          icon.classList.toggle('bi-moon-stars', !isDark);
-        }
-
-        if (label) label.textContent = isDark ? 'Light' : 'Dark';
-
-        if (savePreference) {
-          try {
-            window.localStorage.setItem('monographic-theme', isDark ? 'dark' : 'light');
-          } catch (error) {
-            // The theme still works for this visit if storage is unavailable.
-          }
-        }
-      }
-
-      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-
-      if (toggle) {
-        toggle.addEventListener('click', function() {
-          const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          applyTheme(nextTheme, true);
-        });
-      }
-    })();
+    try { if (localStorage.getItem('monographic-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
+  <link rel="stylesheet" href="css/monographic.css">
+  <script src="js/monographic.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati navigasi</a>
+  <header id="mg-hero" class="wrap mast">
+    <a class="brand" href="#mg-hero">monographic<span>.co</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="#bandingkan">Bandingkan</a>
+      <a href="#karya">Portofolio</a>
+      <a href="#contoh">Menu &amp; QR</a>
+      <a href="#services">Layanan</a>
+    </nav>
+    <div class="tools">
+      <a class="ig-icon" href="https://www.instagram.com/monographic.co/" aria-label="Instagram Monographic" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <button type="button" id="theme" aria-label="Mode gelap" aria-pressed="false" title="Ganti tema">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18Z" fill="currentColor"/></svg>
+      </button>
+      <a href="#contact" class="button ink">Diskusi proyek</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap showcase" id="bandingkan" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="eyebrow"><span class="burst" aria-hidden="true">✳</span> Studio kreatif untuk bisnis kuliner</p>
+        <h1 id="hero-title">Rasa khas. <br><em>Visual khas.</em></h1>
+        <p class="lead">Kami memotret hidangan, merancang identitas, dan menyusun konten agar kedai Anda mudah dikenali.</p>
+        <div class="projects" role="group" aria-label="Pilih karya pembanding">
+          <button type="button" data-project="gordes" aria-pressed="true"><img src="img/monographic/gordes.jpg" alt="">Sate Gordes</button>
+          <button type="button" data-project="kopi" aria-pressed="false"><img src="img/monographic/portfolio-7.webp" alt="">Mono Kopi</button>
+        </div>
+        <p id="critique" aria-live="polite">Efek api dan huruf emas berebut perhatian dengan sate. Di sampul Monographic, tusuk sate justru menjadi bagian dari judul.</p>
+        <div class="actions">
+          <a class="button mint" href="#karya">Jelajahi portofolio</a>
+          <a class="textlink" id="source" target="_blank" rel="noopener" href="https://www.instagram.com/p/CFrzkeyH-uK/">Lihat karya asli</a>
+        </div>
+      </div>
+      <figure class="comparison" aria-label="Simulasi desain AI dan karya asli, geser untuk membandingkan">
+        <div class="comp-switch" role="group" aria-label="Pilih jenis simulasi AI">
+          <span>Bandingkan dengan</span>
+          <button type="button" data-ai="generik" aria-pressed="false">AI generik</button>
+          <button type="button" data-ai="ramai" aria-pressed="true">AI slop</button>
+        </div>
+        <div class="canvas" style="--split:42%">
+          <img class="real" id="real" src="img/monographic/gordes.jpg" alt="Sampul asli Monographic dengan tusuk sate di depan tulisan Gordes" fetchpriority="high">
+          <img class="ai" id="ai" src="img/monographic/gordes-ai-ramai.webp" alt="Simulasi AI yang menambahkan api dan tulisan tiga dimensi pada poster sate" fetchpriority="high">
+          <span class="tag tag-ai">Simulasi AI</span><span class="tag tag-real">Monographic</span>
+          <div class="splitter" aria-hidden="true"><span><svg width="26" height="24" fill="none" viewBox="0 0 26 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M18 7l5 5-5 5"/></svg></span></div>
+          <input id="split" type="range" min="0" max="100" value="42" aria-label="Geser batas antara simulasi AI dan karya Monographic" aria-describedby="compare-desc">
+        </div>
+        <figcaption>
+          <span id="compare-desc">Geser garis untuk membandingkan</span>
+          <button type="button" class="textlink" id="pair">Lihat berdampingan</button>
+        </figcaption>
+        <p class="credit">Kami sengaja membuat versi AI yang generik atau berlebihan dari karya asli untuk menunjukkan perbedaan desain.</p>
+      </figure>
+    </section>
 
+    <section class="gallery" id="karya" aria-labelledby="work-heading">
+      <div class="wrap">
+        <div class="gallery-title">
+          <h2 id="work-heading">Karya <em>pilihan.</em></h2>
+          <a class="ig-link" target="_blank" rel="noopener" href="https://www.instagram.com/monographic.co/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg> @monographic.co</a>
+        </div>
+        <div class="filters" role="group" aria-label="Kategori karya">
+          <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" data-filter="foto" aria-pressed="false">Fotografi</button>
+          <button type="button" data-filter="konten" aria-pressed="false">Konten sosial</button>
+          <button type="button" data-filter="merek" aria-pressed="false">Identitas visual</button>
+        </div>
+        <div class="grid" id="portfolio"></div>
+        <noscript><p>Lihat <a class="textlink" href="https://www.instagram.com/monographic.co/">seluruh karya di Instagram Monographic</a>.</p></noscript>
+        <div class="more-work"><a class="textlink" href="https://www.instagram.com/monographic.co/" target="_blank" rel="noopener">Lihat arsip di Instagram</a></div>
+      </div>
+    </section>
+
+    <dialog id="viewer" aria-labelledby="modal-heading">
+      <div class="dialog-body">
+        <button type="button" class="dismiss" id="close" aria-label="Tutup tampilan">×</button>
+        <div class="viewer-media">
+          <img id="large" alt="">
+        </div>
+        <div class="details">
+          <p id="category" class="eyebrow"></p>
+          <h2 id="modal-heading"></h2>
+          <p id="about-work"></p>
+          <div class="thumbnails" id="thumbnails" role="group" aria-label="Pilih gambar"></div>
+          <div class="modal-actions">
+            <a class="textlink" id="post" href="https://www.instagram.com/monographic.co/" target="_blank" rel="noopener">Lihat unggahan asli</a>
+            <a class="button mint" href="#contact" id="similar">Diskusikan desain serupa</a>
+          </div>
+        </div>
+        <div class="pagination">
+          <button type="button" id="previous">Sebelumnya</button>
+          <span id="count" aria-live="polite"></span>
+          <button type="button" id="next">Berikutnya</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="side" aria-labelledby="side-title">
+      <div class="side-content">
+        <button type="button" class="dismiss" aria-label="Tutup perbandingan">×</button>
+        <h2 id="side-title">Sate Gordes</h2>
+        <div class="pair-grid">
+          <figure><figcaption id="pair-caption">Simulasi AI slop</figcaption><img id="pair-ai" alt=""></figure>
+          <figure><figcaption>Portofolio Monographic</figcaption><img id="pair-real" alt=""></figure>
+        </div>
+        <p id="pair-note"></p>
+        <p class="credit">Kami membuat simulasi AI dari karya yang sudah ada untuk membandingkan gaya visual. Karya asli dibuat lebih dulu.</p>
+      </div>
+    </dialog>
+    <section class="work" id="contoh" aria-labelledby="work-title">
+      <div class="wrap example">
+        <div class="info">
+          <p class="eyebrow">Studi desain <span aria-hidden="true">/</span> Demo SatSetSaji</p>
+          <h2 id="work-title">Satu menu,<br><em>tiga tampilan.</em></h2>
+          <p>Ayam bakar, nasi, dan es teh seharga Rp40.000. Lihat bagaimana informasi yang sama kami susun untuk tiga situasi berbeda.</p>
+          <div class="formats switch" role="group" aria-label="Pilih contoh materi">
+            <button type="button" aria-pressed="true" aria-controls="printed">Menu cetak</button>
+            <button type="button" aria-pressed="false" aria-controls="status">Status WhatsApp</button>
+            <button type="button" aria-pressed="false" aria-controls="table">QR meja</button>
+          </div>
+          <div aria-live="polite" class="explanation">
+            <p id="why">Di meja, pelanggan perlu membandingkan pilihan. Nama hidangan, isi paket, dan harga bisa dibaca dalam sekali lihat.</p>
+            <a href="https://www.electricianinsomniac.my.id/satsetsaji.html#alur-pesanan" id="ordering" class="textlink" target="_blank" rel="noopener" hidden>Lihat alur pemesanan SatSetSaji</a>
+          </div>
+        </div>
+        <div class="artboard" aria-label="Contoh desain menggunakan menu dan harga simulasi">
+          <article class="sample print" id="printed" data-message="Di meja, pelanggan perlu membandingkan pilihan. Nama hidangan, isi paket, dan harga bisa dibaca dalam sekali lihat.">
+            <div class="mastprint"><b>Malalabar</b><span>Menu siang</span></div>
+            <img src="img/satsetsaji-hero.webp" alt="Ayam bakar dengan nasi, sambal, lalapan, dan es teh" loading="lazy">
+            <div class="price"><strong>Ayam bakar</strong><b>32.000</b></div>
+            <small>Nasi putih, sambal, dan lalapan</small>
+            <div class="price"><strong>Es teh manis</strong><b>8.000</b></div>
+            <div class="combo"><span>Paket makan siang</span><b>Rp40.000</b></div>
+          </article>
+          <article class="sample story" id="status" data-message="Di Status WhatsApp, pelanggan melihat satu penawaran dalam beberapa detik. Foto, harga paket, dan cara memesan mendapat ruang paling besar." hidden>
+            <img src="img/satsetsaji-hero.webp" alt="Paket ayam bakar dan es teh untuk promosi di ponsel" loading="lazy">
+            <div><b>Malalabar</b><strong>Siang ini,<br>ayam bakar.</strong><span>Nasi, sambal, lalapan &amp; es teh</span><b>Rp40.000</b><small>Balas status ini untuk memesan</small></div>
+          </article>
+          <article class="sample table" id="table" data-message="SatSetSaji sudah menyediakan QR meja siap cetak. Jika Anda ingin tampilan khusus, Monographic merancang penanda dengan logo, warna, dan gaya bahasa kedai Anda." hidden>
+            <div class="mastprint"><b>Malalabar</b><span>Meja 01</span></div>
+            <strong>Pindai untuk<br>pesan.</strong>
+            <img src="img/satsetsaji-meja-01-qr.png" alt="Kode QR demo pemesanan SatSetSaji Meja 01">
+            <a href="https://satsetsaji.vercel.app/q/malalabar-demo.table.43a2e3f036d7" target="_blank" rel="noopener">Buka menu demo</a>
+          </article>
+          <span class="caption">Contoh desain · Data simulasi</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="wrap services" aria-labelledby="service-title">
+      <div>
+        <p class="eyebrow">Layanan</p>
+        <h2 id="service-title">Untuk kedai Anda<br><em>dan lebih luas lagi.</em></h2>
+        <p>Fokus kami pada bisnis kuliner. Untuk merek di bidang lain, kami juga mengerjakan katalog, visual iklan, dan konten digital secara daring.</p>
+      </div>
+      <div class="menu">
+        <details open>
+          <summary>Fotografi &amp; konten kuliner</summary>
+          <p>Foto hidangan untuk daftar menu, suasana kedai untuk Instagram, atau satu seri foto untuk peluncuran produk. Kita pilih gaya foto dan format yang sesuai dengan cara Anda berjualan.</p>
+          <a href="#contact" data-service="foto" class="textlink">Diskusikan sesi foto</a>
+        </details>
+        <details>
+          <summary>Menu &amp; katalog</summary>
+          <p>Kirim daftar produk, harga, dan foto yang tersedia. Kami susun kategori, tata letak, dan penanda produk unggulan untuk menu cetak, katalog WhatsApp, atau layar ponsel.</p>
+          <a href="#contact" data-service="menu" class="textlink">Diskusikan menu saya</a>
+        </details>
+        <details>
+          <summary>Materi promosi</summary>
+          <p>Siapkan peluncuran produk atau promo musiman dengan poster, materi Instagram, Status WhatsApp, atau banner toko online. Anda memilih ukuran dan kanal yang dibutuhkan.</p>
+          <a href="#contact" data-service="promo" class="textlink">Diskusikan promosi saya</a>
+        </details>
+        <details>
+          <summary>Identitas visual</summary>
+          <p>Mulai dari logo, palet warna, dan tipografi sampai contoh penerapan di kemasan, gelas, atau templat konten. Kami juga bisa mengikuti panduan merek yang sudah ada.</p>
+          <a href="#contact" data-service="identitas" class="textlink">Diskusikan identitas merek</a>
+        </details>
+        <details>
+          <summary>Desain materi QR</summary>
+          <p>Beri setiap QR satu tujuan yang jelas. Misalnya, penanda untuk memesan di meja atau kartu ajakan memberi ulasan jujur di kasir. Anda bisa menggunakan tautan yang sudah dimiliki.</p>
+          <p>Jika Anda ingin pesanan dari meja masuk ke antrean dapur setelah pembayaran dikonfirmasi, pelajari <a class="textlink" href="https://www.electricianinsomniac.my.id/satsetsaji.html#alur-pesanan" target="_blank" rel="noopener">cara kerja SatSetSaji</a>.</p>
+          <a href="#contact" data-service="qr" class="textlink">Diskusikan desain QR</a>
+        </details>
+      </div>
+    </section>
+
+    <section id="proses" class="wrap process" aria-labelledby="steps">
+      <p class="eyebrow">Cara kerja</p>
+      <h2 id="steps">Mulai dengan <em>bahan yang ada.</em></h2>
+      <ol>
+        <li><h3>Kirim bahan</h3><p>Ceritakan apa yang ingin dijual dan di mana desain akan dipakai. Foto menu lama atau daftar harga di ponsel sudah cukup untuk memulai diskusi.</p></li>
+        <li><h3>Sepakati pekerjaan</h3><p>Kita tentukan hasil akhir, biaya, jadwal, dan batas revisi sebelum desain dimulai. Kami bisa memakai AI untuk menjajaki ide. Anda memilih arah visualnya, lalu kami mengerjakan detail desainnya.</p></li>
+        <li><h3>Periksa hasilnya</h3><p>Periksa tampilan, harga, nama produk, dan tautan QR jika ada. Setelah disetujui, kami kirim file dalam format cetak atau digital sesuai kesepakatan.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="contact" aria-labelledby="cta">
+      <div class="contact">
+        <div><p class="eyebrow">Diskusi proyek</p><h2 id="cta">Ada yang ingin<br><em>dibuat?</em></h2></div>
+        <div class="brief">
+          <label for="need">Saya ingin membahas</label>
+          <select id="need">
+            <option value="umum">Kebutuhan desain secara umum</option>
+            <option value="foto">Fotografi dan konten kuliner</option>
+            <option value="menu">Menu atau katalog produk</option>
+            <option value="promo">Materi promosi</option>
+            <option value="identitas">Identitas visual</option>
+            <option value="qr">Desain materi QR</option>
+          </select>
+          <div class="actions">
+            <a class="button mint" id="whatsapp" href="https://wa.me/6285314753912" target="_blank" rel="noopener">Chat Awan di WhatsApp</a>
+            <a class="textlink" id="email" href="mailto:founder@electricianinsomniac.my.id">Kirim email</a>
+          </div>
+          <small>Pesan bisa Anda ubah sebelum dikirim.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#mg-hero">monographic<span>.co</span></a><a href="https://www.instagram.com/monographic.co/" target="_blank" rel="noopener">Instagram</a><a href="https://www.electricianinsomniac.my.id/founder.html">Profil Awan</a><a href="https://www.electricianinsomniac.my.id/">Portofolio Awan</a></footer>
 </body>
-
 </html>
