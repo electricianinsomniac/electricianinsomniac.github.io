@@ -1,5 +1,13 @@
 'use strict';
 const root = document.documentElement;
+const english = root.lang === 'en';
+const localize = (id, en) => english ? en : id;
+const languageLink = document.querySelector('.languages a');
+function keepSection() {
+  if (languageLink) languageLink.hash = location.hash;
+}
+keepSection();
+window.addEventListener('hashchange', keepSection);
 const theme = document.querySelector('#theme');
 function themeState() {
   theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
@@ -14,8 +22,13 @@ let reference = '';
 const need = document.querySelector('#need');
 function updateMessage() {
   const topic = need.selectedOptions[0].textContent;
-  const prompt = reference ? 'saya tertarik dengan karya ' + reference : 'saya melihat portofolio Monographic';
-  const msg = 'Halo Awan, ' + prompt + ' dan ingin membahas ' + topic.toLowerCase() + ' untuk usaha saya. Bahan apa yang perlu saya siapkan?';
+  const prompt = reference
+    ? localize('saya tertarik dengan karya ', 'I’m interested in your work on ') + reference
+    : localize('saya melihat portofolio Monographic', 'I’ve seen Monographic’s portfolio');
+  const subject = english && need.value === 'qr' ? topic : topic.toLowerCase();
+  const msg = english
+    ? 'Hi Awan, ' + prompt + '. I’d like to discuss ' + subject + ' for my business. What should I send you to get started?'
+    : 'Halo Awan, ' + prompt + ' dan ingin membahas ' + subject + ' untuk usaha saya. Bahan apa yang perlu saya siapkan?';
   document.querySelector('#whatsapp').href = 'https://wa.me/6285314753912?text=' + encodeURIComponent(msg);
   document.querySelector('#email').href = 'mailto:founder@electricianinsomniac.my.id?subject=' + encodeURIComponent('Monographic — ' + topic) + '&body=' + encodeURIComponent(msg);
 }
@@ -45,11 +58,13 @@ function updateStudy() {
   $('status-actions').hidden = !showQR;
   $('ordering').hidden = format !== 'table';
   $('why').textContent = $(format === 'status' && promo ? 'promo' : format).dataset.message;
-  $('sample-caption').textContent = showQR ? 'Status WhatsApp · 1080 × 1920 px' : 'Contoh desain · Data simulasi';
+  $('sample-caption').textContent = showQR ? localize('Status WhatsApp · 1080 × 1920 px', 'WhatsApp Status · 1080 × 1920 px') : localize('Contoh desain · Data simulasi', 'Sample design · Demo data');
   if (showQR) {
     const poster = asset('saji-scan-' + color + '.jpg');
     $('scan-art').src = poster;
-    $('scan-art').alt = 'Status WhatsApp Scan Me ' + (color === 'biru' ? 'biru muda' : color) + ' dengan kode QR menu Malalabar Meja 01';
+    $('scan-art').alt = english
+      ? selection.textContent.trim() + ' Scan Me poster for WhatsApp Status with a QR code for the Malalabar menu at Table 01'
+      : 'Status WhatsApp Scan Me ' + (color === 'biru' ? 'biru muda' : color) + ' dengan kode QR menu Malalabar Meja 01';
     $('download-status').href = poster;
     $('download-status').download = 'SatSetSaji-Scan-Me-' + selection.textContent.trim() + '.jpg';
   }
@@ -69,57 +84,78 @@ const gordesLink = 'https://www.instagram.com/p/CFrzkeyH-uK/';
 const sookaPost = 'CFj3EkoHnY0';
 const studio = {
   spicy: sajiComparison('Spicy & Savory', 'spicy-savory', 'spicy',
-    'Banner merah dan kuning dengan mi goreng di kiri atas dan mi kuah di kanan bawah',
-    ['Mi goreng dan mi kuah dikelilingi api, cabai raksasa, dan huruf emas',
-     'Api dan kilau emas di versi AI menarik mata ke judul. Monographic menempatkan label putih di dekat tiap hidangan agar pelanggan langsung bisa membedakan mi goreng dan mi kuah.'],
-    ['Dua sajian mi dengan judul tipis dan latar krem',
-     'Huruf tipis dan latar krem memberi kesan lembut. Di banner Monographic, warna merah dan kuning menonjolkan tema pedas, sementara posisi kedua hidangan mengarahkan mata ke tombol pesan.']),
+    localize('Banner merah dan kuning dengan mi goreng di kiri atas dan mi kuah di kanan bawah',
+      'Red and yellow banner with fried noodles at the upper left and noodle soup at the lower right'),
+    [localize('Mi goreng dan mi kuah dikelilingi api, cabai raksasa, dan huruf emas', 'Fried noodles and noodle soup surrounded by flames, giant chilies, and gold lettering'),
+     localize('Api dan kilau emas di versi AI menarik mata ke judul. Monographic menempatkan label putih di dekat tiap hidangan agar pelanggan langsung bisa membedakan mi goreng dan mi kuah.',
+      'Flames and gold lettering draw your eye to the AI headline. In our design, a white label beside each dish makes it easy to tell the fried noodles from the soup.')],
+    [localize('Dua sajian mi dengan judul tipis dan latar krem', 'Two noodle dishes with a thin headline on a cream background'),
+     localize('Huruf tipis dan latar krem memberi kesan lembut. Di banner Monographic, warna merah dan kuning menonjolkan tema pedas, sementara posisi kedua hidangan mengarahkan mata ke tombol pesan.',
+      'Fine lettering and a cream background give the AI version a soft look. We used red and yellow to suggest heat and arranged the two dishes to lead the eye to the order button.')]),
   iced: sajiComparison('Iced Drink Series', 'drink-series', 'iced',
-    'Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru',
-    ['Empat minuman es, huruf timbul, kilau, dan percikan warna-warni',
-     'Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.'],
-    ['Empat gelas dan judul tipis berlatar krem',
-     'Latar krem menyatu dengan warna kopi susu. Di banner Monographic, langit biru memberi kontras pada keempat gelas dan memperkuat kesan dingin.']),
-  americano: sajiComparison('Americano vs Kopi Susu', 'drink-kopi', 'kopi-es',
-    'Dua gelas kopi di dua panel komik biru dan jingga',
-    ['Dua gelas kopi di tengah percikan susu dan judul emas',
-     'Di versi AI, judul emas dan percikan memenuhi bidang. Monographic memakai dua panel komik untuk memisahkan pilihan, lalu mengajak pembaca memilih favorit.'],
-    ['Dua gelas kopi berdampingan di depan latar krem',
-     'Dua gelas berjajar di latar yang sama. Panel biru dan jingga di banner Monographic memberi tiap minuman warna sendiri.']),
+    localize('Banner Iced Drink Series dengan empat gelas di atas podium putih berlatar langit biru',
+      'Four iced drinks on white display stands against a blue sky'),
+    [localize('Empat minuman es, huruf timbul, kilau, dan percikan warna-warni', 'Four iced drinks surrounded by raised lettering, sparkles, and splashes of color'),
+     localize('Judul timbul dan percikan di versi AI menyita perhatian. Di banner Monographic, latar biru dan podium bertingkat membuat keempat label minuman mudah dibedakan.',
+      'The raised headline and splashes compete with the drinks in the AI version. A blue backdrop and a two-tier stand keep all four drink labels in view.')],
+    [localize('Empat gelas dan judul tipis berlatar krem', 'Four glasses and a thin headline against a cream background'),
+     localize('Latar krem menyatu dengan warna kopi susu. Di banner Monographic, langit biru memberi kontras pada keempat gelas dan memperkuat kesan dingin.',
+      'The milky coffee blends into the cream background. In our design, the blue sky sets off all four glasses and makes the drinks look refreshingly cold.')]),
+  americano: sajiComparison(localize('Americano vs Kopi Susu', 'Americano vs Coffee with Milk'), 'drink-kopi', 'kopi-es',
+    localize('Dua gelas kopi di dua panel komik biru dan jingga', 'Two coffees in blue and orange comic panels'),
+    [localize('Dua gelas kopi di tengah percikan susu dan judul emas', 'Two coffees framed by splashes of milk and a gold headline'),
+     localize('Di versi AI, judul emas dan percikan memenuhi bidang. Monographic memakai dua panel komik untuk memisahkan pilihan, lalu mengajak pembaca memilih favorit.',
+      'The AI version fills the frame with gold lettering and splashes of milk. Our comic panels give each drink its own space and invite readers to pick a favorite.')],
+    [localize('Dua gelas kopi berdampingan di depan latar krem', 'Two coffees side by side against a cream background'),
+     localize('Dua gelas berjajar di latar yang sama. Panel biru dan jingga di banner Monographic memberi tiap minuman warna sendiri.',
+      'The AI version gives both drinks the same backdrop. We gave each one a distinct color with blue and orange comic panels.')]),
   geprek: sajiComparison('Ayam Geprek', 'geprek-plate', 'geprek',
-    'Ayam geprek sambal merah dengan nasi dan mentimun di atas alas bambu',
-    ['Ayam geprek di antara cabai melayang dan percikan bara',
-     'Cabai raksasa dan bara membuat seluruh gambar tampak merah. Di menu Monographic, warna merah terkonsentrasi pada sambal di atas ayam.'],
-    ['Sepiring ayam geprek di atas meja abu-abu dengan pantulan cahaya',
-     'Pantulan lampu di meja menarik mata ke luar piring. Latar gelap dan sudut pengambilan yang lebih dekat memperjelas tekstur cabai.']),
-  ijo: sajiComparison('Geprek Cabai Hijau', 'ijo-plate', 'ijo',
-    'Ayam geprek sambal hijau di atas piring putih dengan nasi dan mentimun',
-    ['Sepiring ayam di tengah cabai melayang dan percikan hijau menyala',
-     'Percikan hijau di sekeliling piring menyamarkan warna sambal. Monographic memakai piring putih agar cabai hijau terlihat jelas di atas ayam keemasan.'],
-    ['Ayam dengan sambal hijau pucat di meja abu-abu',
-     'Cahaya kehijauan ikut mewarnai nasi dan piring. Di menu Monographic, putihnya nasi memudahkan mata membedakan warna sambal dan ayam.']),
+    localize('Ayam geprek sambal merah dengan nasi dan mentimun di atas alas bambu', 'Crispy smashed chicken with red chili sambal, rice, and cucumber on a bamboo mat'),
+    [localize('Ayam geprek di antara cabai melayang dan percikan bara', 'Fried chicken surrounded by floating chilies and glowing embers'),
+     localize('Cabai raksasa dan bara membuat seluruh gambar tampak merah. Di menu Monographic, warna merah terkonsentrasi pada sambal di atas ayam.',
+      'Giant chilies and embers turn the whole image red. In our menu photo, the bright red comes from the sambal on the chicken.')],
+    [localize('Sepiring ayam geprek di atas meja abu-abu dengan pantulan cahaya', 'A plate of fried chicken on a reflective gray table'),
+     localize('Pantulan lampu di meja menarik mata ke luar piring. Latar gelap dan sudut pengambilan yang lebih dekat memperjelas tekstur cabai.',
+      'Reflections on the table draw the eye away from the plate. A darker background and a closer crop bring out the texture of the chilies.')]),
+  ijo: sajiComparison(localize('Geprek Cabai Hijau', 'Green Chili Ayam Geprek'), 'ijo-plate', 'ijo',
+    localize('Ayam geprek sambal hijau di atas piring putih dengan nasi dan mentimun', 'Crispy chicken with green chili sambal, rice, and cucumber on a white plate'),
+    [localize('Sepiring ayam di tengah cabai melayang dan percikan hijau menyala', 'Chicken surrounded by floating chilies and vivid green splashes'),
+     localize('Percikan hijau di sekeliling piring menyamarkan warna sambal. Monographic memakai piring putih agar cabai hijau terlihat jelas di atas ayam keemasan.',
+      'The green splashes around the plate make the sambal hard to see. We used a white plate to bring out the green chilies against the golden chicken.')],
+    [localize('Ayam dengan sambal hijau pucat di meja abu-abu', 'Chicken with pale green sambal on a gray table'),
+     localize('Cahaya kehijauan ikut mewarnai nasi dan piring. Di menu Monographic, putihnya nasi memudahkan mata membedakan warna sambal dan ayam.',
+      'A green tint covers the rice and plate in the AI version. The white rice in our photo makes the colors of the sambal and chicken easier to distinguish.')]),
   mi: sajiComparison('Indomie Goreng', 'mi-telur', 'mi',
-    'Mi goreng dengan telur mata sapi dan bawang goreng di atas piring putih',
-    ['Mi dan telur terangkat di tengah kilau keemasan',
-     'Mi dan telur tampak melayang di versi AI. Di menu Monographic, telur di atas mi dan taburan bawang memperlihatkan isi satu porsi.'],
-    ['Piring mi berukuran kecil di tengah bidang abu-abu',
-     'Banyak ruang di sekeliling piring membuat isi menu sulit dilihat. Dalam bingkai yang lebih dekat, bawang goreng dan tepi telur terlihat jelas.']),
+    localize('Mi goreng dengan telur mata sapi dan bawang goreng di atas piring putih',
+      'Fried noodles with a sunny-side-up egg and crispy shallots on a white plate'),
+    [localize('Mi dan telur terangkat di tengah kilau keemasan', 'Noodles and an egg floating in a golden glow'),
+     localize('Mi dan telur tampak melayang di versi AI. Di menu Monographic, telur di atas mi dan taburan bawang memperlihatkan isi satu porsi.',
+      'The noodles and egg appear to float in the AI version. Our photo shows what comes in a serving, right down to the egg and crispy shallots.')],
+    [localize('Piring mi berukuran kecil di tengah bidang abu-abu', 'A small plate of noodles surrounded by empty gray space'),
+     localize('Banyak ruang di sekeliling piring membuat isi menu sulit dilihat. Dalam bingkai yang lebih dekat, bawang goreng dan tepi telur terlihat jelas.',
+      'The wide crop makes the toppings hard to see. Look closer at our photo and you can pick out the fried shallots and the crisp edges of the egg.')]),
   gordes: {
     name: 'Sate Gordes', src: asset('gordes.jpg'), original: gordesLink,
-    alt: 'Sampul Monographic dengan tusuk sate di depan tulisan Gordes',
-    ramai: ['gordes-ai-ramai.webp', 'Sate dikelilingi api dan huruf tiga dimensi',
-      'Efek api dan huruf emas berebut perhatian dengan sate. Di sampul Monographic, tusuk sate justru menjadi bagian dari judul.'],
-    generik: ['gordes-ai-generik.webp', 'Sate dengan filter sepia dan teks krem tipis',
-      'Huruf tipis dan filter cokelat membuat nama kedai sulit terbaca. Di sampul asli, judul putih menonjol di atas latar gelap.']
+    alt: localize('Sampul Monographic dengan tusuk sate di depan tulisan Gordes', 'Satay skewers layered over the Gordes lettering on the Monographic cover'),
+    ramai: ['gordes-ai-ramai.webp', localize('Sate dikelilingi api dan huruf tiga dimensi', 'Satay surrounded by flames and three-dimensional lettering'),
+      localize('Efek api dan huruf emas berebut perhatian dengan sate. Di sampul Monographic, tusuk sate justru menjadi bagian dari judul.',
+      'Flames and gold lettering compete with the satay. We worked the skewers into the Gordes headline so that the food and the name share the spotlight.')],
+    generik: ['gordes-ai-generik.webp', localize('Sate dengan filter sepia dan teks krem tipis', 'Sepia-toned satay with thin cream lettering'),
+      localize('Huruf tipis dan filter cokelat membuat nama kedai sulit terbaca. Di sampul asli, judul putih menonjol di atas latar gelap.',
+      'The sepia filter and thin type make the name hard to read. The original cover uses white lettering against a dark background.')]
   },
   sooka: {
     name: 'Sooka Cafe', src: asset('sooka-cup.jpg'),
     original: 'https://www.instagram.com/p/' + sookaPost + '/',
-    alt: 'Foto Sooka Cafe dengan dua pengendara berhelm yang berbagi minuman di tengah kota pada malam hari',
-    ramai: ['sooka-ai-ramai.webp', 'Pantulan cahaya neon dan kilau lampu kota di sekitar dua pengendara berhelm',
-      'Di simulasi AI, warna neon dan kilau lampu menarik perhatian ke latar. Dalam foto Monographic, cahaya lembut menonjolkan senyum, tangan, dan gelas Sooka Cafe.'],
-    generik: ['sooka-ai-generik.webp', 'Dua pengendara berbagi minuman dengan pencahayaan rata dan warna pucat',
-      'Cahaya yang rata membuat suasana malam kurang terasa. Dalam foto Monographic, gelas tampak jelas di depan jaket hitam dan lampu kota terlihat samar di belakangnya.']
+    alt: localize('Foto Sooka Cafe dengan dua pengendara berhelm yang berbagi minuman di tengah kota pada malam hari',
+      'Two helmeted riders sharing a Sooka Cafe drink in the city at night'),
+    ramai: ['sooka-ai-ramai.webp', localize('Pantulan cahaya neon dan kilau lampu kota di sekitar dua pengendara berhelm',
+      'Neon reflections and bright city lights around two helmeted riders'),
+      localize('Di simulasi AI, warna neon dan kilau lampu menarik perhatian ke latar. Dalam foto Monographic, cahaya lembut menonjolkan senyum, tangan, dan gelas Sooka Cafe.',
+      'The neon glow draws attention to the background in the AI version. In our photo, soft light catches the riders’ smiles, their hands, and the Sooka Cafe cup.')],
+    generik: ['sooka-ai-generik.webp', localize('Dua pengendara berbagi minuman dengan pencahayaan rata dan warna pucat', 'Two riders sharing a drink in flat light with muted colors'),
+      localize('Cahaya yang rata membuat suasana malam kurang terasa. Dalam foto Monographic, gelas tampak jelas di depan jaket hitam dan lampu kota terlihat samar di belakangnya.',
+      'Even lighting takes away the nighttime atmosphere. In our photo, the cup stands out against a black jacket while the city lights blur behind it.')]
   }
 };
 const comparisonLinks = {'#iced-drink-series':'iced', '#spicy-savory':'spicy', '#sooka-cafe':'sooka'};
@@ -178,7 +214,9 @@ function showSplit(percent) {
   canvas.style.setProperty('--split', percent + '%');
   const rounded = Math.round(percent);
   if (slider.valueAsNumber !== rounded) slider.value = rounded;
-  const label = rounded + '% simulasi AI dan ' + (100 - rounded) + '% karya Monographic';
+  const label = english
+    ? rounded + '% AI simulation and ' + (100 - rounded) + '% Monographic design'
+    : rounded + '% simulasi AI dan ' + (100 - rounded) + '% karya Monographic';
   if (slider.getAttribute('aria-valuetext') !== label) slider.setAttribute('aria-valuetext', label);
 }
 function animateSplit(now) {
@@ -223,10 +261,10 @@ function syncPlayback() {
 function setPlaying(enabled) {
   playing = enabled;
   $('critique').setAttribute('aria-live', rotation.checked && playing ? 'off' : 'polite');
-  const action = playing ? 'Jeda' : 'Putar';
+  const action = playing ? localize('Jeda', 'Pause') : localize('Putar', 'Play');
   playback.dataset.playing = String(playing);
   playback.querySelector('span').textContent = action;
-  playback.setAttribute('aria-label', action + ' perbandingan otomatis');
+  playback.setAttribute('aria-label', action + localize(' perbandingan otomatis', ' automatic comparison'));
   playback.hidden = false;
   syncPlayback();
 }
@@ -274,19 +312,19 @@ function drawComparison() {
   document.querySelectorAll('[data-ai]').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.ai === mode));
   });
-  $('ai-name').textContent = mode === 'ramai' ? 'Simulasi AI slop' : 'Simulasi AI generik';
+  $('ai-name').textContent = mode === 'ramai' ? localize('Simulasi AI slop', 'AI slop example') : localize('Simulasi AI generik', 'Generic AI example');
   $('ai').src = asset(src);
-  $('ai').alt = 'Simulasi AI. ' + alt;
+  $('ai').alt = localize('Simulasi AI. ', 'AI simulation. ') + alt;
   $('critique').textContent = text;
   setSource($('source'), item.original || item.src,
-    item.original ? 'Lihat unggahan asli' : 'Lihat desain utuh');
+    item.original ? localize('Lihat unggahan asli', 'View original post') : localize('Lihat desain utuh', 'View full design'));
   syncPlayback();
 }
 function setSource(link, url, title) {
   link.href = url;
   if (url.startsWith('data:')) {
     link.download = 'monographic.webp';
-    link.textContent = 'Unduh gambar';
+    link.textContent = localize('Unduh gambar', 'Download image');
   } else {
     link.removeAttribute('download');
     link.textContent = title;
@@ -320,83 +358,112 @@ $('pair').addEventListener('click', openPair);
 if (linkedProject) openPair();
 
 const posts = [
-  { name:studio.spicy.name, title:'Banner mi', type:'konten', saji:true, project:'spicy',
+  { name:studio.spicy.name, title:localize('Banner mi', 'Noodle banner'), type:'konten', saji:true, project:'spicy',
     images:[['saji-spicy-savory',studio.spicy.alt]],
-    copy:'Mi goreng dan mi kuah mengapit judul Spicy & Savory. Label di dekat piring dan mangkuk membantu pelanggan membedakan kedua pilihan di layar ponsel.' },
-  { name:studio.iced.name, title:'Banner minuman', drink:true, type:'konten', saji:true, project:'iced',
+    copy:localize('Mi goreng dan mi kuah mengapit judul Spicy & Savory. Label di dekat piring dan mangkuk membantu pelanggan membedakan kedua pilihan di layar ponsel.',
+      'Fried noodles and noodle soup frame the Spicy & Savory headline. Labels next to the plate and bowl make the two options easy to tell apart on a phone.') },
+  { name:studio.iced.name, title:localize('Banner minuman', 'Drinks banner'), drink:true, type:'konten', saji:true, project:'iced',
     images:[['saji-drink-series',studio.iced.alt]],
-    copy:'Pop Ice, Good Day, Chocolatos, dan Milo tampil dalam satu banner. Dua tingkat podium menjaga keempat label tetap terlihat.' },
-  { name:studio.americano.name, title:'Banner kopi', drink:true, type:'konten', saji:true, project:'americano',
+    copy:localize('Pop Ice, Good Day, Chocolatos, dan Milo tampil dalam satu banner. Dua tingkat podium menjaga keempat label tetap terlihat.',
+      'Pop Ice, Good Day, Chocolatos, and Milo share a single banner. A two-tier stand keeps all four labels visible.') },
+  { name:studio.americano.name, title:localize('Banner kopi', 'Coffee banner'), drink:true, type:'konten', saji:true, project:'americano',
     images:[['saji-drink-kopi',studio.americano.alt]],
-    copy:'Americano di sisi biru dan kopi susu di sisi jingga. Garis diagonal membagi poster menjadi dua panel komik dengan ajakan “Pilih favoritmu!”' },
-  { name:'Chocolatos vs Milo', title:'Banner cokelat', drink:true, type:'konten', saji:true,
-    images:[['saji-drink-cokelat','Dua gelas cokelat dalam panel komik kuning dan hijau']],
-    copy:'Cokelat dan malt sama-sama berwarna cokelat. Panel kuning dan hijau membedakan kedua pilihan sejak pandangan pertama.' },
-  { name:'Mont Blanc Jeruk', title:'Menu minuman', type:'menu', saji:true, drink:true, slug:'mont-blanc-jeruk',
-    images:[['saji-mont-jeruk-langit','Mont Blanc dengan krim putih dan potongan jeruk di atas podium merah muda'],
-      ['saji-mont-jeruk-meja','Mont Blanc jeruk di meja biru dengan irisan jeruk di sekeliling gelas']],
-    copy:'Jeruk segar dan warna biru langit memberi kontras pada lapisan minuman. Di versi meja biru, pantulan gelas memperlihatkan gradasi warna sampai ke dasarnya.' },
-  { name:'Mont Blanc Beri', title:'Menu minuman', type:'menu', saji:true, drink:true, slug:'mont-blanc-beri',
-    images:[['saji-mont-beri-langit','Mont Blanc merah tua dengan lapisan krim, buah beri, dan latar langit biru'],
-      ['saji-mont-beri-meja','Gelas Mont Blanc dan buah beri merah di meja biru dengan sendok kayu']],
-    copy:'Lapisan krim putih menonjol di atas minuman merah tua. Buah beri dan sendok kayu menjadi penanda varian ini pada kedua latar.' },
-  { name:'Menu Minuman', title:'Seri buah', type:'menu', saji:true, drink:true, slug:'menu-minuman',
-    images:[['saji-buah-jeruk','Es jeruk dengan irisan jeruk di bibir gelas','Jeruk'],
-      ['saji-buah-lemon','Es lemon dengan irisan lemon di dalam gelas dan di atas podium','Lemon'],
-      ['saji-buah-apel','Minuman dingin berisi irisan apel merah','Apel'],
-      ['saji-buah-leci','Minuman es dengan buah leci di dalam dan di sisi gelas','Leci'],
-      ['saji-buah-mangga','Minuman dingin dengan potongan mangga segar','Mangga']],
-    copy:'Lima rasa, satu latar langit biru. Warna minuman dan potongan buah di sekitar gelas membantu pelanggan mengenali tiap pilihan.' },
-  { name:studio.geprek.name, title:'Menu sambal merah', type:'menu', saji:true, project:'geprek',
-    images:[['saji-geprek-plate',studio.geprek.alt],['saji-geprek-close','Tekstur ayam renyah dan irisan cabai merah dari dekat'],['saji-geprek-table','Ayam geprek dan nasi dari sudut meja']],
-    copy:'Tiga sudut memperlihatkan isi sepiring ayam geprek, tekstur sambal merah, dan tampilan hidangan saat sampai di meja.' },
-  { name:studio.ijo.name, title:'Menu sambal hijau', type:'menu', saji:true, project:'ijo',
-    images:[['saji-ijo-plate',studio.ijo.alt],['saji-ijo-close','Potongan cabai hijau di atas ayam renyah dari dekat']],
-    copy:'Piring, alas bambu, dan arah cahaya mengikuti seri sambal merah. Pembeli bisa langsung mengenali varian dari warna cabainya.' },
-  { name:'Varian Indomie', title:'Seri menu mi', type:'menu', saji:true, project:'mi',
-    images:[['saji-mi-telur',studio.mi.alt],['saji-mi-matah','Mi goreng telur dengan irisan bawang merah, cabai, dan jeruk'],['saji-mi-pedas','Mi pedas dengan cabai merah, sawi, dan kerupuk'],['saji-mi-sawi','Mi goreng dengan sawi hijau dan kerupuk'],['saji-mi-kuah','Semangkuk mi kuah dengan telur, tomat, dan jeruk nipis']],
-    copy:'Lima sajian mi memakai latar meja gelap yang sama. Warna telur, sambal, dan sayuran membantu pembeli membedakan tiap varian di katalog.' },
+    copy:localize('Americano di sisi biru dan kopi susu di sisi jingga. Garis diagonal membagi poster menjadi dua panel komik dengan ajakan “Pilih favoritmu!”',
+      'An Americano on blue and coffee with milk on orange. A diagonal line divides the poster into two comic panels and invites you to pick your favorite.') },
+  { name:'Chocolatos vs Milo', title:localize('Banner cokelat', 'Chocolate drinks banner'), drink:true, type:'konten', saji:true,
+    images:[['saji-drink-cokelat',localize('Dua gelas cokelat dalam panel komik kuning dan hijau', 'Two chocolate drinks in yellow and green comic panels')]],
+    copy:localize('Cokelat dan malt sama-sama berwarna cokelat. Panel kuning dan hijau membedakan kedua pilihan sejak pandangan pertama.',
+      'Chocolate and malt drinks look similar in the glass. The yellow and green panels help customers tell them apart at a glance.') },
+  { name:localize('Mont Blanc Jeruk', 'Orange Mont Blanc'), title:localize('Menu minuman', 'Drinks menu'), type:'menu', saji:true, drink:true, slug:'mont-blanc-jeruk',
+    images:[['saji-mont-jeruk-langit',localize('Mont Blanc dengan krim putih dan potongan jeruk di atas podium merah muda',
+      'A Mont Blanc drink topped with white cream and orange pieces on a pink stand')],
+      ['saji-mont-jeruk-meja',localize('Mont Blanc jeruk di meja biru dengan irisan jeruk di sekeliling gelas', 'An orange Mont Blanc on a blue table with orange slices around the glass')]],
+    copy:localize('Jeruk segar dan warna biru langit memberi kontras pada lapisan minuman. Di versi meja biru, pantulan gelas memperlihatkan gradasi warna sampai ke dasarnya.',
+      'Fresh orange slices and a blue sky set off the layers of the drink. In the second shot, the reflection on the blue table draws attention to the colors at the bottom of the glass.') },
+  { name:localize('Mont Blanc Beri', 'Berry Mont Blanc'), title:localize('Menu minuman', 'Drinks menu'), type:'menu', saji:true, drink:true, slug:'mont-blanc-beri',
+    images:[['saji-mont-beri-langit',localize('Mont Blanc merah tua dengan lapisan krim, buah beri, dan latar langit biru',
+      'A deep red Mont Blanc drink topped with cream and berries against a blue sky')],
+      ['saji-mont-beri-meja',localize('Gelas Mont Blanc dan buah beri merah di meja biru dengan sendok kayu', 'A Mont Blanc drink, red berries, and a wooden spoon on a blue table')]],
+    copy:localize('Lapisan krim putih menonjol di atas minuman merah tua. Buah beri dan sendok kayu menjadi penanda varian ini pada kedua latar.',
+      'A layer of white cream stands out against the deep red drink. The berries and wooden spoon tie the two settings together.') },
+  { name:localize('Menu Minuman', 'Drinks Menu'), title:localize('Seri buah', 'Fruit series'), type:'menu', saji:true, drink:true, slug:'menu-minuman',
+    images:[['saji-buah-jeruk',localize('Es jeruk dengan irisan jeruk di bibir gelas', 'An iced orange drink with a slice of orange on the rim'),localize('Jeruk', 'Orange')],
+      ['saji-buah-lemon',localize('Es lemon dengan irisan lemon di dalam gelas dan di atas podium', 'An iced lemon drink with lemon slices in the glass and on the display stand'),'Lemon'],
+      ['saji-buah-apel',localize('Minuman dingin berisi irisan apel merah', 'A chilled drink with slices of red apple'),localize('Apel', 'Apple')],
+      ['saji-buah-leci',localize('Minuman es dengan buah leci di dalam dan di sisi gelas', 'An iced lychee drink with lychees in and beside the glass'),localize('Leci', 'Lychee')],
+      ['saji-buah-mangga',localize('Minuman dingin dengan potongan mangga segar', 'A chilled drink with pieces of fresh mango'),localize('Mangga', 'Mango')]],
+    copy:localize('Lima rasa, satu latar langit biru. Warna minuman dan potongan buah di sekitar gelas membantu pelanggan mengenali tiap pilihan.',
+      'Five flavors against the same blue sky. The color of each drink and the fruit beside the glass help customers spot their favorite.') },
+  { name:studio.geprek.name, title:localize('Menu sambal merah', 'Red sambal menu'), type:'menu', saji:true, project:'geprek',
+    images:[['saji-geprek-plate',studio.geprek.alt],['saji-geprek-close',localize('Tekstur ayam renyah dan irisan cabai merah dari dekat', 'A close-up of crisp chicken skin and sliced red chilies')],['saji-geprek-table',localize('Ayam geprek dan nasi dari sudut meja', 'Fried chicken and rice seen from across the table')]],
+    copy:localize('Tiga sudut memperlihatkan isi sepiring ayam geprek, tekstur sambal merah, dan tampilan hidangan saat sampai di meja.',
+      'Three angles show the full serving of ayam geprek, the texture of the red chili sambal, and the dish as it arrives at the table.') },
+  { name:studio.ijo.name, title:localize('Menu sambal hijau', 'Green sambal menu'), type:'menu', saji:true, project:'ijo',
+    images:[['saji-ijo-plate',studio.ijo.alt],['saji-ijo-close',localize('Potongan cabai hijau di atas ayam renyah dari dekat', 'A close-up of chopped green chilies on crispy chicken')]],
+    copy:localize('Piring, alas bambu, dan arah cahaya mengikuti seri sambal merah. Pembeli bisa langsung mengenali varian dari warna cabainya.',
+      'The plate, bamboo mat, and lighting match the red sambal series. The color of the chilies tells customers which version they’re looking at.') },
+  { name:localize('Varian Indomie', 'Indomie Varieties'), title:localize('Seri menu mi', 'Noodle menu series'), type:'menu', saji:true, project:'mi',
+    images:[['saji-mi-telur',studio.mi.alt],['saji-mi-matah',localize('Mi goreng telur dengan irisan bawang merah, cabai, dan jeruk', 'Fried noodles with egg, sliced shallots, chilies, and citrus')],['saji-mi-pedas',localize('Mi pedas dengan cabai merah, sawi, dan kerupuk', 'Spicy noodles with red chilies, mustard greens, and crackers')],['saji-mi-sawi',localize('Mi goreng dengan sawi hijau dan kerupuk', 'Fried noodles with mustard greens and crackers')],['saji-mi-kuah',localize('Semangkuk mi kuah dengan telur, tomat, dan jeruk nipis', 'Noodle soup with egg, tomato, and lime')]],
+    copy:localize('Lima sajian mi memakai latar meja gelap yang sama. Warna telur, sambal, dan sayuran membantu pembeli membedakan tiap varian di katalog.',
+      'Five noodle dishes photographed on the same dark table. The colors of the eggs, sambal, and vegetables help customers compare the options in the catalog.') },
   { name:'Sooka Kopi', title:'SOOKA 002', type:'foto', id:'CEG-8Tqn65T', slug:'sooka-002',
-    images:[['sooka-kopi-002','Sampul SOOKA 002 dengan barista di balik jendela kedai berwarna toska'],
-      ['sooka-kopi-barista','Kolase barista menyiapkan minuman di balik meja Sooka Kopi'],
-      ['sooka-kopi-espresso','Detail tangan memadatkan bubuk kopi dan barista di depan mesin espresso'],
-      ['sooka-kopi-meja','Pengunjung menikmati kopi di meja kayu dekat jendela kedai'],
-      ['sooka-kopi-kedai','Ruang duduk Sooka Kopi dengan lampu gantung, bangku warna-warni, dan tulisan “thanks”']],
-    copy:'Dari jendela toska Sooka Kopi, kita mengikuti barista meracik kopi sampai minuman tersaji di meja pengunjung. Foto terakhir memperlihatkan ruang duduk kedai di Tasikmalaya.' },
+    images:[['sooka-kopi-002',localize('Sampul SOOKA 002 dengan barista di balik jendela kedai berwarna toska', 'SOOKA 002 cover with a barista framed by the café’s turquoise window')],
+      ['sooka-kopi-barista',localize('Kolase barista menyiapkan minuman di balik meja Sooka Kopi', 'A collage of a barista making drinks behind the Sooka Kopi counter')],
+      ['sooka-kopi-espresso',localize('Detail tangan memadatkan bubuk kopi dan barista di depan mesin espresso',
+      'A barista tamping ground coffee and working at the espresso machine')],
+      ['sooka-kopi-meja',localize('Pengunjung menikmati kopi di meja kayu dekat jendela kedai', 'Guests enjoying coffee at a wooden table by the window')],
+      ['sooka-kopi-kedai',localize('Ruang duduk Sooka Kopi dengan lampu gantung, bangku warna-warni, dan tulisan “thanks”',
+      'Sooka Kopi seating area with pendant lights, colorful stools, and the word “thanks”')]],
+    copy:localize('Dari jendela toska Sooka Kopi, kita mengikuti barista meracik kopi sampai minuman tersaji di meja pengunjung. Foto terakhir memperlihatkan ruang duduk kedai di Tasikmalaya.',
+      'The series opens at Sooka Kopi’s turquoise window. We follow the barista from the counter to a table of guests, then pull back to show the café in Tasikmalaya.') },
   { name:'Sooka Kopi', title:'Happy Coffee', type:'konten', drink:true, id:'CEJaqKknZLH', slug:'happy-coffee',
-    images:[['sooka-kopi-happy-coffee','Dua gelas es kopi di meja kayu dengan tulisan “happy coffee” berwarna putih dan kuning']],
-    copy:'Dua gelas es kopi di tengah obrolan. Tulisan tangan kuning di bawah kata “happy” menyisakan ruang untuk memperlihatkan suasana di meja.' },
-  { name:'Sooka Kopi', title:'Foto produk', type:'foto', drink:true, id:'CEJalfanqH1', slug:'sooka-kopi-gelas',
-    images:[['sooka-kopi-gelas','Es kopi dalam gelas berlogo Sooka Kopi di atas meja kayu, dengan tanaman di sampingnya']],
-    copy:'Cahaya dari samping menonjolkan embun pada gelas. Latar yang lembut membuat logo Sooka Kopi tetap terbaca di tengah suasana kedai.' },
-  { name:'Sate Gordes', title:'Foto menu', type:'foto', id:'CFy6A6RHEbg',
-    images:[['gordes-oishi','Sate, jeruk nipis, dan mangkuk putih di atas papan saji']],
-    copy:'Sudut pandang dekat memperlihatkan tekstur sate. Tulisan di pojok mengikuti garis papan saji.' },
+    images:[['sooka-kopi-happy-coffee',localize('Dua gelas es kopi di meja kayu dengan tulisan “happy coffee” berwarna putih dan kuning',
+      'Two iced coffees on a wooden table with “happy coffee” in white and yellow')]],
+    copy:localize('Dua gelas es kopi di tengah obrolan. Tulisan tangan kuning di bawah kata “happy” menyisakan ruang untuk memperlihatkan suasana di meja.',
+      'Two iced coffees and a conversation. The yellow script tucked under “happy” leaves room for the scene at the table.') },
+  { name:'Sooka Kopi', title:localize('Foto produk', 'Product photography'), type:'foto', drink:true, id:'CEJalfanqH1', slug:'sooka-kopi-gelas',
+    images:[['sooka-kopi-gelas',localize('Es kopi dalam gelas berlogo Sooka Kopi di atas meja kayu, dengan tanaman di sampingnya',
+      'Iced coffee in a cup bearing the Sooka Kopi logo on a wooden table beside a plant')]],
+    copy:localize('Cahaya dari samping menonjolkan embun pada gelas. Latar yang lembut membuat logo Sooka Kopi tetap terbaca di tengah suasana kedai.',
+      'Light from the side catches the condensation on the cup. A softly blurred background keeps the Sooka Kopi logo easy to read.') },
+  { name:'Sate Gordes', title:localize('Foto menu', 'Menu photography'), type:'foto', id:'CFy6A6RHEbg',
+    images:[['gordes-oishi',localize('Sate, jeruk nipis, dan mangkuk putih di atas papan saji', 'Satay, lime, and a white bowl on a serving board')]],
+    copy:localize('Sudut pandang dekat memperlihatkan tekstur sate. Tulisan di pojok mengikuti garis papan saji.',
+      'The close-up brings out the texture of the satay. The lettering in the corner follows the edge of the serving board.') },
   { name:'Sooka Cafe', title:'Quality Time', type:'konten', id:'CFokmP3HKwl',
-    images:[['sooka-time','Dua orang berhelm membawa minuman di atas skuter merah']],
-    copy:'Satu minuman di tengah perjalanan malam. Kata “Time” ditulis bebas agar terasa seperti catatan pada foto kenangan.' },
-  { name:studio.sooka.name, title:'Fotografi gaya hidup', type:'foto', id:sookaPost, project:'sooka', slug:'fotografi-sooka',
+    images:[['sooka-time',localize('Dua orang berhelm membawa minuman di atas skuter merah', 'Two helmeted riders carrying a drink on a red scooter')]],
+    copy:localize('Satu minuman di tengah perjalanan malam. Kata “Time” ditulis bebas agar terasa seperti catatan pada foto kenangan.',
+      'A shared drink on a nighttime ride. The handwritten word “Time” gives the photo the feel of a note in a scrapbook.') },
+  { name:studio.sooka.name, title:localize('Fotografi gaya hidup', 'Lifestyle photography'), type:'foto', id:sookaPost, project:'sooka', slug:'fotografi-sooka',
     images:[['sooka-cup',studio.sooka.alt]],
-    copy:'Di tengah perjalanan malam, penumpang menyodorkan minuman kepada pengendara. Bingkai yang rapat mempertemukan ekspresi keduanya dengan gelas Sooka Cafe.' },
-  { name:'Sate Gordes', title:'Seri foto produk', type:'foto', id:'CFrzkeyH-uK',
-    images:[['gordes-table','Sajian sate dari atas dengan piring putih'],['gordes-composition','Komposisi tiga foto hidangan sate'],['gordes-detail','Detail sate diangkat dari piring']],
-    copy:'Sudut lebar menunjukkan satu porsi utuh. Foto detail mengajak pembaca melihat permukaan sate lebih dekat.' },
-  { name:'Sooka Cafe', title:'Potret di jalan', type:'foto', id:'CFhLC5iHv8c',
-    images:[['sooka-portrait','Dua pengendara berhelm di atas skuter merah, dengan gelas Sooka Cafe di tangan penumpang'],
-      ['sooka-street','Pengendara menikmati minuman Sooka Cafe di antara lampu kendaraan']],
-    copy:'Dari samping, senyum penumpang dan gelas di tangannya terlihat jelas. Sudut depan memperlihatkan skuter merah dan lalu lintas malam di sekitar mereka.' },
-  { name:'Sate Gordes', title:'Sampul karusel', type:'konten', id:'CFrzkeyH-uK',
-    images:[['gordes','Judul Gordes menyatu dengan jajaran tusuk sate'],['gordes-table','Tampilan hidangan dari atas'],['gordes-composition','Detail dan porsi sate'],['gordes-detail','Sate dan saus dari dekat'],['gordes-end','Foto penutup karusel Gordes']],
-    copy:'Sampul memadukan nama Gordes dengan susunan tusuk sate. Geser untuk mengikuti urutan foto dari sajian utuh sampai detail.' },
-  { name:'Mono Kopi', title:'Logo & mockup', type:'merek', slug:'logo-mono-kopi',
-    images:[['cup','Mockup logo Mono Kopi pada gelas bawa pulang'],['mug','Mockup logo hitam Mono Kopi pada cangkir putih'],['tabletop','Mockup cangkir Mono Kopi di depan dedaunan']],
-    copy:'Tiga mockup sederhana memperlihatkan ukuran dan keterbacaan logo Mono Kopi pada gelas bawa pulang dan cangkir.' },
-  { name:'Sooka Cafe', title:'Cerita perjalanan', type:'konten', id:'CFhLC5iHv8c',
-    images:[['sooka','Skuter merah dan lampu kota pada sampul karusel'],['sooka-street','Minuman dibawa di atas skuter'],['sooka-portrait','Potret berdua memakai helm hitam'],['sooka-contact','Kolase detail perjalanan'],['sooka-end','Penutup karusel Sooka']],
-    copy:'Warna merah skuter dan cahaya lampu jalan mengikat rangkaian foto. Setiap bingkai memperlihatkan bagian lain dari perjalanan.' },
-  { name:'Sate Gordes', title:'Konten varian rasa', type:'konten', id:'CFuFeX9HXKQ',
-    images:[['gordes-kimchi','Tusuk sate di atas mangkuk dan tulisan kimchi']],
-    copy:'Susunan sate berdiri di tengah komposisi. Huruf tipis pada latar gelap memberi ruang untuk warna makanan.' }
+    copy:localize('Di tengah perjalanan malam, penumpang menyodorkan minuman kepada pengendara. Bingkai yang rapat mempertemukan ekspresi keduanya dengan gelas Sooka Cafe.',
+      'On a nighttime ride, a passenger offers the driver a drink. The tight framing captures both expressions and the Sooka Cafe cup.') },
+  { name:'Sate Gordes', title:localize('Seri foto produk', 'Product photo series'), type:'foto', id:'CFrzkeyH-uK',
+    images:[['gordes-table',localize('Sajian sate dari atas dengan piring putih', 'An overhead view of satay on a white plate')],['gordes-composition',localize('Komposisi tiga foto hidangan sate', 'A composition of three satay photographs')],['gordes-detail',localize('Detail sate diangkat dari piring', 'A close-up of a satay skewer lifted from the plate')]],
+    copy:localize('Sudut lebar menunjukkan satu porsi utuh. Foto detail mengajak pembaca melihat permukaan sate lebih dekat.',
+      'The wide shot shows a full serving. The close-up reveals the texture of the grilled meat.') },
+  { name:'Sooka Cafe', title:localize('Potret di jalan', 'Street portraits'), type:'foto', id:'CFhLC5iHv8c',
+    images:[['sooka-portrait',localize('Dua pengendara berhelm di atas skuter merah, dengan gelas Sooka Cafe di tangan penumpang',
+      'Two helmeted riders on a red scooter with a Sooka Cafe cup in the passenger’s hand')],
+      ['sooka-street',localize('Pengendara menikmati minuman Sooka Cafe di antara lampu kendaraan', 'A rider enjoying a Sooka Cafe drink amid the headlights of passing vehicles')]],
+    copy:localize('Dari samping, senyum penumpang dan gelas di tangannya terlihat jelas. Sudut depan memperlihatkan skuter merah dan lalu lintas malam di sekitar mereka.',
+      'The side view captures the passenger’s smile and the cup in hand. From the front, you see the red scooter and the nighttime traffic around them.') },
+  { name:'Sate Gordes', title:localize('Sampul karusel', 'Carousel cover'), type:'konten', id:'CFrzkeyH-uK',
+    images:[['gordes',localize('Judul Gordes menyatu dengan jajaran tusuk sate', 'The Gordes headline woven into a row of satay skewers')],['gordes-table',localize('Tampilan hidangan dari atas', 'An overhead view of the dish')],['gordes-composition',localize('Detail dan porsi sate', 'A full serving of satay and a closer look at the skewers')],['gordes-detail',localize('Sate dan saus dari dekat', 'A close-up of satay and sauce')],['gordes-end',localize('Foto penutup karusel Gordes', 'The closing photo of the Gordes carousel')]],
+    copy:localize('Sampul memadukan nama Gordes dengan susunan tusuk sate. Geser untuk mengikuti urutan foto dari sajian utuh sampai detail.',
+      'The cover pairs the Gordes name with a row of skewers. Browse the series to see the full dish and the details up close.') },
+  { name:'Mono Kopi', title:localize('Logo & mockup', 'Logo & mockups'), type:'merek', slug:'logo-mono-kopi',
+    images:[['cup',localize('Mockup logo Mono Kopi pada gelas bawa pulang', 'The Mono Kopi logo on a takeaway cup')],['mug',localize('Mockup logo hitam Mono Kopi pada cangkir putih', 'A black Mono Kopi logo on a white mug')],['tabletop',localize('Mockup cangkir Mono Kopi di depan dedaunan', 'A Mono Kopi cup against a backdrop of leaves')]],
+    copy:localize('Tiga mockup sederhana memperlihatkan ukuran dan keterbacaan logo Mono Kopi pada gelas bawa pulang dan cangkir.',
+      'Three simple mockups show how the Mono Kopi logo looks at different sizes on a takeaway cup and a mug.') },
+  { name:'Sooka Cafe', title:localize('Cerita perjalanan', 'A night ride'), type:'konten', id:'CFhLC5iHv8c',
+    images:[['sooka',localize('Skuter merah dan lampu kota pada sampul karusel', 'A red scooter and city lights on the carousel cover')],['sooka-street',localize('Minuman dibawa di atas skuter', 'A drink on a scooter ride')],['sooka-portrait',localize('Potret berdua memakai helm hitam', 'A portrait of two riders in black helmets')],['sooka-contact',localize('Kolase detail perjalanan', 'A collage of details from the ride')],['sooka-end',localize('Penutup karusel Sooka', 'The closing image of the Sooka carousel')]],
+    copy:localize('Warna merah skuter dan cahaya lampu jalan mengikat rangkaian foto. Setiap bingkai memperlihatkan bagian lain dari perjalanan.',
+      'The red scooter and glow of streetlights tie the photos together. Each frame captures a different moment on the ride.') },
+  { name:'Sate Gordes', title:localize('Konten varian rasa', 'Flavor spotlight'), type:'konten', id:'CFuFeX9HXKQ',
+    images:[['gordes-kimchi',localize('Tusuk sate di atas mangkuk dan tulisan kimchi', 'Satay skewers above a bowl with the word “kimchi”')]],
+    copy:localize('Susunan sate berdiri di tengah komposisi. Huruf tipis pada latar gelap memberi ruang untuk warna makanan.',
+      'The skewers stand at the center of the frame. Fine lettering on a dark background lets the colors of the food stand out.') }
 ];
 const sources = {cup:7, mug:8, tabletop:6};
 function file(name) {
@@ -433,7 +500,7 @@ const cards = posts.map((post,i) => {
   if (post.images.length > 1) {
     const count = document.createElement('span');
     count.className = 'stack';
-    count.textContent = post.images.length + (post.type === 'merek' ? ' mockup' : ' foto');
+    count.textContent = post.images.length + (post.type === 'merek' ? localize(' mockup', ' mockups') : localize(' foto', ' photos'));
     card.firstChild.append(count);
   }
   card.addEventListener('click',() => openWork(i));
@@ -459,15 +526,15 @@ function renderWork() {
   const [key,alt,flavor] = post.images[frame];
   $('large').src = file(key);
   $('large').alt = alt;
-  $('modal-heading').textContent = flavor ? 'Es ' + flavor.toLowerCase() : post.name;
+  $('modal-heading').textContent = flavor ? localize('Es ' + flavor.toLowerCase(), 'Iced ' + flavor) : post.name;
   $('category').textContent = (post.saji ? 'SatSetSaji · ' : '') + (flavor ? post.name : post.title);
   $('about-work').textContent = post.copy;
-  $('similar').textContent = post.type === 'foto' ? 'Diskusikan sesi foto' : 'Diskusikan desain serupa';
+  $('similar').textContent = post.type === 'foto' ? localize('Diskusikan sesi foto', 'Plan a photo shoot') : localize('Diskusikan desain serupa', 'Discuss a similar design');
   $('compare-work').hidden = !post.project || frame !== 0;
   const original = post.saji ? file(key) : post.id ? 'https://www.instagram.com/p/' + post.id + '/' :
     'https://www.electricianinsomniac.my.id/img/portfolio/portfolio-' + sources[key] + '.jpg';
-  setSource($('post'), original, post.id ? 'Lihat unggahan Instagram' : 'Buka gambar asli');
-  const unit = post.type === 'merek' ? 'Mockup' : 'Foto';
+  setSource($('post'), original, post.id ? localize('Lihat unggahan Instagram', 'View on Instagram') : localize('Buka gambar asli', 'Open original image'));
+  const unit = post.type === 'merek' ? 'Mockup' : localize('Foto', 'Photo');
   $('count').textContent = (visible.indexOf(selected)+1) + ' / ' + visible.length +
     (post.images.length > 1 ? ' · ' + unit + ' ' + (frame+1) + '/' + post.images.length : '');
   const strip = $('thumbnails');

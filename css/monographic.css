@@ -43,6 +43,10 @@ nav { gap: 2rem }
 nav a, .tools, .textlink, footer { font-size: .92rem; font-weight: 650 }
 nav a:hover, footer a:hover, .textlink:hover { color: var(--accent) }
 .tools { gap: 1.5rem }
+.languages { display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 2rem; padding: .18rem; flex-shrink: 0 }
+.languages > * { display: grid; place-items: center; min-width: 2.35rem; min-height: 2.15rem; border-radius: 2rem; font-size: .8rem; font-weight: 750 }
+.languages [aria-current] { background: var(--ink); color: var(--bg) }
+.languages a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2rem }
 #theme { border: 1px solid var(--rule); border-radius: 100%; width: 2.7rem; height: 2.7rem; display: grid; place-items: center }
 .button { display: inline-flex; align-items: center; justify-content: center; padding: .92rem 1.45rem; border-radius: 40px; font-size: .95rem; font-weight: 750; line-height: 1.4; text-align: center; transition: transform .18s }
 .button:hover { transform: translateY(-2px) }
@@ -301,6 +305,10 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
 .pair-grid figure { display: grid; grid-template-rows: 1fr auto; align-items: end }
 .pair-grid img { display: block; width: 100%; max-height: 54vh; object-fit: contain; border-radius: .6rem }
 .pair-grid figcaption { font-weight: 700; font-size: .95rem; padding-bottom: .6rem }
+@media (max-width: 75rem) {
+  .mast .tools { gap: .65rem }
+  .mast { gap: 1rem }
+}
 @media (max-width: 68rem) {
   .mast,.tools { gap: .85rem }
   .mast nav { gap: 1rem }
@@ -383,6 +391,17 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .pagination { font-size: .875rem }
   .pagination span { text-align:center }
 }
+@media (max-width: 31rem) {
+  .mast .wide-label { display: none }
+  .mast .ink { padding-inline: .7rem }
+  .mast .tools { gap: .4rem }
+  .languages > * { min-width: 2rem; min-height: 2rem }
+}
+@media (max-width: 25rem) {
+  .languages { padding: 0 }
+  .languages [aria-current] { display: none }
+  .languages a { width: 2.35rem; height: 2.35rem }
+}
 @media (max-width: 24rem) {
   .status-choices button { padding-inline: .38rem }
   .status-choices span { width: .62rem; height: .62rem }
@@ -396,6 +415,12 @@ dialog h2 { margin: 1rem 0; font-size: clamp(2.6rem,4vw,4rem) }
   .tag { font-size: .735rem; padding-inline: .52rem }
   .intro .actions { gap: .75rem }
   .modal-actions .button { padding-inline: .85rem }
+}
+@media (max-width: 23rem) {
+  .mast .brand { font-size: 1.06rem }
+  .mast,.mast .tools { gap: .32rem }
+  .mast .ink { padding-inline: .55rem }
+  .languages a,#theme { height: 2.15rem; width: 2.15rem }
 }
 @media (max-width: 21.5rem) {
   .comp-switch button { padding-inline: .55rem }
