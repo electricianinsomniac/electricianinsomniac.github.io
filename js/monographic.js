@@ -533,32 +533,23 @@ document.querySelectorAll('dialog').forEach(dialog => {
 });
 
 // The texture has its own timeline, independent of the portfolio controls.
-function startRibbonTexture() {
-  const layer = $('ribbon-texture');
+function startDotTexture() {
+  const layer = $('dot-texture');
   const ctx = layer.getContext('2d');
   if (!ctx) return;
   const quiet = matchMedia('(forced-colors: active), (prefers-contrast: more), print');
-  let tracks = [], unit, width, height, frameId, previous;
-  const silk = {
-    light: [['#076449', '#59b697', '#05624a'], ['#267b65', '#99d7be', '#479f82']],
-    dark:  [['#36b58f', '#8affd7', '#27b989'], ['#218369', '#4dd5af', '#218669']]
-  };
+  let width, height, frameId, previous, phase = 0;
+  const dots = [];
+  const turn = Math.PI * 2;
+  // Cubic contours of the inside and outside edges, in design coordinates.
+  const inner = [[-8,-12],[12,18],[22,36],[51,37],[73,38],[81,38],[74,52],[67,66],[12,76],[47,111]];
+  const outer = [[24,-16],[35,11],[43,8],[68,11],[89,14],[96,23],[99,47],[102,73],[92,84],[112,116]];
 
-  // Each route is a series of cubic curves in percentages of the viewport.
-  // Sample by distance and cache tangents so the ribbon follows the bends.
-  function route(offset, speed, halfWidth, span, coords) {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const values = coords.map((n, i) => n * (i % 2 ? height : width) / 100);
-    path.setAttribute('d', 'M' + values.slice(0, 2).join(' ') + ' C' + values.slice(2).join(' '));
-    const length = path.getTotalLength();
-    const steps = Math.ceil(length / 4);
-    const points = Array.from({length:steps + 1}, (_, i) => path.getPointAtLength(i * length / steps));
-    const samples = points.map(({x, y}, i) => {
-      const a = points[Math.max(0, i - 1)], b = points[Math.min(steps, i + 1)];
-      const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      return {x, y, dx:(b.x - a.x) / d, dy:(b.y - a.y) / d};
-    });
-    return {offset, speed, halfWidth:halfWidth * unit, span:span * unit, length, samples, steps};
+  function curve(points, t, axis) {
+    const k = Math.min(2, Math.floor(t));
+    const i = k * 3, u = t - k, v = 1 - u;
+    return v*v*v * points[i][axis] + 3*v*v*u * points[i+1][axis] +
+      3*v*u*u * points[i+2][axis] + u*u*u * points[i+3][axis];
   }
 
   function resize() {
@@ -569,76 +560,60 @@ function startRibbonTexture() {
     layer.width = Math.round(width * scale);
     layer.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    unit = Math.max(.68, Math.min(1.2, Math.min(width, height) / 800));
-    const oldTracks = tracks;
-    tracks = width <= 800 ? [
-      route(.33, 19, 15, 260, [-6,2, 31,4, -9,15, 8,24, 26,34, -8,42, 7,56, 23,71, -5,82, 8,106]),
-      route(.25, 16, 13, 246, [103,31, 74,31, 102,10, 73,12, 45,15, 69,-2, 42,-5]),
-      route(.58, 22, 14, 258, [96,105, 107,78, 76,82, 87,68, 106,50, 66,40, 106,33]),
-      route(.50, 18, 13, 219, [-8,77, 29,77, 21,100, 48,94, 69,89, 45,80, 72,80, 92,80, 90,95, 107,92])
-    ] : [
-      route(.34, 22, 16, 291, [9,-6, 15,14, -4,14, 4,32, 13,52, -2,54, 4,69, 10,84, 0,92, 1,106]),
-      route(.31, 19, 14, 276, [23,-5, 19,16, 40,0, 40,16, 40,30, 52,22, 48,38, 42,57, 56,64, 49,75, 44,85, 58,96, 54,105]),
-      route(.52, 23, 17, 341, [42,105, 44,83, 23,101, 20,85, 16,64, 6,95, -5,80]),
-      route(.34, 20, 15, 278, [105,2, 83,2, 107,34, 93,35, 80,36, 84,56, 95,55, 108,54, 86,93, 103,102]),
-      route(.71, 19, 12, 253, [105,73, 87,69, 83,105, 69,89, 58,76, 82,58, 64,48, 49,40, 71,10, 55,-5]),
-      route(.16, 21, 13, 267, [-5,63, 13,71, 10,44, 26,55, 43,67, 45,40, 35,38, 14,34, 30,10, 10,-5])
-    ];
-    // Keep position as the mobile address bar expands or collapses.
-    if (oldTracks.length === tracks.length) {
-      tracks.forEach((track, i) => { track.offset = oldTracks[i].offset; });
-    }
-    paint(0);
-  }
+    const band = width <= 800 ? width : width * .59;
+    const pitch = Math.max(12, Math.min(24, Math.min(band, height) * .028));
+    const rows = Math.max(12, Math.min(22, Math.round(band * .4 / pitch)));
+    const bend = Math.max(0, Math.min(.35, 1 - band / height));
+    const screenY = y => height * y * (1 - bend + bend * y);
+    dots.length = 0;
 
-  // The two faces meet along an angled crease. The cut ends stay flat.
-  function drawFace(track, start, end, back, colors) {
-    const {length, steps, samples, halfWidth} = track;
-    if (end <= 0 || start >= length) return;
-    const count = Math.ceil((end - start) / 4);
-    const edge = [];
-    let first, last;
-    ctx.beginPath();
-    for (let i = 0; i <= count; i++) {
-      const t = i / count;
-      const index = Math.max(0, Math.min(1, (start + (end - start) * t) / length)) * steps;
-      const j = Math.min(steps - 1, Math.floor(index));
-      const a = samples[j], b = samples[j + 1], f = index - j;
-      const x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
-      const dx = a.dx + (b.dx - a.dx) * f, dy = a.dy + (b.dy - a.dy) * f;
-      const twist = (back + t) * Math.PI / 2;
-      const across = halfWidth * (.24 + .76 * Math.abs(Math.cos(twist)));
-      const along = halfWidth * 1.05 * Math.sin(twist);
-      const ox = dx * along - dy * across, oy = dy * along + dx * across;
-      ctx.lineTo(x + ox, y + oy);
-      edge.push(x - ox, y - oy);
-      if (i === 0) first = {x, y, dx, dy};
-      if (i === count) last = {x, y, dx, dy};
+    // Lay out staggered rows by arc length. Only the wave moves during a frame.
+    for (let row = 0; row < rows; row++) {
+      const v = (row + .5) / rows;
+      let lastX, lastY, distance = 0, next = (row % 2) * pitch / 2;
+      for (let i = 0; i <= 300; i++) {
+        const t = i / 100;
+        const sweep = Math.max(t - 2.35, 0);
+        const x = band * ((1 - v) * curve(inner, t, 0) + v * curve(outer, t, 0) + 38 * sweep * sweep) / 100;
+        const y = screenY(((1 - v) * curve(inner, t, 1) + v * curve(outer, t, 1)) / 100);
+        if (i > 0) {
+          const dx = x - lastX, dy = y - lastY;
+          const len = Math.hypot(dx, dy);
+          while (next < distance + len) {
+            const f = (next - distance) / len;
+            // Open the rows into a fan and flatten the dots toward the lower fold.
+            const fan = Math.max(0, Math.min(1, (t - 1.98) * 1.65));
+            const ridge = .39 + .06 * Math.sin(t * 3.1 - 1.7) - .34 * fan;
+            const gain = 1 - .45 * fan * fan - .3 * Math.exp(-12 * (t - .75) ** 2);
+            const tone = gain * Math.exp(-15 * (v - ridge) ** 2) +
+              .87 * fan * Math.exp(-12 * (v - .61) ** 2);
+            dots.push({x:lastX + f * dx, y:lastY + f * dy, angle:Math.atan2(dy,dx) - fan * Math.PI / 2,
+              radius:pitch * (.055 + .17 * tone), ratio:.97 - .46 * fan - .3 * Math.max(0, 1 - t * 1.8),
+              wave:t * 3.3 + 1.6 * v, drift:pitch * (.65 + v * .42)});
+            next += pitch * (1 - .39 * fan);
+          }
+          distance += len;
+        }
+        lastX = x;
+        lastY = y;
+      }
     }
-    if (back) ctx.lineTo(last.x - last.dx * halfWidth, last.y - last.dy * halfWidth);
-    for (let i = edge.length - 2; i >= 0; i -= 2) ctx.lineTo(edge[i], edge[i + 1]);
-    if (!back) ctx.lineTo(first.x + first.dx * halfWidth, first.y + first.dy * halfWidth);
-    ctx.closePath();
-    const shade = ctx.createLinearGradient(first.x, first.y, last.x, last.y);
-    shade.addColorStop(0, colors[0]);
-    shade.addColorStop(.48, colors[1]);
-    shade.addColorStop(1, colors[2]);
-    ctx.fillStyle = shade;
-    ctx.fill();
   }
 
   function paint(seconds) {
+    phase = (phase + seconds * .23) % turn;
     ctx.clearRect(0, 0, width, height);
-    const colors = root.dataset.theme === 'dark' ? silk.dark : silk.light;
-    for (const track of tracks) {
-      const {speed, span, length} = track;
-      const cycle = length + span;
-      track.offset = (track.offset + seconds * speed * unit / cycle) % 1;
-      const end = track.offset * cycle;
-      const fold = end - span * (.5 + .1 * Math.sin(track.offset * 4 * Math.PI));
-      drawFace(track, end - span, fold, 0, colors[0]);
-      drawFace(track, fold, end, 1, colors[1]);
+    ctx.fillStyle = root.dataset.theme === 'dark' ? '#79f3cd' : '#073f33';
+    ctx.beginPath();
+    for (const dot of dots) {
+      const a = phase - dot.wave;
+      const x = dot.x + dot.drift * Math.sin(a);
+      const y = dot.y + dot.drift * .7 * Math.cos(a + .45);
+      const r = dot.radius * (1 + .075 * Math.sin(a - .6));
+      ctx.moveTo(x, y);
+      ctx.ellipse(x, y, r, r * dot.ratio, dot.angle, 0, turn);
     }
+    ctx.fill();
   }
 
   function tick(now) {
@@ -651,17 +626,20 @@ function startRibbonTexture() {
   }
   function sync() {
     cancelAnimationFrame(frameId);
-    layer.hidden = quiet.matches || motion.matches;
+    layer.hidden = quiet.matches;
     if (layer.hidden || document.hidden || viewer.open || $('side').open) return;
     if (width !== layer.clientWidth || height !== layer.clientHeight) resize();
+    paint(0);
+    if (motion.matches) return;
     previous = performance.now();
     frameId = requestAnimationFrame(tick);
   }
   window.addEventListener('resize', sync);
+  theme.addEventListener('click', sync);
   document.addEventListener('visibilitychange', sync);
   document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close', sync));
   motion.addEventListener('change', sync);
   quiet.addEventListener('change', sync);
   sync();
 }
-startRibbonTexture();
+startDotTexture();
