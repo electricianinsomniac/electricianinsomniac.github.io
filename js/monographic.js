@@ -589,7 +589,7 @@ function startDotTexture() {
               .87 * fan * Math.exp(-12 * (v - .61) ** 2);
             dots.push({x:lastX + f * dx, y:lastY + f * dy, angle:Math.atan2(dy,dx) - fan * Math.PI / 2,
               radius:pitch * (.055 + .17 * tone), ratio:.97 - .46 * fan - .3 * Math.max(0, 1 - t * 1.8),
-              wave:t * 3.3 + 1.6 * v, drift:pitch * (.65 + v * .42)});
+              wave:t * 3.3 + 1.6 * v, curl:t * 5.2 - 2.3 * v, drift:pitch * (.65 + v * .42)});
             next += pitch * (1 - .39 * fan);
           }
           distance += len;
@@ -601,24 +601,28 @@ function startDotTexture() {
   }
 
   function paint(seconds) {
-    phase = (phase + seconds * .23) % turn;
+    // Three broad sweeps and five smaller ripples meet seamlessly every 27 seconds.
+    phase = (phase + seconds * turn / 27) % turn;
+    const flow = 3 * phase + .26 * Math.sin(2 * phase);
+    const ripple = 5 * phase;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = root.dataset.theme === 'dark' ? '#79f3cd' : '#073f33';
     ctx.beginPath();
     for (const dot of dots) {
-      const a = phase - dot.wave;
-      const x = dot.x + dot.drift * Math.sin(a);
-      const y = dot.y + dot.drift * .7 * Math.cos(a + .45);
-      const r = dot.radius * (1 + .075 * Math.sin(a - .6));
+      const a = flow - dot.wave, b = ripple - dot.curl;
+      const twist = Math.sin(b);
+      const x = dot.x + dot.drift * (1.24 * Math.sin(a) + .32 * twist);
+      const y = dot.y + dot.drift * (.93 * Math.cos(a + .45) + .32 * Math.cos(b));
+      const r = dot.radius * (1 + .10 * Math.sin(a - .6) + .05 * twist);
       ctx.moveTo(x, y);
-      ctx.ellipse(x, y, r, r * dot.ratio, dot.angle, 0, turn);
+      ctx.ellipse(x, y, r, r * dot.ratio, dot.angle + .16 * twist, 0, turn);
     }
     ctx.fill();
   }
 
   function tick(now) {
     if (viewer.open || $('side').open) return;
-    if (now - previous >= 40) {
+    if (now - previous >= 32) {
       paint(Math.min(now - previous, 100) / 1000);
       previous = now;
     }
