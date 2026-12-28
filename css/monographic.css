@@ -24,7 +24,9 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body, ul, ol, figure, p, h1, h2, h3 { margin: 0 }
-body { background: var(--bg); color: var(--ink); font: 500 1rem/1.62 var(--sans); -webkit-font-smoothing: antialiased }
+body { isolation: isolate; background: var(--bg); color: var(--ink); font: 500 1rem/1.62 var(--sans); -webkit-font-smoothing: antialiased }
+#worm-texture { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .078 }
+:root[data-theme=dark] #worm-texture { opacity: .07 }
 button, select { cursor: pointer; font: inherit; color: inherit }
 button { border: 0; background: none; padding: 0 }
 a { color: inherit; text-decoration: none }

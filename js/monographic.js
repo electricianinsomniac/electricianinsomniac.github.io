@@ -531,3 +531,130 @@ document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.dismiss').addEventListener('click',() => dialog.close());
   dialog.addEventListener('click',event => { if(event.target===dialog)dialog.close(); });
 });
+
+// The texture has its own timeline, independent of the portfolio controls.
+function startWormTexture() {
+  const layer = $('worm-texture');
+  const ctx = layer.getContext('2d');
+  if (!ctx) return;
+  const quiet = matchMedia('(forced-colors: active), (prefers-contrast: more), print');
+  const bead = document.createElement('canvas');
+  bead.width = bead.height = 48;
+  const brush = bead.getContext('2d');
+  if (!brush) return;
+  let tracks = [], unit, width, height, frameId, previous;
+
+  function tint() {
+    const dark = root.dataset.theme === 'dark';
+    const shade = brush.createRadialGradient(21, 19, 4, 24, 24, 24);
+    shade.addColorStop(0, dark ? '#6bf2c3' : '#4dac91');
+    shade.addColorStop(1, dark ? '#229676' : '#07664f');
+    brush.clearRect(0, 0, 48, 48);
+    brush.fillStyle = shade;
+    brush.beginPath();
+    brush.arc(24, 24, 24, 0, Math.PI * 2);
+    brush.fill();
+  }
+
+  // Each route is a series of cubic curves in percentages of the viewport.
+  // Sample by distance on resize so a bend doesn't stretch the body.
+  function route(offset, speed, radius, segments, coords) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const values = coords.map((n, i) => n * (i % 2 ? height : width) / 100);
+    path.setAttribute('d', 'M' + values.slice(0, 2).join(' ') + ' C' + values.slice(2).join(' '));
+    const length = path.getTotalLength();
+    const steps = Math.ceil(length / 5);
+    const points = Array.from({length:steps + 1}, (_, i) => path.getPointAtLength(i * length / steps));
+    return {offset, speed, radius:radius * unit, segments, length, points, steps};
+  }
+
+  function resize() {
+    width = layer.clientWidth;
+    height = layer.clientHeight;
+    if (!width || !height) return;
+    const scale = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2000000 / (width * height)));
+    layer.width = Math.round(width * scale);
+    layer.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    unit = Math.max(.68, Math.min(1.2, Math.min(width, height) / 800));
+    const oldTracks = tracks;
+    tracks = width <= 800 ? [
+      route(.33, 19, 11, 28, [-6,2, 31,4, -9,15, 8,24, 26,34, -8,42, 7,56, 23,71, -5,82, 8,106]),
+      route(.25, 16, 9, 32, [103,31, 74,31, 102,10, 73,12, 45,15, 69,-2, 42,-5]),
+      route(.58, 22, 10, 29, [96,105, 107,78, 76,82, 87,68, 106,50, 66,40, 106,33]),
+      route(.50, 18, 9, 26, [-8,77, 29,77, 21,100, 48,94, 69,89, 45,80, 72,80, 92,80, 90,95, 107,92])
+    ] : [
+      route(.34, 22, 11, 33, [9,-6, 15,14, -4,14, 4,32, 13,52, -2,54, 4,69, 10,84, 0,92, 1,106]),
+      route(.31, 19, 9, 34, [23,-5, 19,16, 40,0, 40,16, 40,30, 52,22, 48,38, 42,57, 56,64, 49,75, 44,85, 58,96, 54,105]),
+      route(.52, 23, 12, 36, [42,105, 44,83, 23,101, 20,85, 16,64, 6,95, -5,80]),
+      route(.34, 20, 10, 32, [105,2, 83,2, 107,34, 93,35, 80,36, 84,56, 95,55, 108,54, 86,93, 103,102]),
+      route(.71, 19, 8, 37, [105,73, 87,69, 83,105, 69,89, 58,76, 82,58, 64,48, 49,40, 71,10, 55,-5]),
+      route(.16, 21, 9, 34, [-5,63, 13,71, 10,44, 26,55, 43,67, 45,40, 35,38, 14,34, 30,10, 10,-5])
+    ];
+    // Keep position as the mobile address bar expands or collapses.
+    if (oldTracks.length === tracks.length) {
+      tracks.forEach((track, i) => { track.offset = oldTracks[i].offset; });
+    }
+    paint(0);
+  }
+
+  function paint(seconds) {
+    ctx.clearRect(0, 0, width, height);
+    for (const track of tracks) {
+      const {speed, radius, segments, length, points, steps} = track;
+      const gap = radius * .77;
+      const cycle = length + segments * gap;
+      track.offset = (track.offset + seconds * speed * unit / cycle) % 1;
+      const head = track.offset * cycle;
+      for (let i = segments - 1; i >= 0; i--) {
+        const distance = head - i * gap;
+        if (distance < 0 || distance >= length) continue;
+        const index = distance * steps / length;
+        const j = Math.floor(index);
+        const a = points[j], b = points[j + 1];
+        const x = a.x + (b.x - a.x) * (index - j);
+        const y = a.y + (b.y - a.y) * (index - j);
+        const r = radius * (i === 0 ? 1.14 : Math.min(1, .4 + (segments - i) / 10));
+        ctx.drawImage(bead, x - r, y - r, 2 * r, 2 * r);
+        if (i === 0) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x));
+          ctx.globalCompositeOperation = 'destination-out';
+          for (const sign of [-1, 1]) {
+            ctx.beginPath();
+            ctx.arc(.35 * r, sign * .42 * r, .2 * r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  function tick(now) {
+    if (viewer.open || $('side').open) return;
+    if (now - previous >= 40) {
+      paint(Math.min(now - previous, 100) / 1000);
+      previous = now;
+    }
+    frameId = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frameId);
+    layer.hidden = quiet.matches || motion.matches;
+    if (layer.hidden || document.hidden || viewer.open || $('side').open) return;
+    if (width !== layer.clientWidth || height !== layer.clientHeight) resize();
+    previous = performance.now();
+    frameId = requestAnimationFrame(tick);
+  }
+  tint();
+  theme.addEventListener('click', tint);
+  window.addEventListener('resize', sync);
+  document.addEventListener('visibilitychange', sync);
+  document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close', sync));
+  motion.addEventListener('change', sync);
+  quiet.addEventListener('change', sync);
+  sync();
+}
+startWormTexture();
